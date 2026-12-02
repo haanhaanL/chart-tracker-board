@@ -186,8 +186,8 @@
             const val = (data[a] && data[a][p]) ? data[a][p] : '';
             const isDone = !!(daily[a] && daily[a][p]);
             const numVal = parseInt(val, 10);
-            const isHigh = !isNaN(numVal) && numVal >= 112;
-            const isVeryHigh = !isNaN(numVal) && numVal >= 144;
+            const isHigh = !isNaN(numVal) && numVal >= 200;
+            const isVeryHigh = !isNaN(numVal) && numVal >= 500;
             return `<td>
               <div class="platform-cell">
                 <input class="score ${isHigh ? 'highlight' : ''} ${isVeryHigh ? 'highlight-high' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}">
@@ -221,8 +221,8 @@
         if (!data[a]) data[a] = {};
         data[a][p] = this.value;
         const n = parseInt(this.value, 10);
-        this.classList.toggle('highlight', !isNaN(n) && n >= 112);
-        this.classList.toggle('highlight-high', !isNaN(n) && n >= 144);
+        this.classList.toggle('highlight', !isNaN(n) && n >= 200);
+        this.classList.toggle('highlight-high', !isNaN(n) && n >= 500);
         saveScores();
         notifyDirty();
         updateStats();
