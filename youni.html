@@ -13,10 +13,15 @@
   .daily-check {
     width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #f0d6e4; background: white;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    transition: 0.15s; font-size: 11px; color: transparent; font-weight: bold; user-select: none; flex: 0 0 18px;
+    transition: 0.15s; font-size: 12px; color: transparent; font-weight: bold; user-select: none; flex: 0 0 18px;
   }
-  .daily-check:hover { border-color: #ff8f40; }
+  .daily-check:not(.disabled):hover { border-color: #ff8f40; }
   .daily-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  .daily-check.disabled {
+    background: #fafafa; border-color: #e0e0e0; cursor: not-allowed;
+    pointer-events: none; color: transparent;
+  }
+  .daily-check.checked.disabled { background: #d9d9d9; border-color: #d0d0d0; color: #fff; }
   .col-total-wrap { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
   .col-total-wrap .col-total { width: 56px; flex: 0 0 56px; display: flex; align-items: center; justify-content: center; }
   .col-total-wrap .total-spacer { width: 18px; flex: 0 0 18px; }
@@ -50,11 +55,17 @@
   const PLATFORMS = ['q音', '酷狗', '酷我', '波点', '波点2'];
   const SCORES_STORAGE_KEY = 'bang_youni_scores';   // 只存积分数值
   const DAILY_STORAGE_KEY  = 'bang_youni_daily';    // 只存每日勾选 + dailyDate
+  const HISTORY_STORAGE_KEY = 'bang_youni_history'; // 每日最后更新快照
 
   let ACCOUNTS = [];
   let data = {};
   let daily = {};
   let dailyDate = '';
+
+  // ===== 日期切换 / 每日快照 =====
+  let history = {};
+  let viewDate = '';
+  let historyView = null;
 
   function todayStr() {
     const d = new Date();
@@ -101,6 +112,7 @@
   function saveScores() {
     if (!ACCOUNTS.length) return;   // 空账号不保存，防止覆盖
     localStorage.setItem(SCORES_STORAGE_KEY, JSON.stringify(data));
+    recordHistory();
   }
 
   // ===== 存储：每日勾选 =====
@@ -118,7 +130,65 @@
   }
   function saveDaily() {
     localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify({ daily, dailyDate }));
+    recordHistory();
   }
+
+  // ===== 快照：每日最后一次更新 =====
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+      const obj = raw ? JSON.parse(raw) : null;
+      if (obj && typeof obj === 'object') return obj;
+    } catch(e) {}
+    return {};
+  }
+  function saveHistory() {
+    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+  }
+  function recordHistory() {
+    if (!ACCOUNTS.length || historyView) return;   // 历史查看时不记录
+    history[todayStr()] = {
+      savedAt: Date.now(),
+      data: JSON.parse(JSON.stringify(data)),
+      daily: JSON.parse(JSON.stringify(daily)),
+      dailyDate: dailyDate
+    };
+    const keys = Object.keys(history).sort();
+    while (keys.length > 90) { delete history[keys.shift()]; }
+    saveHistory();
+  }
+
+  // ===== 日期切换（跟随主页统一日期） =====
+  function selectDate(dateStr) {
+    const today = todayStr();
+    const snap = dateStr ? history[dateStr] : null;
+    if (dateStr === today) {
+      viewDate = today;
+      historyView = null;
+    } else if (snap) {
+      viewDate = dateStr;
+      historyView = {
+        date: dateStr,
+        savedAt: snap.savedAt || 0,
+        data: snap.data || {},
+        daily: snap.daily || {},
+        dailyDate: snap.dailyDate || ''
+      };
+    } else {
+      // 该日此模块无快照：以空数据只读展示
+      viewDate = dateStr || today;
+      historyView = viewDate === today ? null : {
+        date: viewDate, savedAt: 0, data: {}, daily: {}, dailyDate: viewDate
+      };
+    }
+    document.body.classList.toggle('history-view', !!historyView);
+    renderAll();
+  }
+  window.addEventListener('message', function(e) {
+    if (!e.data || e.data.type !== 'view-date') return;
+    if (e.data.date === viewDate) return;
+    selectDate(e.data.date);
+  });
 
   function checkDailyReset() {
     if (!ACCOUNTS.length) return false;   // 没账号不重置、不保存
@@ -135,11 +205,13 @@
   }
 
   function clearDailyChecksDom() {
+    if (historyView) return;
     document.querySelectorAll('.daily-check').forEach(el => {
       el.classList.remove('checked');
       el.textContent = '';
     });
     updateStats();
+    notifyResize();
   }
 
   function syncDataWithAccounts() {
@@ -174,6 +246,9 @@
   }
 
   function renderAll() {
+    const view = historyView;
+    const srcData = view ? (view.data || {}) : data;
+    const srcDaily = view ? (view.daily || {}) : daily;
     const box = document.getElementById('tableBox');
     let rows = '';
     if (ACCOUNTS.length === 0) {
@@ -183,19 +258,19 @@
         <tr data-acc="${escapeHtml(a)}">
           <td class="account-cell" title="${escapeHtml(a)}"><span class="account-text">${idx + 1}. ${escapeHtml(a)}</span></td>
           ${PLATFORMS.map(p => {
-            const val = (data[a] && data[a][p]) ? data[a][p] : '';
-            const isDone = !!(daily[a] && daily[a][p]);
+            const val = (srcData[a] && srcData[a][p]) ? srcData[a][p] : '';
+            const isDone = !!(srcDaily[a] && srcDaily[a][p]);
             const numVal = parseInt(val, 10);
             const isHigh = !isNaN(numVal) && numVal >= 200;
             const isVeryHigh = !isNaN(numVal) && numVal >= 500;
             return `<td>
               <div class="platform-cell">
-                <input class="score ${isHigh ? 'highlight' : ''} ${isVeryHigh ? 'highlight-high' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}">
-                <div class="daily-check ${isDone ? 'checked' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${isDone ? '点击取消每日任务' : '点击标记每日任务完成'}">${isDone ? '✓' : ''}</div>
+                <input class="score ${isHigh ? 'highlight' : ''} ${isVeryHigh ? 'highlight-high' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}" ${view ? 'disabled' : ''}>
+                <div class="daily-check ${isDone ? 'checked' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${isDone ? '点击取消每日任务' : '点击标记每日任务完成'}">${isDone ? '✓' : ''}</div>
               </div>
             </td>`;
           }).join('')}
-          <td><button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button></td>
+          <td>${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}</td>
         </tr>
       `).join('');
     }
@@ -215,35 +290,37 @@
       <tfoot><tr><td class="account-cell" style="color:#fd8ec6;">合计</td>${footCells}<td></td></tr></tfoot>
     </table>`;
 
-    box.querySelectorAll('input.score').forEach(inp => {
-      inp.addEventListener('input', function(){
-        const a = this.dataset.acc, p = this.dataset.pf;
-        if (!data[a]) data[a] = {};
-        data[a][p] = this.value;
-        const n = parseInt(this.value, 10);
-        this.classList.toggle('highlight', !isNaN(n) && n >= 200);
-        this.classList.toggle('highlight-high', !isNaN(n) && n >= 500);
-        saveScores();
-        notifyDirty();
-        updateStats();
-        notifyResize();
+    if (!view) {
+      box.querySelectorAll('input.score').forEach(inp => {
+        inp.addEventListener('input', function(){
+          const a = this.dataset.acc, p = this.dataset.pf;
+          if (!data[a]) data[a] = {};
+          data[a][p] = this.value;
+          const n = parseInt(this.value, 10);
+          this.classList.toggle('highlight', !isNaN(n) && n >= 200);
+          this.classList.toggle('highlight-high', !isNaN(n) && n >= 500);
+          saveScores();
+          notifyDirty();
+          updateStats();
+          notifyResize();
+        });
       });
-    });
 
-    box.querySelectorAll('.daily-check').forEach(el => {
-      el.addEventListener('click', function(){
-        const a = this.dataset.acc, p = this.dataset.pf;
-        if (!daily[a]) daily[a] = {};
-        daily[a][p] = !daily[a][p];
-        if (dailyDate !== todayStr()) dailyDate = todayStr();
-        this.classList.toggle('checked');
-        this.textContent = daily[a][p] ? '✓' : '';
-        saveDaily();
-        notifyDirty();
-        updateStats();
-        notifyResize();
+      box.querySelectorAll('.daily-check').forEach(el => {
+        el.addEventListener('click', function(){
+          const a = this.dataset.acc, p = this.dataset.pf;
+          if (!daily[a]) daily[a] = {};
+          daily[a][p] = !daily[a][p];
+          if (dailyDate !== todayStr()) dailyDate = todayStr();
+          this.classList.toggle('checked');
+          this.textContent = daily[a][p] ? '✓' : '';
+          saveDaily();
+          notifyDirty();
+          updateStats();
+          notifyResize();
+        });
       });
-    });
+    }
 
     box.querySelectorAll('.del-btn').forEach(btn => {
       btn.addEventListener('click', function(){ requestDeleteAccount(this.dataset.acc); });
@@ -254,17 +331,20 @@
   }
 
   function updateStats() {
+    const view = historyView;
+    const srcData = view ? (view.data || {}) : data;
+    const srcDaily = view ? (view.daily || {}) : daily;
     let grand = 0;
     const colTotals = PLATFORMS.map(() => 0);
     let checkedCount = 0;
     ACCOUNTS.forEach(a => {
       PLATFORMS.forEach((p, idx) => {
-        const raw = (data[a] && data[a][p] !== undefined) ? data[a][p] : '';
+        const raw = (srcData[a] && srcData[a][p] !== undefined) ? srcData[a][p] : '';
         const n = parseInt(raw, 10);
         const val = isNaN(n) ? 0 : n;
         grand += val;
         colTotals[idx] += val;
-        if (daily[a] && daily[a][p]) checkedCount++;
+        if (srcDaily[a] && srcDaily[a][p]) checkedCount++;
       });
     });
     PLATFORMS.forEach((_, idx) => {
@@ -280,6 +360,7 @@
   }
 
   function clearScores() {
+    if (historyView) { alert('正在查看历史数据，请先切回「今天」再操作'); return; }
     if (!ACCOUNTS.length) { alert('当前没有账号，无需清空积分'); return; }
     let has = false;
     ACCOUNTS.forEach(a => {
@@ -301,6 +382,7 @@
   }
 
   function clearTasks() {
+    if (historyView) { alert('正在查看历史数据，请先切回「今天」再操作'); return; }
     if (!ACCOUNTS.length) { alert('当前没有账号，无需重置任务'); return; }
     let has = false;
     ACCOUNTS.forEach(a => {
@@ -426,6 +508,9 @@
     if (!Object.keys(daily).length) daily = dailyLoaded.daily;
     if (!dailyDate) dailyDate = dailyLoaded.dailyDate;
 
+    history = loadHistory();
+    viewDate = todayStr();
+
     syncDataWithAccounts();
     if (checkDailyReset()) {
       renderAll();
@@ -433,6 +518,7 @@
     } else {
       renderAll();
     }
+    selectDate(localStorage.getItem('bang_view_date') || todayStr());
     document.getElementById('clearScoresBtn').addEventListener('click', clearScores);
     document.getElementById('clearTasksBtn').addEventListener('click', clearTasks);
     setInterval(() => { if (checkDailyReset()) clearDailyChecksDom(); }, 60 * 1000);

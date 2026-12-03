@@ -8,18 +8,18 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
   .check-box {
-    width: 22px; height: 22px; border-radius: 6px; border: 2px solid #f0d6e4; background: white;
+    width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #f0d6e4; background: white;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    transition: 0.15s; font-size: 14px; color: transparent; font-weight: bold; user-select: none; flex-shrink: 0;
+    transition: 0.15s; font-size: 12px; color: transparent; font-weight: bold; user-select: none; flex-shrink: 0;
   }
-  .check-box:hover { border-color: #fd8ec6; }
+  .check-box:hover:not(.disabled) { border-color: #ff8f40; }
   .check-box.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
   .daily-check {
-    width: 22px; height: 22px; border-radius: 6px; border: 2px solid #f0d6e4; background: white;
+    width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #f0d6e4; background: white;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    transition: 0.15s; font-size: 14px; color: transparent; font-weight: bold; user-select: none;
+    transition: 0.15s; font-size: 12px; color: transparent; font-weight: bold; user-select: none;
   }
-  .daily-check:hover { border-color: #ff8f40; }
+  .daily-check:hover:not(.disabled) { border-color: #ff8f40; }
   .daily-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
   .shared-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 38px; }
   .timer-text {
@@ -52,11 +52,11 @@
     background: rgba(34, 197, 94, 0.06); font-weight: 700;
   }
   .disable-check {
-    width: 20px; height: 20px; border-radius: 5px; border: 2px solid #f0d6e4; background: white;
+    width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #f0d6e4; background: white;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     transition: 0.15s; font-size: 12px; color: transparent; font-weight: bold; user-select: none;
   }
-  .disable-check:hover { border-color: #ff8f40; }
+  .disable-check:hover:not(.disabled) { border-color: #ff8f40; }
   .disable-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
   .del-btn {
     width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(231,76,60,0.35);
@@ -68,11 +68,11 @@
   tr.row-disabled .account-text { color: #bbb; text-decoration: line-through; }
   tr.row-disabled .remark-input,
   tr.row-disabled .power-input { background: #fafafa; color: #bbb; }
-  .check-box.disabled, .daily-check.disabled {
-    background: #f3f3f3; border-color: #e0e0e0; cursor: not-allowed;
+  .check-box.disabled, .daily-check.disabled, .disable-check.disabled {
+    background: #fafafa; border-color: #e0e0e0; cursor: not-allowed;
     pointer-events: none; color: transparent;
   }
-  .check-box.checked.disabled, .daily-check.checked.disabled {
+  .check-box.checked.disabled, .daily-check.checked.disabled, .disable-check.checked.disabled {
     background: #d9d9d9; border-color: #d0d0d0; color: #fff;
   }
   .timer-text.disabled-timer { pointer-events: none; text-decoration: none; cursor: default; }
@@ -163,6 +163,7 @@
   const GROUPS_STORAGE_KEY  = 'bang_power_groups';
   const CURRENT_GROUP_KEY   = 'bang_power_current_group';
   const TEAM_SUB_STORAGE_KEY = 'bang_power_team_sub';
+  const HISTORY_STORAGE_KEY = 'bang_power_history'; // 每日最后更新快照
 
   const TEAM_SUB_COUNT = 3;
   const TEAM_SUB_LABELS = ['团建电力1', '团建电力2', '团建电力3'];
@@ -176,6 +177,11 @@
   let groups = ['组1'];
   let currentGroup = '组1';
   let currentTeamSub = 0;
+
+  // ===== 日期切换 / 每日快照 =====
+  let history = {};
+  let viewDate = '';
+  let historyView = null;
 
   let modalRequestCounter = 0;
   const pendingModalResolvers = {};
@@ -319,6 +325,7 @@
   function saveRecords() {
     if (!ACCOUNTS.length) return;
     localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(records));
+    recordHistory();
   }
 
   // ===== daily =====
@@ -336,7 +343,72 @@
   }
   function savePowerDaily() {
     localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify({ daily, dailyDate }));
+    recordHistory();
   }
+
+  // ===== 快照：每日最后一次更新 =====
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+      const obj = raw ? JSON.parse(raw) : null;
+      if (obj && typeof obj === 'object') return obj;
+    } catch(e) {}
+    return {};
+  }
+  function saveHistory() {
+    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+  }
+  function recordHistory() {
+    if (!ACCOUNTS.length || historyView) return;   // 历史查看时不记录
+    history[todayStr()] = {
+      savedAt: Date.now(),
+      records: JSON.parse(JSON.stringify(records)),
+      daily: JSON.parse(JSON.stringify(daily)),
+      dailyDate: dailyDate,
+      groups: groups.slice(),
+      currentGroup: currentGroup,
+      currentTeamSub: currentTeamSub
+    };
+    const keys = Object.keys(history).sort();
+    while (keys.length > 90) { delete history[keys.shift()]; }
+    saveHistory();
+  }
+
+  // ===== 日期切换（跟随主页统一日期） =====
+  function selectDate(dateStr) {
+    const today = todayStr();
+    const snap = dateStr ? history[dateStr] : null;
+    if (dateStr === today) {
+      viewDate = today;
+      historyView = null;
+    } else if (snap) {
+      viewDate = dateStr;
+      historyView = {
+        date: dateStr,
+        savedAt: snap.savedAt || 0,
+        records: snap.records || {},
+        daily: snap.daily || {},
+        dailyDate: snap.dailyDate || '',
+        groups: Array.isArray(snap.groups) ? snap.groups : ['组1'],
+        currentGroup: snap.currentGroup || '组1',
+        currentTeamSub: typeof snap.currentTeamSub === 'number' ? snap.currentTeamSub : 0
+      };
+    } else {
+      // 该日此模块无快照：以空数据只读展示
+      viewDate = dateStr || today;
+      historyView = viewDate === today ? null : {
+        date: viewDate, savedAt: 0, records: {}, daily: {}, dailyDate: viewDate,
+        groups: ['组1'], currentGroup: '组1', currentTeamSub: 0
+      };
+    }
+    document.body.classList.toggle('history-view', !!historyView);
+    renderPower();
+  }
+  window.addEventListener('message', function(e) {
+    if (!e.data || e.data.type !== 'view-date') return;
+    if (e.data.date === viewDate) return;
+    selectDate(e.data.date);
+  });
 
   function checkDailyReset() {
     if (!ACCOUNTS.length) return false;
@@ -353,6 +425,7 @@
   }
 
   function clearDailyChecksDom() {
+    if (historyView) return;
     document.querySelectorAll('.daily-check').forEach(el => {
       el.classList.remove('checked');
       el.textContent = '';
@@ -460,6 +533,17 @@
     </div>`;
   }
 
+  function sharedHtmlHistory(acc, r, disabled) {
+    const done = !!(r && r.done);
+    const cls = 'check-box' + (done ? ' checked' : '') + (disabled ? ' disabled' : '');
+    const timerCls = 'timer-text idle disabled-timer';
+    const timerText = done ? '已做' : '—';
+    return `<div class="shared-cell">
+      <div class="${cls}" data-acc="${escapeHtml(acc)}" data-pf="${SHARED}">${done ? '✓' : ''}</div>
+      <span class="${timerCls}">${timerText}</span>
+    </div>`;
+  }
+
   function teamHeadHtml() {
     const items = TEAM_SUB_LABELS.map((l, i) =>
       `<div class="td-item${i === currentTeamSub ? ' active' : ''}" data-sub="${i}">${escapeHtml(l)}</div>`
@@ -506,31 +590,38 @@
   }
 
   function renderPower() {
+    const view = historyView;
+    const srcRecords = view ? (view.records || {}) : records;
+    const srcDaily = view ? (view.daily || {}) : daily;
+    const viewGroup = view ? view.currentGroup : currentGroup;
+    const viewTeamSub = view ? view.currentTeamSub : currentTeamSub;
     const box = document.getElementById('powerTableBox');
     let rows = '';
     if (ACCOUNTS.length === 0) {
       rows = `<tr class="empty-row"><td colspan="9">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
     } else {
       rows = ACCOUNTS.map((a, idx) => {
-        const rec = records[a] || {};
+        const rec = srcRecords[a] || {};
         const disabled = !!rec.disabled;
         const remark = rec.remark || '';
         ensureGroupOnRecord(rec);
-        const g = rec.groups[currentGroup] || { teamPowers: emptyTeamPowers(), personalPower: '' };
+        const g = rec.groups[viewGroup] || { teamPowers: emptyTeamPowers(), personalPower: '' };
         const teamPowers = Array.isArray(g.teamPowers) ? g.teamPowers : emptyTeamPowers();
-        const teamPower = teamPowers[currentTeamSub] || '';
+        const teamPower = teamPowers[viewTeamSub] || '';
         const personalPower = g.personalPower || '';
         const isHigh = parseInt(personalPower, 10) >= 18000;
+        const dailyAndroid = !!(srcDaily[a] && srcDaily[a]['安卓']);
+        const dailyIos = !!(srcDaily[a] && srcDaily[a]['苹果']);
         return `<tr data-acc="${escapeHtml(a)}" class="${disabled ? 'row-disabled' : ''}">
           <td class="account-cell" title="${escapeHtml(a)}"><span class="account-text">${idx + 1}. ${escapeHtml(a)}</span></td>
-          <td>${dailyCheckHtml(a, '安卓', !!(daily[a] && daily[a]['安卓']), disabled)}</td>
-          <td>${dailyCheckHtml(a, '苹果', !!(daily[a] && daily[a]['苹果']), disabled)}</td>
-          <td>${sharedHtml(a, rec[SHARED] || { done: false, ts: 0 }, disabled)}</td>
-          <td><input class="power-input" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-field="teamPower" data-sub="${currentTeamSub}" value="${escapeHtml(teamPower)}"></td>
-          <td><input class="power-input${isHigh ? ' highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-field="personalPower" value="${escapeHtml(personalPower)}"></td>
-          <td><input class="remark-input" type="text" placeholder="备注" data-acc="${escapeHtml(a)}" value="${escapeHtml(remark)}"></td>
-          <td><div class="disable-check ${disabled ? 'checked' : ''}" data-acc="${escapeHtml(a)}" title="${disabled ? '取消无法使用' : '标记为无法使用'}">${disabled ? '✕' : ''}</div></td>
-          <td><button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button></td>
+          <td>${dailyCheckHtml(a, '安卓', dailyAndroid, disabled || !!view)}</td>
+          <td>${dailyCheckHtml(a, '苹果', dailyIos, disabled || !!view)}</td>
+          <td>${view ? sharedHtmlHistory(a, rec[SHARED], disabled) : sharedHtml(a, rec[SHARED] || { done: false, ts: 0 }, disabled)}</td>
+          <td><input class="power-input" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-field="teamPower" data-sub="${viewTeamSub}" value="${escapeHtml(teamPower)}" ${view ? 'disabled' : ''}></td>
+          <td><input class="power-input${isHigh ? ' highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-field="personalPower" value="${escapeHtml(personalPower)}" ${view ? 'disabled' : ''}></td>
+          <td><input class="remark-input" type="text" placeholder="备注" data-acc="${escapeHtml(a)}" value="${escapeHtml(remark)}" ${view ? 'disabled' : ''}></td>
+          <td><div class="disable-check ${disabled ? 'checked' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" title="${disabled ? '取消无法使用' : '标记为无法使用'}">${disabled ? '✕' : ''}</div></td>
+          <td>${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}</td>
         </tr>`;
       }).join('');
     }
@@ -542,7 +633,7 @@
       <thead><tr>
         <th style="text-align:left;padding-left:6px;">账号</th>
         <th>安卓</th><th>苹果</th><th>盲盒</th>
-        <th>${teamHeadHtml()}</th>
+        <th>${view ? escapeHtml(TEAM_SUB_LABELS[viewTeamSub]) : teamHeadHtml()}</th>
         <th>个人电力</th><th>备注</th><th>无法使用</th><th>操作</th>
       </tr></thead>
       <tbody>${rows}</tbody>
@@ -557,71 +648,73 @@
       </tr></tfoot>
     </table>`;
 
-    bindTeamDropdown();
+    if (!view) bindTeamDropdown();
 
-    box.querySelectorAll('.daily-check:not(.disabled)').forEach(el => {
-      el.addEventListener('click', function(){ toggleDaily(this.dataset.acc, this.dataset.pf); });
-    });
-    box.querySelectorAll('.check-box:not(.disabled)').forEach(el => {
-      el.addEventListener('click', function(){ toggleShared(this.dataset.acc); });
-    });
-    box.querySelectorAll('.timer-text').forEach(el => {
-      if (el.classList.contains('disabled-timer')) return;
-      el.addEventListener('click', function(e){ e.stopPropagation(); manualEditSharedTime(this.dataset.acc); });
-    });
-    box.querySelectorAll('input.power-input').forEach(inp => {
-      inp.addEventListener('input', function(){
-        const acc = this.dataset.acc, field = this.dataset.field, sub = parseInt(this.dataset.sub, 10);
-        if (!records[acc]) return;
-        ensureGroupOnRecord(records[acc]);
-        const grp = records[acc].groups[currentGroup];
-        if (field === 'teamPower') {
-          if (!Array.isArray(grp.teamPowers)) grp.teamPowers = emptyTeamPowers();
-          grp.teamPowers[sub] = this.value;
-        } else {
-          grp[field] = this.value;
-          if (field === 'personalPower') {
-            this.classList.toggle('highlight', parseInt(this.value, 10) >= 18000);
+    if (!view) {
+      box.querySelectorAll('.daily-check:not(.disabled)').forEach(el => {
+        el.addEventListener('click', function(){ toggleDaily(this.dataset.acc, this.dataset.pf); });
+      });
+      box.querySelectorAll('.check-box:not(.disabled)').forEach(el => {
+        el.addEventListener('click', function(){ toggleShared(this.dataset.acc); });
+      });
+      box.querySelectorAll('.timer-text').forEach(el => {
+        if (el.classList.contains('disabled-timer')) return;
+        el.addEventListener('click', function(e){ e.stopPropagation(); manualEditSharedTime(this.dataset.acc); });
+      });
+      box.querySelectorAll('input.power-input').forEach(inp => {
+        inp.addEventListener('input', function(){
+          const acc = this.dataset.acc, field = this.dataset.field, sub = parseInt(this.dataset.sub, 10);
+          if (!records[acc]) return;
+          ensureGroupOnRecord(records[acc]);
+          const grp = records[acc].groups[currentGroup];
+          if (field === 'teamPower') {
+            if (!Array.isArray(grp.teamPowers)) grp.teamPowers = emptyTeamPowers();
+            grp.teamPowers[sub] = this.value;
+          } else {
+            grp[field] = this.value;
+            if (field === 'personalPower') {
+              this.classList.toggle('highlight', parseInt(this.value, 10) >= 18000);
+            }
           }
-        }
-        saveRecords();
-        notifyDirty();
-        updatePowerStats();
-        notifyResize();
+          saveRecords();
+          notifyDirty();
+          updatePowerStats();
+          notifyResize();
+        });
       });
-    });
-    box.querySelectorAll('input.remark-input').forEach(inp => {
-      inp.addEventListener('change', function(){
-        const acc = this.dataset.acc;
-        if (!records[acc]) return;
-        records[acc].remark = this.value;
-        saveRecords();
-        notifyDirty();
+      box.querySelectorAll('input.remark-input').forEach(inp => {
+        inp.addEventListener('change', function(){
+          const acc = this.dataset.acc;
+          if (!records[acc]) return;
+          records[acc].remark = this.value;
+          saveRecords();
+          notifyDirty();
+        });
+        inp.addEventListener('blur', function(){
+          const acc = this.dataset.acc;
+          if (!records[acc]) return;
+          records[acc].remark = this.value;
+          saveRecords();
+          notifyDirty();
+        });
       });
-      inp.addEventListener('blur', function(){
-        const acc = this.dataset.acc;
-        if (!records[acc]) return;
-        records[acc].remark = this.value;
-        saveRecords();
-        notifyDirty();
+      box.querySelectorAll('.disable-check:not(.disabled)').forEach(el => {
+        el.addEventListener('click', function(){
+          const acc = this.dataset.acc;
+          if (!records[acc]) return;
+          records[acc].disabled = !records[acc].disabled;
+          if (records[acc].disabled) {
+            if (!daily[acc]) daily[acc] = {};
+            DAILY_PLATFORMS.forEach(p => { daily[acc][p] = false; });
+            records[acc][SHARED] = { done: false, ts: 0 };
+          }
+          saveRecords();
+          savePowerDaily();
+          notifyDirty();
+          renderPower();
+        });
       });
-    });
-    box.querySelectorAll('.disable-check').forEach(el => {
-      el.addEventListener('click', function(){
-        const acc = this.dataset.acc;
-        if (!records[acc]) return;
-        records[acc].disabled = !records[acc].disabled;
-        if (records[acc].disabled) {
-          if (!daily[acc]) daily[acc] = {};
-          DAILY_PLATFORMS.forEach(p => { daily[acc][p] = false; });
-          records[acc][SHARED] = { done: false, ts: 0 };
-        }
-        saveRecords();
-        savePowerDaily();
-        notifyDirty();
-        renderPower();
-      });
-    });
+    }
     box.querySelectorAll('.del-btn').forEach(btn => {
       btn.addEventListener('click', function(){ requestDeleteAccount(this.dataset.acc); });
     });
@@ -707,40 +800,48 @@
   }
 
   function updatePowerStats() {
-    const activeAccounts = ACCOUNTS.filter(a => records[a] && !records[a].disabled);
+    const view = historyView;
+    const srcRecords = view ? (view.records || {}) : records;
+    const srcDaily = view ? (view.daily || {}) : daily;
+    const viewGroup = view ? view.currentGroup : currentGroup;
+    const viewTeamSub = view ? view.currentTeamSub : currentTeamSub;
+    const activeAccounts = ACCOUNTS.filter(a => srcRecords[a] && !srcRecords[a].disabled);
     let dailyDone = 0;
     activeAccounts.forEach(a => {
-      if (daily[a] && daily[a]['安卓']) dailyDone++;
-      if (daily[a] && daily[a]['苹果']) dailyDone++;
+      if (srcDaily[a] && srcDaily[a]['安卓']) dailyDone++;
+      if (srcDaily[a] && srcDaily[a]['苹果']) dailyDone++;
     });
     const dailyTotal = activeAccounts.length * 2;
 
     let nextTs = 0, hasActive = false;
-    activeAccounts.forEach(a => {
-      const rec = records[a] || {};
-      const st = getSharedStatus(rec[SHARED]);
-      if (st.phase === 'cooldown') {
-        if (!hasActive || st.nextTs < nextTs) { nextTs = st.nextTs; hasActive = true; }
-      }
-    });
+    if (!view) {
+      activeAccounts.forEach(a => {
+        const rec = srcRecords[a] || {};
+        const st = getSharedStatus(rec[SHARED]);
+        if (st.phase === 'cooldown') {
+          if (!hasActive || st.nextTs < nextTs) { nextTs = st.nextTs; hasActive = true; }
+        }
+      });
+    }
 
     const da = document.getElementById('powerDoneAccounts');
     if (da) da.textContent = `${dailyDone} / ${dailyTotal}`;
 
     const nextEl = document.getElementById('powerNextTime');
     if (nextEl) {
-      if (hasActive) { nextEl.textContent = formatTimeMinute(nextTs); nextEl.style.color = '#ff8f40'; }
+      if (view) { nextEl.textContent = '—'; nextEl.style.color = '#999'; }
+      else if (hasActive) { nextEl.textContent = formatTimeMinute(nextTs); nextEl.style.color = '#ff8f40'; }
       else { nextEl.textContent = activeAccounts.length > 0 ? '全部可做' : '—'; nextEl.style.color = '#22c55e'; }
     }
 
     // 表尾合计：当前组 + 当前团建子组 + 个人电力
     let teamSum = 0, personalSum = 0;
     ACCOUNTS.forEach(a => {
-      const rec = records[a] || {};
+      const rec = srcRecords[a] || {};
       ensureGroupOnRecord(rec);
-      const g = rec.groups[currentGroup] || { teamPowers: emptyTeamPowers(), personalPower: '' };
+      const g = rec.groups[viewGroup] || { teamPowers: emptyTeamPowers(), personalPower: '' };
       const tp = Array.isArray(g.teamPowers) ? g.teamPowers : emptyTeamPowers();
-      const t = parseInt(tp[currentTeamSub], 10);
+      const t = parseInt(tp[viewTeamSub], 10);
       const p = parseInt(g.personalPower, 10);
       if (!isNaN(t)) teamSum += t;
       if (!isNaN(p)) personalSum += p;
@@ -749,7 +850,7 @@
     // 顶部「电力总和」：所有电力组 × 所有团建子组 + 所有个人电力
     let grandTotal = 0;
     ACCOUNTS.forEach(a => {
-      const rec = records[a] || {};
+      const rec = srcRecords[a] || {};
       ensureGroupOnRecord(rec);
       Object.keys(rec.groups || {}).forEach(gName => {
         const g = rec.groups[gName];
@@ -767,10 +868,11 @@
     const sumEl = document.getElementById('powerSum');
     if (sumEl) sumEl.textContent = grandTotal.toLocaleString();
 
-    const androidDone = activeAccounts.filter(a => daily[a] && daily[a]['安卓']).length;
-    const iosDone = activeAccounts.filter(a => daily[a] && daily[a]['苹果']).length;
+    const androidDone = activeAccounts.filter(a => srcDaily[a] && srcDaily[a]['安卓']).length;
+    const iosDone = activeAccounts.filter(a => srcDaily[a] && srcDaily[a]['苹果']).length;
     const sharedDone = activeAccounts.filter(a => {
-      const st = getSharedStatus(records[a] && records[a][SHARED]);
+      if (view) return !!(srcRecords[a] && srcRecords[a][SHARED] && srcRecords[a][SHARED].done);
+      const st = getSharedStatus(srcRecords[a] && srcRecords[a][SHARED]);
       return st.phase === 'cooldown';
     }).length;
 
@@ -792,6 +894,7 @@
   function startTimer() {
     if (timerInterval) clearInterval(timerInterval);
     timerInterval = setInterval(() => {
+      if (historyView) return;   // 历史查看时不刷新计时
       if (checkDailyReset()) clearDailyChecksDom();
       document.querySelectorAll('.shared-cell').forEach(cell => {
         const timerEl = cell.querySelector('.timer-text');
@@ -822,6 +925,7 @@
   }
 
   function clearPowerData() {
+    if (historyView) { showAlert('历史查看', '正在查看历史数据，请先切回「今天」再操作'); return; }
     if (!ACCOUNTS.length) { showAlert('提示', '当前没有账号，无需清空数据'); return; }
     let has = false;
     ACCOUNTS.forEach(a => {
@@ -848,6 +952,7 @@
   }
 
   function resetPowerTasks() {
+    if (historyView) { showAlert('历史查看', '正在查看历史数据，请先切回「今天」再操作'); return; }
     if (!ACCOUNTS.length) { showAlert('提示', '当前没有账号'); return; }
     let has = false;
     ACCOUNTS.forEach(a => {
@@ -868,6 +973,7 @@
   }
 
   function resetPowerBlind() {
+    if (historyView) { showAlert('历史查看', '正在查看历史数据，请先切回「今天」再操作'); return; }
     if (!ACCOUNTS.length) { showAlert('提示', '当前没有账号'); return; }
     let has = false;
     ACCOUNTS.forEach(a => {
@@ -1025,6 +1131,9 @@
     if (!Object.keys(daily).length) daily = dailyLoaded.daily;
     if (!dailyDate) dailyDate = dailyLoaded.dailyDate;
 
+    history = loadHistory();
+    viewDate = todayStr();
+
     syncRecordsWithAccounts();
     if (checkDailyReset()) {
       renderPower();
@@ -1032,6 +1141,7 @@
     } else {
       renderPower();
     }
+    selectDate(localStorage.getItem('bang_view_date') || todayStr());
 
     document.getElementById('powerClearDataBtn').addEventListener('click', clearPowerData);
     document.getElementById('powerResetTasksBtn').addEventListener('click', resetPowerTasks);

@@ -16,6 +16,7 @@
   }
   .header-area { max-width: 1600px; margin: 0 auto 6px; text-align: center; padding: 0 4px; }
   .header-area h1 { color: #fd8ec6; font-size: 18px; margin: 22px 0 10px; }
+  .header-area #headerDateSwitch { display: inline-flex; margin-bottom: 12px; }
   .header-area .subtitle { color: #999; font-size: 12px; margin-bottom: 6px; }
   .auth-row { max-width: 1600px; margin: 0 auto 12px; display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 0 4px; }
   .auth-text-btn { background: transparent; border: none; color: #fd8ec6; font-size: 13px; font-weight: bold; cursor: pointer; padding: 2px 0; font-family: inherit; transition: 0.15s; white-space: nowrap; }
@@ -190,7 +191,11 @@
 
   <div class="header-area">
     <h1 id="exportTitle">穆祉丞051</h1>
-    <div class="subtitle" id="exportSubtitle">专注EP</div>
+    <div class="date-switch" id="headerDateSwitch">
+      <button id="datePrevBtn" title="前一天">‹</button>
+      <input type="date" id="datePick">
+      <button id="dateNextBtn" title="后一天">›</button>
+    </div>
   </div>
 
   <div class="auth-row" id="authBar">
@@ -446,6 +451,7 @@
       setLocalChangeNow(ts);
       cloudLastUpdatedAt = serverUpdatedAt || new Date(ts).toISOString();
       setCloudStatus('已从云端同步', 'ok');
+      renderGlobalDatePicker();
       reloadIframes();
     }
 
@@ -641,6 +647,76 @@
       document.querySelectorAll('.module-card iframe').forEach(iframe => {
         try { iframe.contentWindow.location.reload(); } catch(e) {}
       });
+    }
+
+    // ===== 全局日期切换（统一控制四个模块） =====
+    const VIEW_DATE_KEY = 'bang_view_date';
+    const HISTORY_STORAGE_KEYS = {
+      power: 'bang_power_history',
+      youni: 'bang_youni_history',
+      coin: 'bang_coin_history',
+      play: 'bang_play_history'
+    };
+
+    function globalAvailDates() {
+      const set = new Set([todayStr()]);
+      Object.keys(HISTORY_STORAGE_KEYS).forEach(k => {
+        try {
+          const raw = localStorage.getItem(HISTORY_STORAGE_KEYS[k]);
+          if (raw) Object.keys(JSON.parse(raw)).forEach(d => set.add(d));
+        } catch(e) {}
+      });
+      return [...set].sort();
+    }
+    function isValidViewDate(d) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= todayStr();
+    }
+    function currentViewDate() {
+      const d = localStorage.getItem(VIEW_DATE_KEY);
+      return isValidViewDate(d) ? d : todayStr();
+    }
+    function hasSnapshotOn(d) {
+      return globalAvailDates().includes(d);
+    }
+    function renderGlobalDatePicker() {
+      const inp = document.getElementById('datePick');
+      if (!inp) return;
+      inp.max = todayStr();
+      inp.value = currentViewDate();
+    }
+    function broadcastViewDate() {
+      const d = currentViewDate();
+      document.querySelectorAll('.module-card iframe').forEach(iframe => {
+        try { iframe.contentWindow.postMessage({ type: 'view-date', date: d }, '*'); } catch(e) {}
+      });
+    }
+    function setViewDate(d) {
+      if (!isValidViewDate(d)) {
+        renderGlobalDatePicker();
+        return;
+      }
+      localStorage.setItem(VIEW_DATE_KEY, d);
+      renderGlobalDatePicker();
+      broadcastViewDate();
+    }
+    function shiftDateStr(d, dir) {
+      const parts = d.split('-').map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2] + dir);
+      return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    }
+    function changeGlobalDate(dir) {
+      const next = shiftDateStr(currentViewDate(), dir);
+      if (next > todayStr() || next < '2020-01-01') return;
+      setViewDate(next);
+    }
+    function initGlobalDateSwitch() {
+      renderGlobalDatePicker();
+      const inp = document.getElementById('datePick');
+      if (inp) inp.addEventListener('change', function(){ setViewDate(this.value); });
+      const prev = document.getElementById('datePrevBtn');
+      const next = document.getElementById('dateNextBtn');
+      if (prev) prev.addEventListener('click', function(){ changeGlobalDate(-1); });
+      if (next) next.addEventListener('click', function(){ changeGlobalDate(1); });
     }
 
     // ===== 账号管理 =====
@@ -882,7 +958,7 @@
       }
       try {
         const title = document.getElementById('exportTitle').textContent;
-        const subtitle = document.getElementById('exportSubtitle').textContent;
+        const subtitle = currentViewDate().slice(5).replace('-', '/');
         const cards = document.querySelectorAll('.module-card');
         const results = [];
         for (let i = 0; i < cards.length; i++) {
@@ -1266,6 +1342,7 @@
     initGlobalToolbar();
     initBackupToolbar();
     initModuleTabs();
+    initGlobalDateSwitch();
     initSupabase();
   </script>
 </body>
