@@ -507,6 +507,7 @@
     } else {
       renderAll();
     }
+    if (window.top === window) localStorage.setItem('bang_view_date', todayStr());
     selectDate(localStorage.getItem('bang_view_date') || todayStr());
     document.getElementById('clearDataBtn').addEventListener('click', clearData);
     document.getElementById('resetTasksBtn').addEventListener('click', resetTasks);

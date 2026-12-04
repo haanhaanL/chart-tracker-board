@@ -17,6 +17,7 @@
   }
   .daily-check:not(.disabled):hover { border-color: #ff8f40; }
   .daily-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  .daily-check.checked.level-2 { background: #f769b5; border-color: #f769b5; }
   .daily-check.disabled {
     background: #fafafa; border-color: #e0e0e0; cursor: not-allowed;
     pointer-events: none; color: transparent;
@@ -122,7 +123,16 @@
       if (raw) {
         const obj = JSON.parse(raw);
         if (obj && typeof obj === 'object' && obj.daily && typeof obj.daily === 'object') {
-          return { daily: obj.daily, dailyDate: typeof obj.dailyDate === 'string' ? obj.dailyDate : '' };
+          const d = obj.daily;
+          // 旧布尔勾选迁移：true 视为已满 +20
+          Object.keys(d).forEach(a => {
+            if (d[a] && typeof d[a] === 'object') {
+              Object.keys(d[a]).forEach(p => {
+                d[a][p] = d[a][p] === true ? 2 : (Math.min(parseInt(d[a][p], 10) || 0, 2));
+              });
+            }
+          });
+          return { daily: d, dailyDate: typeof obj.dailyDate === 'string' ? obj.dailyDate : '' };
         }
       }
     } catch(e) {}
@@ -196,7 +206,7 @@
     if (dailyDate === today) return false;
     ACCOUNTS.forEach(a => {
       if (!daily[a]) daily[a] = {};
-      PLATFORMS.forEach(p => { daily[a][p] = false; });
+      PLATFORMS.forEach(p => { daily[a][p] = 0; });
     });
     dailyDate = today;
     saveDaily();          // 只写 daily，不碰 scores
@@ -236,7 +246,7 @@
       if (!daily[a]) daily[a] = {};
       PLATFORMS.forEach(p => {
         if (data[a][p] === undefined) data[a][p] = '';
-        if (daily[a][p] === undefined) daily[a][p] = false;
+        if (daily[a][p] === undefined) daily[a][p] = 0;
       });
     });
 
@@ -259,14 +269,15 @@
           <td class="account-cell" title="${escapeHtml(a)}"><span class="account-text">${idx + 1}. ${escapeHtml(a)}</span></td>
           ${PLATFORMS.map(p => {
             const val = (srcData[a] && srcData[a][p]) ? srcData[a][p] : '';
-            const isDone = !!(srcDaily[a] && srcDaily[a][p]);
+            const lvl = Math.min(parseInt(srcDaily[a] && srcDaily[a][p] ? srcDaily[a][p] : 0, 10) || 0, 2);
+            const isDone = lvl > 0;
             const numVal = parseInt(val, 10);
             const isHigh = !isNaN(numVal) && numVal >= 200;
             const isVeryHigh = !isNaN(numVal) && numVal >= 500;
             return `<td>
               <div class="platform-cell">
                 <input class="score ${isHigh ? 'highlight' : ''} ${isVeryHigh ? 'highlight-high' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}" ${view ? 'disabled' : ''}>
-                <div class="daily-check ${isDone ? 'checked' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${isDone ? '点击取消每日任务' : '点击标记每日任务完成'}">${isDone ? '✓' : ''}</div>
+                <div class="daily-check ${isDone ? 'checked' : ''} ${lvl >= 2 ? 'level-2' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${isDone ? (lvl >= 2 ? '今日已+20（最多+20）' : '再点一次+10（今日最多+20）') : '点击+10（今日最多+20）'}">${isDone ? '✓' : ''}</div>
               </div>
             </td>`;
           }).join('')}
@@ -310,10 +321,26 @@
         el.addEventListener('click', function(){
           const a = this.dataset.acc, p = this.dataset.pf;
           if (!daily[a]) daily[a] = {};
-          daily[a][p] = !daily[a][p];
+          const level = Math.min(parseInt(daily[a][p], 10) || 0, 2);
+          if (level >= 2) {   // 今日已满 +20
+            this.textContent = '✓';
+            return;
+          }
+          daily[a][p] = level + 1;
           if (dailyDate !== todayStr()) dailyDate = todayStr();
-          this.classList.toggle('checked');
-          this.textContent = daily[a][p] ? '✓' : '';
+          if (!data[a]) data[a] = {};
+          const cur = parseInt(data[a][p], 10) || 0;
+          data[a][p] = cur + 10;
+          const inp = this.parentElement.querySelector('input.score');
+          if (inp) {
+            inp.value = data[a][p];
+            inp.classList.toggle('highlight', data[a][p] >= 200);
+            inp.classList.toggle('highlight-high', data[a][p] >= 500);
+          }
+          if (daily[a][p] >= 2) this.classList.add('level-2');
+          this.classList.add('checked');
+          this.textContent = '✓';
+          saveScores();
           saveDaily();
           notifyDirty();
           updateStats();
@@ -392,7 +419,7 @@
     if (!confirm('确定要重置所有账号的每日任务勾选吗？积分会保留。')) return;
     ACCOUNTS.forEach(a => {
       if (!daily[a]) daily[a] = {};
-      PLATFORMS.forEach(p => { daily[a][p] = false; });
+      PLATFORMS.forEach(p => { daily[a][p] = 0; });
     });
     dailyDate = todayStr();
     saveDaily();
@@ -518,6 +545,7 @@
     } else {
       renderAll();
     }
+    if (window.top === window) localStorage.setItem('bang_view_date', todayStr());
     selectDate(localStorage.getItem('bang_view_date') || todayStr());
     document.getElementById('clearScoresBtn').addEventListener('click', clearScores);
     document.getElementById('clearTasksBtn').addEventListener('click', clearTasks);

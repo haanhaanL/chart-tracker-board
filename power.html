@@ -78,11 +78,8 @@
   .timer-text.disabled-timer { pointer-events: none; text-decoration: none; cursor: default; }
   .stats-row.three { grid-template-columns: repeat(3, 1fr); }
 
-  /* ===== 表格层级：保留 sticky 表头，同时抬高层级，防止下拉被 tfoot 遮住 ===== */
-  .table-box thead { position: sticky; top: 0; z-index: 30; }
-  .table-box thead th { position: sticky; top: 0; z-index: 30; background: inherit; }
-  .table-box tbody { position: relative; z-index: 10; }
-  .table-box tfoot { position: relative; z-index: 10; }
+  /* ===== 表格层级沿用 common.css；仅抬升打开了团建下拉的表头单元格，防止菜单被表尾遮挡 ===== */
+  .table-box thead th.menu-open { z-index: 1000; }
 
   /* ===== 自定义团建电力下拉 ===== */
   .team-dropdown {
@@ -563,9 +560,15 @@
     const menu = document.getElementById('teamDropdownMenu');
     if (!dd || !trigger || !menu) return;
 
+    const th = dd.closest('th');
+    function setOpen(open) {
+      dd.classList.toggle('open', open);
+      if (th) th.classList.toggle('menu-open', open);
+    }
+
     trigger.addEventListener('click', function(e){
       e.stopPropagation();
-      dd.classList.toggle('open');
+      setOpen(!dd.classList.contains('open'));
     });
 
     menu.querySelectorAll('.td-item').forEach(item => {
@@ -574,7 +577,7 @@
         const n = parseInt(this.dataset.sub, 10);
         currentTeamSub = (!isNaN(n) && n >= 0 && n < TEAM_SUB_COUNT) ? n : 0;
         saveTeamSub();
-        dd.classList.remove('open');
+        setOpen(false);
         renderPower();
       });
     });
@@ -584,7 +587,11 @@
       window.__teamDropdownGlobalBound = true;
       document.addEventListener('click', function(){
         const d = document.getElementById('teamDropdown');
-        if (d) d.classList.remove('open');
+        if (d && d.classList.contains('open')) {
+          d.classList.remove('open');
+          const t = d.closest('th');
+          if (t) t.classList.remove('menu-open');
+        }
       });
     }
   }
@@ -1141,6 +1148,7 @@
     } else {
       renderPower();
     }
+    if (window.top === window) localStorage.setItem('bang_view_date', todayStr());
     selectDate(localStorage.getItem('bang_view_date') || todayStr());
 
     document.getElementById('powerClearDataBtn').addEventListener('click', clearPowerData);

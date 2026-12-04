@@ -1342,6 +1342,8 @@
     initGlobalToolbar();
     initBackupToolbar();
     initModuleTabs();
+    // 每次进入网站默认当天日期
+    localStorage.setItem(VIEW_DATE_KEY, todayStr());
     initGlobalDateSwitch();
     initSupabase();
   </script>
