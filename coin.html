@@ -203,7 +203,7 @@
     if (!ACCOUNTS.length) return false;
     const today = todayStr();
     if (dailyDate === today) return false;
-    ACCOUNTS.forEach(a => { if (!daily[a]) daily[a] = false; });
+    ACCOUNTS.forEach(a => { daily[a] = false; });
     dailyDate = today;
     saveDaily();
     notifyDirty();

@@ -355,11 +355,19 @@
   function saveHistory() {
     localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
   }
+  // 历史快照不保留盲盒勾选/计时（盲盒状态只在当天实时生效）
+  function stripSharedFromRecords(src) {
+    const copy = JSON.parse(JSON.stringify(src || {}));
+    Object.keys(copy).forEach(a => {
+      if (copy[a] && typeof copy[a] === 'object') delete copy[a][SHARED];
+    });
+    return copy;
+  }
   function recordHistory() {
     if (!ACCOUNTS.length) return;   // 写的始终是实时数据，查看历史日期时也要记录（如跨天自动重置）
     history[todayStr()] = {
       savedAt: Date.now(),
-      records: JSON.parse(JSON.stringify(records)),
+      records: stripSharedFromRecords(records),
       daily: JSON.parse(JSON.stringify(daily)),
       dailyDate: dailyDate,
       groups: groups.slice(),
@@ -383,7 +391,7 @@
       historyView = {
         date: dateStr,
         savedAt: snap.savedAt || 0,
-        records: snap.records || {},
+        records: stripSharedFromRecords(snap.records),
         daily: snap.daily || {},
         dailyDate: snap.dailyDate || '',
         groups: Array.isArray(snap.groups) ? snap.groups : ['组1'],
@@ -888,7 +896,7 @@
     const ei = document.getElementById('pct-ios');
     if (ei) ei.textContent = `${iosDone} / ${activeAccounts.length}`;
     const es = document.getElementById('pct-shared');
-    if (es) es.textContent = `${sharedDone} / ${activeAccounts.length}`;
+    if (es) es.textContent = view ? '—' : `${sharedDone} / ${activeAccounts.length}`;
 
     const st = document.getElementById('sum-team');
     if (st) st.textContent = teamSum.toLocaleString();
