@@ -227,24 +227,24 @@
   </div>
 
   <div class="module-tabs" id="moduleTabs">
-    <button class="module-tab-btn active" data-module="power">电力</button>
-    <button class="module-tab-btn" data-module="youni">由你积分</button>
+    <button class="module-tab-btn active" data-module="youni">由你积分</button>
     <button class="module-tab-btn" data-module="coin">金币</button>
+    <button class="module-tab-btn" data-module="power">电力</button>
     <button class="module-tab-btn" data-module="play">刷播</button>
   </div>
 
   <div class="module-grid" id="moduleGrid">
-    <div class="module-card active" data-module="power">
-      <div class="module-title">电力（盲盒CD：4h）</div>
-      <iframe src="power.html" title="电力"></iframe>
-    </div>
-    <div class="module-card" data-module="youni">
+    <div class="module-card active" data-module="youni">
       <div class="module-title">由你积分（≥200）</div>
       <iframe src="youni.html" title="由你积分"></iframe>
     </div>
     <div class="module-card" data-module="coin">
       <div class="module-title">金币（≥16w）</div>
       <iframe src="coin.html" title="金币"></iframe>
+    </div>
+    <div class="module-card" data-module="power">
+      <div class="module-title">电力（盲盒CD：4h）</div>
+      <iframe src="power.html" title="电力"></iframe>
     </div>
     <div class="module-card" data-module="play">
       <div class="module-title">刷播</div>
@@ -1121,6 +1121,87 @@
       }
     }
 
+    const MODULE_EXPORT_FILES = { power: '电力图', youni: '由你图', coin: '金币图', play: '刷播图' };
+    let exportingSinglePng = false;
+
+    async function exportSinglePng(mod) {
+      if (exportingSinglePng) return;
+      const cardEl = document.querySelector(`.module-card[data-module="${mod}"]`);
+      const iframe = cardEl ? cardEl.querySelector('iframe') : null;
+      if (!iframe) return;
+      exportingSinglePng = true;
+      const isMobile = window.matchMedia('(max-width: 900px)').matches;
+      if (isMobile) { cardEl.classList.add('force-show'); await new Promise(r => setTimeout(r, 300)); }
+      try {
+        const dataURL = await requestModuleCapture(iframe);
+        if (!dataURL) { showAlert('导出失败', '（无法获取截图）'); return; }
+        const scale = 4;
+        const padding = 32 * scale, titleH = 24 * scale, subtitleH = 16 * scale, cardTitleH = 20 * scale;
+        const colW = 460 * scale;
+        const img = await loadImage(dataURL);
+        const contentH = colW * (img.height / img.width);
+        const rowH = contentH + cardTitleH;
+        const totalW = padding * 2 + colW;
+        const totalH = padding * 2 + titleH + subtitleH + rowH;
+        const canvas = document.createElement('canvas');
+        canvas.width = totalW; canvas.height = totalH;
+        const ctx = canvas.getContext('2d');
+        const bgGrad = ctx.createLinearGradient(0, 0, totalW, totalH);
+        bgGrad.addColorStop(0, '#ffedf6'); bgGrad.addColorStop(1, '#fff8f4');
+        ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, totalW, totalH);
+        const title = MODULE_TITLES[mod] || mod;
+        ctx.fillStyle = '#fd8ec6';
+        ctx.font = `bold ${16 * scale}px system-ui, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.fillText(title, totalW / 2, padding);
+        ctx.fillStyle = '#999';
+        ctx.font = `${8 * scale}px system-ui, sans-serif`;
+        ctx.fillText(currentViewDate().slice(5).replace('-', '/'), totalW / 2, padding + titleH);
+        const y = padding + titleH + subtitleH;
+        ctx.fillStyle = '#fff';
+        roundRect(ctx, padding, y, colW, rowH, 6 * scale); ctx.fill();
+        ctx.strokeStyle = 'rgba(234,54,144,0.15)'; ctx.lineWidth = 1 * scale;
+        roundRect(ctx, padding, y, colW, rowH, 6 * scale); ctx.stroke();
+        const titleGrad = ctx.createLinearGradient(padding, y, padding + colW, y + cardTitleH);
+        titleGrad.addColorStop(0, '#fd8ec6'); titleGrad.addColorStop(1, '#ff8f40');
+        ctx.fillStyle = titleGrad;
+        roundRectTop(ctx, padding, y, colW, cardTitleH, 6 * scale); ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = `bold ${8 * scale}px system-ui, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(MODULE_EXPORT_FILES[mod], padding + colW / 2, y + cardTitleH / 2);
+        const imgRatio = img.width / img.height;
+        const boxRatio = colW / (rowH - cardTitleH);
+        if (imgRatio > boxRatio) { ctx.drawImage(img, padding, y + cardTitleH, colW, colW / imgRatio); }
+        else { ctx.drawImage(img, padding + (colW - (rowH - cardTitleH) * imgRatio) / 2, y + cardTitleH, (rowH - cardTitleH) * imgRatio, rowH - cardTitleH); }
+        const wmText = 'mzc051';
+        const wmFontSize = 28 * scale;
+        ctx.save();
+        ctx.font = `900 ${wmFontSize}px system-ui, sans-serif`;
+        ctx.fillStyle = 'rgba(234, 54, 144, 0.08)';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let wy = -wmFontSize * 4, stepY = 120 * scale; wy < canvas.height + stepY; wy += stepY) {
+          for (let wx = -wmFontSize * 2, stepX = 200 * scale; wx < canvas.width + stepX; wx += stepX) {
+            ctx.save(); ctx.translate(wx, wy); ctx.rotate(-25 * Math.PI / 180); ctx.fillText(wmText, 0, 0); ctx.restore();
+          }
+        }
+        ctx.restore();
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `${MODULE_EXPORT_FILES[mod]}_${todayStr()}.png`;
+        a.click();
+        showAlert('导出成功', `已生成「${title}」PNG，账号已统一打码。`);
+      } catch (err) {
+        showAlert('导出失败', escapeHtml(err.message || String(err)));
+      } finally {
+        if (isMobile) {
+          cardEl.classList.remove('force-show');
+          setTimeout(() => { try { iframe.contentWindow.postMessage({ type: 'accounts-changed', accounts: globalAccounts }, '*'); } catch (e) {} }, 50);
+        }
+        exportingSinglePng = false;
+      }
+    }
+
     function loadImage(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -1155,9 +1236,9 @@
     }
 
     const IFRAME_MODULE_MAP = {
-      '电力（盲盒CD：4h）': 'power',
-      '由你积分（≥200）': 'youni',
-      '金币（≥16w）': 'coin',
+      '电力': 'power',
+      '由你积分': 'youni',
+      '金币': 'coin',
       '刷播': 'play'
     };
     const MODULE_IFRAME_MAP = {};
@@ -1171,6 +1252,19 @@
     function applyUniformHeight() {
       const values = Object.values(moduleHeights).filter(h => typeof h === 'number' && h > 0);
       if (values.length === 0) return;
+      const isMobile = window.matchMedia('(max-width: 900px)').matches;
+      if (isMobile) {
+        // 移动端：各模块使用自身内容高度，只调整正在显示的卡片，避免大片空白
+        Object.keys(MODULE_IFRAME_MAP).forEach(name => {
+          const iframe = MODULE_IFRAME_MAP[name];
+          if (!iframe) return;
+          const card = iframe.closest ? iframe.closest('.module-card') : null;
+          if (card && card.classList.contains('active') && moduleHeights[name]) {
+            iframe.style.height = moduleHeights[name] + 'px';
+          }
+        });
+        return;
+      }
       const maxH = Math.max.apply(null, values);
       Object.keys(MODULE_IFRAME_MAP).forEach(name => {
         const iframe = MODULE_IFRAME_MAP[name];
@@ -1294,6 +1388,10 @@
 
     window.addEventListener('message', function(e) {
       if (!e.data) return;
+      if (e.data.type === 'export-module-png') {
+        exportSinglePng(e.data.module);
+        return;
+      }
       if (e.data.type === 'show-modal') {
         showModal(e.data.payload || {}, e.source, e.data.requestId || '');
         return;
@@ -1354,6 +1452,7 @@
     initGlobalToolbar();
     initBackupToolbar();
     initModuleTabs();
+    window.addEventListener('resize', applyUniformHeight);
     // 每次进入网站默认当天日期
     localStorage.setItem(VIEW_DATE_KEY, todayStr());
     initGlobalDateSwitch();
