@@ -157,14 +157,14 @@
 </head>
 <body>
   <div class="stats-row three">
-    <div class="stat-card"><div class="s-label">电力总和</div><div class="s-value" id="powerSum">0</div></div>
-    <div class="stat-card done"><div class="s-label">已完成账号</div><div class="s-value" id="powerDoneAccounts">0 / 0</div></div>
+    <div class="stat-card"><div class="s-label">总电力</div><div class="s-value" id="powerSum">0</div></div>
+    <div class="stat-card done"><div class="s-label">今日打卡</div><div class="s-value" id="powerDoneAccounts">0 / 0</div></div>
     <div class="stat-card done"><div class="s-label">下一轮时间</div><div class="s-value" id="powerNextTime" style="font-size:13px;">—</div></div>
   </div>
 
   <div class="toolbar">
     <button id="powerClearDataBtn" class="danger">清空数据</button>
-    <button id="powerResetTasksBtn">重置任务</button>
+    <button id="powerResetTasksBtn">重置打卡</button>
     <button id="powerResetBlindBtn">重置盲盒</button>
     <button id="exportPngBtn" title="导出本模块 PNG">导出图</button>
   </div>
@@ -1047,7 +1047,7 @@
       if (daily[a] && (daily[a]['安卓'] || daily[a]['苹果'])) has = true;
     });
     if (!has) { showAlert('提示', '当前所有任务勾选已经是空的'); return; }
-    showConfirm('重置任务', '确定要清空所有账号的安卓、苹果勾选吗？盲盒、电力数值、备注会保留。', function(ok) {
+    showConfirm('重置打卡', '确定要清空所有账号的安卓、苹果勾选吗？盲盒、电力数值、备注会保留。', function(ok) {
       if (!ok) return;
       ACCOUNTS.forEach(a => {
         if (!daily[a]) daily[a] = {};

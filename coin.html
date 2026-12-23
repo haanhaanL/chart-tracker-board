@@ -69,14 +69,15 @@
 </style>
 </head>
 <body>
-  <div class="stats-row two">
-    <div class="stat-card"><div class="s-label">总金币</div><div class="s-value" id="totalCoin">0w</div></div>
-    <div class="stat-card done"><div class="s-label">已完成</div><div class="s-value" id="doneCount">0 / 0</div></div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="s-label">总积分</div><div class="s-value" id="totalCoin">0w</div></div>
+    <div class="stat-card done"><div class="s-label">目标完成</div><div class="s-value" id="targetCount">0 / 0</div></div>
+    <div class="stat-card done"><div class="s-label">今日打卡</div><div class="s-value" id="doneCount">0 / 0</div></div>
   </div>
 
   <div class="toolbar">
     <button id="clearDataBtn" class="danger">清空数据</button>
-    <button id="resetTasksBtn">重置任务</button>
+    <button id="resetTasksBtn">重置打卡</button>
     <button id="exportPngBtn" title="导出本模块 PNG">导出图</button>
   </div>
 
@@ -304,7 +305,7 @@
           </div>`;
         });
       }
-      const totalHead = `<span class="ts-item"><span class="ts-label">金币</span></span><span class="ts-item"><span class="ts-label">已兑换</span></span><span class="ts-item"><span class="ts-label">每日</span></span>`;
+    const totalHead = `<span class="ts-item"><span class="ts-label">金币</span></span><span class="ts-item"><span class="ts-label">已兑换</span></span><span class="ts-item"><span class="ts-label">每日</span></span>`;
       const totalVals = `<span class="ts-item"><div class="col-total" id="foot-coin">0w</div></span><span class="ts-item"><div class="col-total" id="foot-exchange">0</div></span><span class="ts-item"><div class="col-total" id="foot-done">0 / 0</div></span>`;
       box.classList.add('card-mode');
       box.innerHTML = `<div class="card-totalsbar"><div class="ts-row">${totalHead}</div><div class="ts-row">${totalVals}</div></div>` + cards;
@@ -424,6 +425,13 @@
     if (totalEl) totalEl.textContent = `${total.toLocaleString()}w`;
     const doneEl = document.getElementById('doneCount');
     if (doneEl) doneEl.textContent = `${done} / ${ACCOUNTS.length}`;
+    let targetCount = 0;
+    ACCOUNTS.forEach(a => {
+      const n = parseInt(srcData[a] && srcData[a].coin, 10);
+      if (!isNaN(n) && n >= 16) targetCount++;
+    });
+    const targetEl = document.getElementById('targetCount');
+    if (targetEl) targetEl.textContent = `${targetCount} / ${ACCOUNTS.length}`;
     const footCoin = document.getElementById('foot-coin');
     if (footCoin) footCoin.textContent = `${total.toLocaleString()}w`;
     const footExchange = document.getElementById('foot-exchange');
@@ -451,11 +459,11 @@
 
   function resetTasks() {
     if (historyView) { alert('正在查看历史数据，请先切回「今天」再操作'); return; }
-    if (!ACCOUNTS.length) { alert('当前没有账号，无需重置任务'); return; }
+    if (!ACCOUNTS.length) { alert('当前没有账号，无需重置打卡'); return; }
     let has = false;
     ACCOUNTS.forEach(a => { if (daily[a]) has = true; });
-    if (!has) { alert('当前所有每日任务勾选已经是空的'); return; }
-    if (!confirm('确定要重置所有账号的每日任务勾选吗？金币和已兑换数据会保留。')) return;
+    if (!has) { alert('当前所有打卡勾选已经是空的'); return; }
+    if (!confirm('确定要重置所有账号的打卡勾选吗？金币和已兑换数据会保留。')) return;
     ACCOUNTS.forEach(a => { daily[a] = false; });
     dailyDate = todayStr();
     saveDaily();

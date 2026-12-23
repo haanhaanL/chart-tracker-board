@@ -89,16 +89,17 @@
 </style>
 </head>
 <body>
-  <div class="stats-row two">
-    <div class="stat-card"><div class="s-label">当前总分</div><div class="s-value" id="totalScore">0</div></div>
-    <div class="stat-card done"><div class="s-label">已打投账号</div><div class="s-value" id="doneCount">0 / 0</div></div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="s-label">总积分</div><div class="s-value" id="totalScore">0</div></div>
+    <div class="stat-card done"><div class="s-label">目标完成</div><div class="s-value" id="targetCount">0 / 0</div></div>
+    <div class="stat-card done"><div class="s-label">今日打卡</div><div class="s-value" id="doneCount">0 / 0</div></div>
   </div>
 
   <div id="expiryBanner" class="expiry-banner" style="display:none;"></div>
 
   <div class="toolbar">
     <button id="clearScoresBtn" class="danger">清空积分</button>
-    <button id="clearTasksBtn">重置任务</button>
+    <button id="clearTasksBtn">重置打卡</button>
     <button id="exportPngBtn" title="导出本模块 PNG">导出图</button>
   </div>
 
@@ -792,6 +793,13 @@
         if (srcDaily[a] && srcDaily[a][p]) checkedCount++;
       });
     });
+    let targetCount = 0;
+    ACCOUNTS.forEach(a => {
+      PLATFORMS.forEach(p => {
+        const n = parseInt((srcData[a] && srcData[a][p]) ? srcData[a][p] : '', 10);
+        if (!isNaN(n) && n >= 200) targetCount++;
+      });
+    });
     PLATFORMS.forEach((_, idx) => {
       const el = document.getElementById(`ct-${idx}`);
       if (el) el.textContent = colTotals[idx];
@@ -801,6 +809,8 @@
     const total = ACCOUNTS.length * PLATFORMS.length;
     const d = document.getElementById('doneCount');
     if (d) d.textContent = `${checkedCount} / ${total}`;
+    const tc = document.getElementById('targetCount');
+    if (tc) tc.textContent = `${targetCount} / ${total}`;
     notifyResize();
   }
 
@@ -831,13 +841,13 @@
 
   function clearTasks() {
     if (historyView) { alert('正在查看历史数据，请先切回「今天」再操作'); return; }
-    if (!ACCOUNTS.length) { alert('当前没有账号，无需重置任务'); return; }
+    if (!ACCOUNTS.length) { alert('当前没有账号，无需重置打卡'); return; }
     let has = false;
     ACCOUNTS.forEach(a => {
       PLATFORMS.forEach(p => { if (daily[a] && daily[a][p]) has = true; });
     });
-    if (!has) { alert('当前所有每日任务勾选已经是空的'); return; }
-    if (!confirm('确定要重置所有账号的每日任务勾选吗？积分会保留。')) return;
+    if (!has) { alert('当前所有打卡勾选已经是空的'); return; }
+    if (!confirm('确定要重置所有账号的打卡勾选吗？积分会保留。')) return;
     ACCOUNTS.forEach(a => {
       if (!daily[a]) daily[a] = {};
       PLATFORMS.forEach(p => { daily[a][p] = 0; });
