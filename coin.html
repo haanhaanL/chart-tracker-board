@@ -55,6 +55,9 @@
   .acct-card input.coin-input,
   .acct-card input.exchange-input { width: auto; max-width: none; flex: 1 1 auto; }
 
+  /* PC 端：列少可压缩，表格宽度自适应容器，不横向滚动 */
+  table { table-layout: fixed; min-width: 0; }
+
   /* 移动端：金币最宽、已兑换次之、每日与操作同宽（iframe 视口 ≤480px 时生效） */
   @media (max-width: 480px) {
     table { table-layout: fixed; min-width: 320px; }
@@ -76,8 +79,8 @@
   </div>
 
   <div class="toolbar">
-    <button id="clearDataBtn" class="danger">清空数据</button>
-    <button id="resetTasksBtn">重置打卡</button>
+    <button id="clearDataBtn">清空数据</button>
+    <button id="resetTasksBtn" class="warn">重置打卡</button>
     <button id="exportPngBtn" title="导出本模块 PNG">导出图</button>
   </div>
 
@@ -295,7 +298,6 @@
           cards += `<div class="acct-card" data-acc="${escapeHtml(a)}">
             <div class="card-head">
               <span class="account-text">${idx + 1}. ${escapeHtml(a)}</span>
-              ${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}
             </div>
             <div class="coin-line">
               <div class="coin-item"><span class="card-label">金币</span><div class="coin-cell"><input class="coin-input ${isHigh ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" value="${escapeHtml(val)}" ${view ? 'disabled' : ''}></div><span class="coin-unit">w</span></div>
@@ -313,7 +315,7 @@
       box.classList.remove('card-mode');
       let rows = '';
       if (ACCOUNTS.length === 0) {
-        rows = `<tr class="empty-row"><td colspan="5">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
+        rows = `<tr class="empty-row"><td colspan="4">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
       } else {
         rows = ACCOUNTS.map((a, idx) => {
           const val = (srcData[a] && srcData[a].coin) || '';
@@ -335,17 +337,17 @@
               </div>
             </td>
             <td><div class="daily-check ${isDone ? 'checked' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" title="${isDone ? '点击取消每日' : '点击标记每日完成'}">${isDone ? '✓' : ''}</div></td>
-            <td>${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}</td>
           </tr>`;
         }).join('');
       }
 
       box.innerHTML = `<table>
         <colgroup>
-          <col style="width:88px"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:36px">
+          <col style="width:88px"><col style="width:auto"><col style="width:auto"><col style="width:auto">
         </colgroup>
         <thead><tr>
-          <th style="text-align:left;padding-left:6px;">账号</th><th>金币</th><th>已兑换</th><th>每日</th><th>操作</th>
+          <th style="text-align:left;padding-left:6px;">账号</th>
+          <th>金币</th><th>已兑换</th><th>每日</th>
         </tr></thead>
         <tbody>${rows}</tbody>
         <tfoot><tr>
@@ -353,7 +355,6 @@
           <td><div class="col-total" id="foot-coin">0w</div></td>
           <td><div class="col-total" id="foot-exchange">0</div></td>
           <td><div class="col-total" id="foot-done">0 / 0</div></td>
-          <td></td>
         </tr></tfoot>
       </table>`;
     }
@@ -401,9 +402,6 @@
       });
     }
 
-    box.querySelectorAll('.del-btn').forEach(btn => {
-      btn.addEventListener('click', function(){ requestDeleteAccount(this.dataset.acc); });
-    });
 
     updateStats();
     notifyResize();

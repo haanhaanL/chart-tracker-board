@@ -68,6 +68,8 @@ body {
 .toolbar button:hover { background: rgba(234,54,144,0.06); }
 .toolbar button.danger { border-color: rgba(231,76,60,0.4); color: #ff8f40; }
 .toolbar button.danger:hover { background: rgba(231,76,60,0.06); }
+.toolbar button.warn { border-color: rgba(255,143,64,0.45); color: #ff8f40; }
+.toolbar button.warn:hover { background: rgba(255,143,64,0.08); }
 
 /* ===== 日期切换 ===== */
 .date-switch { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
@@ -291,7 +293,7 @@ input.score::placeholder { color: #ccc; font-weight: normal; text-align: center;
 
 /* 底部合计数字 */
 .col-total {
-  color: #7c3aed;
+  color: #fd8ec6;
   font-size: 11px;
   display: flex;
   align-items: center;

@@ -7,13 +7,14 @@
 <link rel="stylesheet" href="common.css">
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
-  table { min-width: 640px; }
-  .platform-cell { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 38px; padding: 2px 0; }
-  .platform-cell input.score { margin: 0; width: 56px; max-width: 56px; flex: 0 0 56px; }
+  table { min-width: 0; table-layout: fixed; }
+  .platform-cell { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 38px; padding: 2px 0; }
+  .platform-cell input.score { margin: 0; width: 50px; max-width: 50px; flex: 0 0 50px; }
   .daily-check {
-    width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #f0d6e4; background: white;
+    min-width: 24px; height: 20px; border-radius: 10px; border: 1.5px solid #f0d6e4; background: white;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    transition: 0.15s; font-size: 12px; color: transparent; font-weight: bold; user-select: none; flex: 0 0 18px;
+    transition: 0.15s; font-size: 9px; color: transparent; font-weight: bold; user-select: none; flex: 0 0 auto;
+    padding: 0 1px;
   }
   .daily-check:not(.disabled):hover { border-color: #ff8f40; }
   .daily-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
@@ -24,7 +25,7 @@
   }
   .daily-check.checked.disabled { background: #d9d9d9; border-color: #d0d0d0; color: #fff; }
   .col-total-wrap { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
-  .col-total-wrap .col-total { width: 56px; flex: 0 0 56px; display: flex; align-items: center; justify-content: center; }
+  .col-total-wrap .col-total { width: 50px; flex: 0 0 50px; display: flex; align-items: center; justify-content: center; }
   .col-total-wrap .total-spacer { width: 18px; flex: 0 0 18px; }
   .del-btn {
     width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(231,76,60,0.35);
@@ -34,58 +35,11 @@
   }
   .del-btn:hover { background: rgba(231,76,60,0.1); border-color: #ff8f40; }
   .stats-row.two { grid-template-columns: repeat(2, 1fr); }
-  input.score.highlight { color: #22c55e; border-color: #22c55e; background: rgba(34, 197, 94, 0.06); font-weight: bold; }
-    input.score.highlight.highlight-high { color: #f59e0b; border-color: #f59e0b; background: rgba(245, 158, 11, 0.08); font-weight: bold; }
+  input.score.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255, 143, 64, 0.08); font-weight: bold; }
 
   /* 卡片排版：输入框自适应卡片行 */
-  .acct-card input.score { width: auto; max-width: 76px; flex: 0 1 auto; min-width: 0; height: 30px; font-size: 11px; margin-left: auto; }
+  .acct-card input.score { width: 50px; max-width: none; flex: 0 0 50px; min-width: 0; height: 30px; font-size: 11px; margin-left: auto; }
 
-  /* ===== 积分过期提醒 ===== */
-  .expiry-banner {
-    margin-bottom: 8px;
-    padding: 7px 9px;
-    border-radius: 8px;
-    border: 1px solid #ffd6a8;
-    background: linear-gradient(135deg, #fff8ef, #fff1f6);
-    color: #7a4a12;
-    font-size: 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-  .expiry-banner.has-expired {
-    border-color: #ffb8a8;
-    background: linear-gradient(135deg, #fff2ed, #fff0f4);
-    color: #9a3d1e;
-  }
-  .expiry-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .expiry-title { font-size: 12px; font-weight: bold; color: #ff8f40; white-space: nowrap; }
-  .expiry-banner.has-expired .expiry-title { color: #e74c3c; }
-  .expiry-summary { flex: 1 1 120px; min-width: 0; line-height: 1.55; }
-  .expiry-summary b { color: #e05a00; white-space: nowrap; }
-  .expiry-banner.has-expired .expiry-summary b { color: #e74c3c; }
-  .expiry-line.expired { color: #c0392b; }
-  .expiry-toggle, .expiry-ack {
-    flex: 0 0 auto; height: 24px; padding: 0 10px; border-radius: 12px;
-    background: #fff; font-size: 11px; font-weight: bold; cursor: pointer;
-    font-family: inherit; transition: 0.15s; white-space: nowrap;
-  }
-  .expiry-toggle { border: 1px solid #f0d6e4; color: #fd8ec6; }
-  .expiry-toggle:hover { background: rgba(234,54,144,0.06); }
-  .expiry-ack { border: 1px solid rgba(255,143,64,0.45); color: #ff8f40; }
-  .expiry-ack:hover { background: rgba(255,143,64,0.08); }
-  .expiry-banner.has-expired .expiry-ack { border-color: rgba(231,76,60,0.4); color: #e74c3c; }
-  .expiry-banner.has-expired .expiry-ack:hover { background: rgba(231,76,60,0.06); }
-  .expiry-details {
-    border-top: 1px dashed rgba(255,143,64,0.3);
-    padding-top: 4px; display: flex; flex-direction: column; gap: 2px;
-    max-height: 86px; overflow-y: auto;
-  }
-  .expiry-row { display: flex; justify-content: space-between; gap: 8px; line-height: 1.5; }
-  .expiry-row .e-who { color: #666; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .expiry-row .e-when { flex: 0 0 auto; color: #ff8f40; font-weight: bold; }
-  .expiry-row.expired .e-when { color: #e74c3c; }
 </style>
 </head>
 <body>
@@ -95,11 +49,10 @@
     <div class="stat-card done"><div class="s-label">今日打卡</div><div class="s-value" id="doneCount">0 / 0</div></div>
   </div>
 
-  <div id="expiryBanner" class="expiry-banner" style="display:none;"></div>
 
   <div class="toolbar">
-    <button id="clearScoresBtn" class="danger">清空积分</button>
-    <button id="clearTasksBtn">重置打卡</button>
+    <button id="clearScoresBtn">清空数据</button>
+    <button id="clearTasksBtn" class="warn">重置打卡</button>
     <button id="exportPngBtn" title="导出本模块 PNG">导出图</button>
   </div>
 
@@ -115,14 +68,12 @@
   const EXPIRY_BACKFILL_KEY = 'bang_youni_expiry_backfill_v1'; // 历史勾选一次性补记标记
   const VISIBLE_STORAGE_KEY = 'bang_youni_visible';             // 卡片分项显示开关
   const EXPIRY_MONTHS = 3;                          // 积分有效期：3 个月
-  const EXPIRY_REMIND_DAYS = 7;                     // 到期前多少天开始提醒
 
   let ACCOUNTS = [];
   let data = {};
   let daily = {};
   let dailyDate = '';
   let expiry = {};
-  let expiryDetailsOpen = false;
 
   // ===== 日期切换 / 每日快照 =====
   let history = {};
@@ -298,7 +249,8 @@
         list.forEach(b => {
           if (!b || typeof b !== 'object') return;
           const amount = parseInt(b.amount, 10) || 0;
-          if (amount <= 0 || !parseDateStr(b.date) || !parseDateStr(b.expiry)) return;
+          // 已过期不再提醒的批次直接清理
+          if (amount <= 0 || !parseDateStr(b.date) || !parseDateStr(b.expiry) || daysBetween(todayStr(), b.expiry) < 0) return;
           kept.push({
             date: b.date, expiry: b.expiry, amount: amount,
             warnDismissed: !!b.warnDismissed, expiredDismissed: !!b.expiredDismissed
@@ -366,101 +318,6 @@
     });
     try { localStorage.setItem(EXPIRY_BACKFILL_KEY, '1'); } catch(e) {}
     return changed;
-  }
-
-  function getExpiryStatus() {
-    const today = todayStr();
-    const expired = [];
-    const soon = [];
-    ACCOUNTS.forEach(a => {
-      PLATFORMS.forEach(p => {
-        const list = expiry[a] && expiry[a][p];
-        if (!Array.isArray(list)) return;
-        list.forEach(b => {
-          const daysLeft = daysBetween(today, b.expiry);
-          const item = { account: a, platform: p, batch: b, daysLeft };
-          if (daysLeft < 0) {
-            if (!b.expiredDismissed) expired.push(item);
-          } else if (daysLeft <= EXPIRY_REMIND_DAYS) {
-            if (!b.warnDismissed) soon.push(item);
-          }
-        });
-      });
-    });
-    const cmp = (x, y) => x.batch.expiry.localeCompare(y.batch.expiry) || x.account.localeCompare(y.account) || x.platform.localeCompare(y.platform);
-    expired.sort(cmp);
-    soon.sort(cmp);
-    return { expired, soon };
-  }
-
-  function renderExpiryBanner() {
-    const el = document.getElementById('expiryBanner');
-    if (!el) return;
-    if (historyView) { el.style.display = 'none'; el.innerHTML = ''; return; }
-    const { expired, soon } = getExpiryStatus();
-    if (!expired.length && !soon.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
-
-    const sumAmount = list => list.reduce((s, it) => s + (parseInt(it.batch.amount, 10) || 0), 0);
-    const lines = [];
-    if (soon.length) {
-      const total = sumAmount(soon);
-      const first = soon[0];
-      const when = first.daysLeft === 0 ? '就是今天到期' : `还剩 ${first.daysLeft} 天`;
-      lines.push(`<div class="expiry-line soon">即将过期 <b>${total}</b> 分，最早 <b>${first.batch.expiry}</b> 到期（${when}）</div>`);
-    }
-    if (expired.length) {
-      const total = sumAmount(expired);
-      const latest = expired[expired.length - 1].batch.expiry;
-      lines.push(`<div class="expiry-line expired">已过期 <b>${total}</b> 分（最近到期 ${latest}）</div>`);
-    }
-
-    const details = soon.concat(expired).map(it => {
-      const b = it.batch;
-      const isExpired = it.daysLeft < 0;
-      const when = isExpired
-        ? `${b.expiry} 已过期 · ${-it.daysLeft} 天前`
-        : `${b.expiry} 到期 · ${it.daysLeft === 0 ? '今天' : '剩 ' + it.daysLeft + ' 天'}`;
-      return `<div class="expiry-row ${isExpired ? 'expired' : 'soon'}">
-        <span class="e-who">${escapeHtml(it.account)} · ${escapeHtml(it.platform)}：${b.amount} 分（${b.date} 获得）</span>
-        <span class="e-when">${when}</span>
-      </div>`;
-    }).join('');
-
-    const title = expired.length ? '积分过期提醒' : '积分即将过期';
-    el.className = 'expiry-banner' + (expired.length ? ' has-expired' : '');
-    el.style.display = '';
-    el.innerHTML = `
-      <div class="expiry-head">
-        <span class="expiry-title">⏰ ${title}</span>
-        <div class="expiry-summary">${lines.join('')}</div>
-        <button class="expiry-toggle" type="button">${expiryDetailsOpen ? '收起明细' : '查看明细'}</button>
-        <button class="expiry-ack" type="button" title="不再提醒这些批次">知道了</button>
-      </div>
-      ${expiryDetailsOpen ? `<div class="expiry-details">${details}</div>` : ''}
-    `;
-  }
-
-  function acknowledgeExpiry() {
-    if (historyView) return;
-    const { expired, soon } = getExpiryStatus();
-    soon.forEach(it => { it.batch.warnDismissed = true; });
-    expired.forEach(it => { it.batch.expiredDismissed = true; });
-    // 已过期且已确认的批次不再保留
-    const today = todayStr();
-    ACCOUNTS.forEach(a => {
-      if (!expiry[a]) return;
-      PLATFORMS.forEach(p => {
-        const list = expiry[a][p];
-        if (!Array.isArray(list)) return;
-        const kept = list.filter(b => !(b.expiredDismissed && daysBetween(today, b.expiry) < 0));
-        if (kept.length) expiry[a][p] = kept;
-        else delete expiry[a][p];
-      });
-      if (!Object.keys(expiry[a]).length) delete expiry[a];
-    });
-    saveExpiry();
-    renderExpiryBanner();
-    notifyResize();
   }
 
   // ===== 快照：每日最后一次更新 =====
@@ -618,7 +475,6 @@
           cards += `<div class="acct-card" data-acc="${escapeHtml(a)}">
             <div class="card-head">
               <span class="account-text">${idx + 1}. ${escapeHtml(a)}</span>
-              ${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}
             </div>
             <div class="card-grid">${youniVisibleList.map(p => {
               const val = (srcData[a] && srcData[a][p]) ? srcData[a][p] : '';
@@ -631,8 +487,8 @@
               const checkTitle = (lvl >= 2 ? '今日已+20，再点一次归零' : lvl === 1 ? '今日已+10，再点一次+20' : '点击+10（今日最多+20）') + (doneExpiry ? ` · ${doneExpiry} 过期` : '');
               return `<div class="card-item">
                 <span class="card-label">${escapeHtml(p)}</span>
-                <input class="score ${isHigh ? 'highlight' : ''} ${isVeryHigh ? 'highlight-high' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}" ${view ? 'disabled' : ''}>
-                <div class="daily-check ${isDone ? 'checked' : ''} ${lvl >= 2 ? 'level-2' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${checkTitle}">${isDone ? '✓' : ''}</div>
+                <input class="score ${isHigh ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}" ${view ? 'disabled' : ''}>
+                <div class="daily-check ${isDone ? 'checked' : ''} ${lvl >= 2 ? 'level-2' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${checkTitle}">${lvl === 1 ? '+10' : lvl >= 2 ? '+20' : ''}</div>
               </div>`;
             }).join('')}</div>
           </div>`;
@@ -652,7 +508,7 @@
       box.classList.remove('card-mode');
       let rows = '';
       if (ACCOUNTS.length === 0) {
-        rows = `<tr class="empty-row"><td colspan="${PLATFORMS.length + 2}">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
+        rows = `<tr class="empty-row"><td colspan="${PLATFORMS.length + 1}">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
       } else {
         rows = ACCOUNTS.map((a, idx) => `
           <tr data-acc="${escapeHtml(a)}">
@@ -668,12 +524,11 @@
               const checkTitle = (lvl >= 2 ? '今日已+20，再点一次归零' : lvl === 1 ? '今日已+10，再点一次+20' : '点击+10（今日最多+20）') + (doneExpiry ? ` · ${doneExpiry} 过期` : '');
               return `<td>
                 <div class="platform-cell">
-                  <input class="score ${isHigh ? 'highlight' : ''} ${isVeryHigh ? 'highlight-high' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}" ${view ? 'disabled' : ''}>
-                  <div class="daily-check ${isDone ? 'checked' : ''} ${lvl >= 2 ? 'level-2' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${checkTitle}">${isDone ? '✓' : ''}</div>
+                  <input class="score ${isHigh ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}" ${view ? 'disabled' : ''}>
+                  <div class="daily-check ${isDone ? 'checked' : ''} ${lvl >= 2 ? 'level-2' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${checkTitle}">${lvl === 1 ? '+10' : lvl >= 2 ? '+20' : ''}</div>
                 </div>
               </td>`;
             }).join('')}
-            <td>${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}</td>
           </tr>
         `).join('');
       }
@@ -684,13 +539,12 @@
 
       box.innerHTML = `<table>
         <colgroup>
-          <col style="width:88px">
+          <col style="width:84px">
           <col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto">
-          <col style="width:36px">
         </colgroup>
-        <thead><tr><th style="text-align:left;padding-left:6px;">账号</th>${PLATFORMS.map(p => `<th>${p}</th>`).join('')}<th>操作</th></tr></thead>
+        <thead><tr><th style="text-align:left;padding-left:6px;">账号</th>${PLATFORMS.map(p => `<th>${p}</th>`).join('')}</tr></thead>
         <tbody>${rows}</tbody>
-        <tfoot><tr><td class="account-cell" style="color:#fd8ec6;">合计</td>${footCells}<td></td></tr></tfoot>
+        <tfoot><tr><td class="account-cell" style="color:#fd8ec6;">合计</td>${footCells}</tr></tfoot>
       </table>`;
     }
 
@@ -702,7 +556,6 @@
           data[a][p] = this.value;
           const n = parseInt(this.value, 10);
           this.classList.toggle('highlight', !isNaN(n) && n >= 200);
-          this.classList.toggle('highlight-high', !isNaN(n) && n >= 500);
           saveScores();
           notifyDirty();
           updateStats();
@@ -733,11 +586,10 @@
           if (inp) {
             inp.value = data[a][p];
             inp.classList.toggle('highlight', data[a][p] >= 200);
-            inp.classList.toggle('highlight-high', data[a][p] >= 500);
           }
           this.classList.toggle('checked', nextLevel > 0);
           this.classList.toggle('level-2', nextLevel >= 2);
-          this.textContent = nextLevel > 0 ? '✓' : '';
+          this.textContent = nextLevel === 1 ? '+10' : nextLevel >= 2 ? '+20' : '';
           const expDate = addMonths(today, EXPIRY_MONTHS);
           this.title = nextLevel === 0
             ? '点击+10（今日最多+20）'
@@ -745,17 +597,12 @@
           saveScores();
           saveDaily();
           saveExpiry();
-          renderExpiryBanner();
-          notifyDirty();
+              notifyDirty();
           updateStats();
           notifyResize();
         });
       });
     }
-
-    box.querySelectorAll('.del-btn').forEach(btn => {
-      btn.addEventListener('click', function(){ requestDeleteAccount(this.dataset.acc); });
-    });
 
     box.querySelectorAll('.filter-item').forEach(el => {
       el.addEventListener('click', function(){
@@ -772,7 +619,6 @@
     });
 
     updateStats();
-    renderExpiryBanner();
     notifyResize();
   }
 
@@ -816,7 +662,7 @@
 
   function clearScores() {
     if (historyView) { alert('正在查看历史数据，请先切回「今天」再操作'); return; }
-    if (!ACCOUNTS.length) { alert('当前没有账号，无需清空积分'); return; }
+    if (!ACCOUNTS.length) { alert('当前没有账号，无需清空数据'); return; }
     let has = false;
     ACCOUNTS.forEach(a => {
       PLATFORMS.forEach(p => {
@@ -835,7 +681,6 @@
     notifyDirty();
     document.querySelectorAll('input.score').forEach(inp => { inp.value = ''; });
     updateStats();
-    renderExpiryBanner();
     notifyResize();
   }
 
@@ -996,28 +841,13 @@
       clearTimeout(window.__cardRenderT);
       window.__cardRenderT = setTimeout(function(){ renderAll(); }, 150);
     });
-    const expiryBannerEl = document.getElementById('expiryBanner');
-    if (expiryBannerEl) {
-      expiryBannerEl.addEventListener('click', function(e) {
-        const btn = e.target && e.target.closest ? e.target.closest('button') : null;
-        if (!btn) return;
-        if (btn.classList.contains('expiry-ack')) acknowledgeExpiry();
-        else if (btn.classList.contains('expiry-toggle')) {
-          expiryDetailsOpen = !expiryDetailsOpen;
-          renderExpiryBanner();
-          notifyResize();
-        }
-      });
-    }
     setInterval(() => {
       if (checkDailyReset()) clearDailyChecksDom();
-      renderExpiryBanner();
     }, 60 * 1000);
     document.addEventListener('visibilitychange', function() {
       if (!document.hidden) {
         if (checkDailyReset()) clearDailyChecksDom();
-        renderExpiryBanner();
-      }
+        }
     });
   }
   init();

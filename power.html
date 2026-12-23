@@ -98,6 +98,9 @@
   .acct-card .pw-field .disable-check { margin-left: auto; }
   .acct-card .pw-field .remark-input { max-width: 100px; }
 
+  /* PC 端：表格宽度自适应容器，列可压缩，尽量不横向滚动 */
+  table { table-layout: fixed; min-width: 0; }
+
   /* ===== 表格层级沿用 common.css；仅抬升打开了团建下拉的表头单元格，防止菜单被表尾遮挡 ===== */
   .table-box thead th.menu-open { z-index: 1000; }
 
@@ -163,9 +166,9 @@
   </div>
 
   <div class="toolbar">
-    <button id="powerClearDataBtn" class="danger">清空数据</button>
-    <button id="powerResetTasksBtn">重置打卡</button>
-    <button id="powerResetBlindBtn">重置盲盒</button>
+    <button id="powerClearDataBtn">清空数据</button>
+    <button id="powerResetTasksBtn" class="warn">重置打卡</button>
+    <button id="powerResetBlindBtn" class="warn">重置盲盒</button>
     <button id="exportPngBtn" title="导出本模块 PNG">导出图</button>
   </div>
 
@@ -658,7 +661,6 @@
           cards += `<div class="acct-card ${disabled ? 'row-disabled' : ''}" data-acc="${escapeHtml(a)}">
             <div class="card-head">
               <span class="account-text">${idx + 1}. ${escapeHtml(a)}</span>
-              ${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}
             </div>
             <div class="power-checks">
               <div class="pw-item"><span class="card-label">安卓</span>${dailyCheckHtml(a, '安卓', dailyAndroid, disabled || !!view)}</div>
@@ -685,7 +687,7 @@
       box.classList.remove('card-mode');
       let rows = '';
       if (ACCOUNTS.length === 0) {
-        rows = `<tr class="empty-row"><td colspan="9">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
+        rows = `<tr class="empty-row"><td colspan="8">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
       } else {
         rows = ACCOUNTS.map((a, idx) => {
           const rec = srcRecords[a] || {};
@@ -708,20 +710,19 @@
             <td><input class="power-input${isHigh ? ' highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-field="personalPower" value="${escapeHtml(personalPower)}" ${view ? 'disabled' : ''}></td>
             <td><input class="remark-input" type="text" placeholder="备注" data-acc="${escapeHtml(a)}" value="${escapeHtml(remark)}" ${view ? 'disabled' : ''}></td>
             <td><div class="disable-check ${disabled ? 'checked' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" title="${disabled ? '取消无法使用' : '标记为无法使用'}">${disabled ? '✕' : ''}</div></td>
-            <td>${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}</td>
           </tr>`;
         }).join('');
       }
 
       box.innerHTML = `<table>
         <colgroup>
-          <col style="width:88px"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:36px">
+          <col style="width:88px"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:auto">
         </colgroup>
         <thead><tr>
           <th style="text-align:left;padding-left:6px;">账号</th>
           <th>安卓</th><th>苹果</th><th>盲盒</th>
           <th>${view ? escapeHtml(TEAM_SUB_LABELS[viewTeamSub]) : teamHeadHtml()}</th>
-          <th>个人电力</th><th>备注</th><th>无法使用</th><th>操作</th>
+          <th>个人电力</th><th>备注</th><th>无法使用</th>
         </tr></thead>
         <tbody>${rows}</tbody>
         <tfoot><tr>
@@ -731,7 +732,7 @@
           <td><div class="col-total" id="pct-shared">0 / 0</div></td>
           <td><div class="col-total" id="sum-team">0</div></td>
           <td><div class="col-total" id="sum-personal">0</div></td>
-          <td></td><td></td><td></td>
+          <td></td><td></td>
         </tr></tfoot>
       </table>`;
 
@@ -803,9 +804,6 @@
         });
       });
     }
-    box.querySelectorAll('.del-btn').forEach(btn => {
-      btn.addEventListener('click', function(){ requestDeleteAccount(this.dataset.acc); });
-    });
 
     updatePowerStats();
     notifyResize();

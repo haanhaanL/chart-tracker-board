@@ -8,6 +8,8 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
   .stats-row.single { grid-template-columns: 1fr; }
+  /* PC 端：列少可压缩，表格宽度自适应容器，不横向滚动 */
+  table { table-layout: fixed; min-width: 0; }
   .play-check {
     width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #f0d6e4; background: white;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
@@ -35,11 +37,11 @@
 </head>
 <body>
   <div class="stats-row single">
-    <div class="stat-card"><div class="s-label">今日打卡</div><div class="s-value" id="totalDone">0 / 0</div></div>
+    <div class="stat-card done"><div class="s-label">今日打卡</div><div class="s-value" id="totalDone">0 / 0</div></div>
   </div>
 
   <div class="toolbar">
-    <button id="clearDataBtn">重置打卡</button>
+    <button id="clearDataBtn" class="warn">重置打卡</button>
     <button id="exportPngBtn" title="导出本模块 PNG">导出图</button>
   </div>
 
@@ -225,7 +227,6 @@
           return `<div class="acct-card" data-acc="${escapeHtml(a)}">
             <div class="card-head">
               <span class="account-text">${idx + 1}. ${escapeHtml(a)}</span>
-              ${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}
             </div>
             <div class="play-line">${PLATFORMS.map(p => {
               const checked = !!rec[p];
@@ -244,7 +245,7 @@
       box.classList.remove('card-mode');
       let rows = '';
       if (ACCOUNTS.length === 0) {
-        rows = `<tr class="empty-row"><td colspan="${PLATFORMS.length + 2}">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
+        rows = `<tr class="empty-row"><td colspan="${PLATFORMS.length + 1}">当前无账号，请在顶部「打榜账号」输入框中添加</td></tr>`;
       } else {
         rows = ACCOUNTS.map((a, idx) => {
           const rec = srcData[a] || {};
@@ -254,7 +255,6 @@
               const checked = !!rec[p];
               return `<td><div class="play-check ${checked ? 'checked' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${checked ? '点击取消' : '点击标记完成'}">${checked ? '✓' : ''}</div></td>`;
             }).join('')}
-            <td>${view ? '' : `<button class="del-btn" data-acc="${escapeHtml(a)}" title="删除该账号">×</button>`}</td>
           </tr>`;
         }).join('');
       }
@@ -263,17 +263,16 @@
 
       box.innerHTML = `<table>
         <colgroup>
-          <col style="width:88px"><col style="width:auto"><col style="width:auto"><col style="width:auto"><col style="width:36px">
+          <col style="width:88px"><col style="width:auto"><col style="width:auto"><col style="width:auto">
         </colgroup>
         <thead><tr>
           <th style="text-align:left;padding-left:6px;">账号</th>
           ${PLATFORMS.map(p => `<th>${p}</th>`).join('')}
-          <th>操作</th>
         </tr></thead>
         <tbody>${rows}</tbody>
         <tfoot><tr>
           <td class="account-cell" style="color:#fd8ec6;">合计</td>
-          ${footCells}<td></td>
+          ${footCells}
         </tr></tfoot>
       </table>`;
     }
@@ -283,9 +282,6 @@
         el.addEventListener('click', function(){ toggleCheck(this.dataset.acc, this.dataset.pf); });
       });
     }
-    box.querySelectorAll('.del-btn').forEach(btn => {
-      btn.addEventListener('click', function(){ requestDeleteAccount(this.dataset.acc); });
-    });
 
     updateStats();
     notifyResize();
