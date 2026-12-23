@@ -369,11 +369,17 @@ input.score::placeholder { color: #ccc; font-weight: normal; text-align: center;
 /* 卡片模式：显示分项选择（汇总条下方，一行居中、不出现滚动条；选中=粉底白字打钩；未选中=粉描边粉字） */
 .card-filterbar { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 2px 10px; flex-wrap: nowrap; overflow-x: hidden; scrollbar-width: none; }
 .card-filterbar::-webkit-scrollbar { display: none; }
-.card-filterbar .filter-item { box-sizing: border-box; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; background: #fff; border: 1px solid rgba(234,54,144,0.45); border-radius: 14px; padding: 3px 2px; min-height: 26px; user-select: none; white-space: nowrap; }
-.card-filterbar .filter-item .filter-name { color: #fd8ec6; font-weight: bold; font-size: 11px; white-space: nowrap; }
-.card-filterbar .filter-item.on { background: #fd8ec6; border-color: #fd8ec6; }
-.card-filterbar .filter-item.on .filter-name { color: #fff; }
-.card-filterbar .filter-item .filter-check { color: #fff; font-weight: bold; font-size: 11px; line-height: 1; }
+.card-filterbar .filter-item, .card-totalsbar .ts-row .filter-item { box-sizing: border-box; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 3px; cursor: pointer; background: #fff; border: 1px solid rgba(234,54,144,0.45); border-radius: 12px; padding: 2px 2px; min-height: 24px; user-select: none; white-space: nowrap; }
+.card-filterbar .filter-item { flex: 1 1 0; width: 100%; }
+.card-totalsbar .ts-row .filter-item { flex: 0 1 auto; padding: 3px 9px; border-radius: 12px; }
+.card-totalsbar .ts-row .filter-item:not(.on) { border-color: #eee; background: #fafafa; }
+.card-totalsbar .ts-row .filter-item:not(.on) .filter-name { color: #bbb; font-weight: normal; }
+.card-filterbar .filter-item .filter-name, .card-totalsbar .ts-row .filter-item .filter-name { color: #fd8ec6; font-weight: bold; font-size: 11px; white-space: nowrap; }
+.card-filterbar .filter-item.on, .card-totalsbar .ts-row .filter-item.on { background: #fd8ec6; border-color: #fd8ec6; }
+.card-filterbar .filter-item.on .filter-name, .card-totalsbar .ts-row .filter-item.on .filter-name { color: #fff; }
+.card-filterbar .filter-item .filter-check, .card-totalsbar .ts-row .filter-item .filter-check { color: #fff; font-weight: bold; font-size: 11px; line-height: 1; }
+.card-totalsbar .ts-row .filter-item .filter-name { font-size: 10px; padding: 0 1px; }
+.card-totalsbar .ts-row .filter-item .filter-check { font-size: 10px; }
 .card-empty { padding: 20px 8px; text-align: center; color: #bbb; font-size: 12px; line-height: 1.8; border: 1px solid #f3e6ee; border-radius: 8px; background: #fff; }
 
 /* 隐藏文件输入 */

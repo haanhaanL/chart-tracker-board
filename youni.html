@@ -39,6 +39,14 @@
 
   /* 卡片排版：输入框自适应卡片行 */
   .acct-card input.score { width: 50px; max-width: none; flex: 0 0 50px; min-width: 0; height: 30px; font-size: 11px; margin-left: auto; }
+  /* 卡片分项：上=标题+勾选，下=输入框，一行三个 */
+  .acct-card .card-grid { grid-template-columns: 1fr 1fr 1fr; row-gap: 8px; }
+  .acct-card .card-grid .card-item { flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; padding: 5px 10px; }
+  .acct-card .card-grid .card-item:nth-child(even) { border-left: 0; padding: 5px 10px; }
+  .acct-card .card-grid .card-item:nth-child(3n+2), .acct-card .card-grid .card-item:nth-child(3n+3) { border-left: 1px dashed #f7e2ee; padding: 5px 10px; }
+  .acct-card .card-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 24px; }
+  .acct-card .card-top .card-label { line-height: 1; }
+  .acct-card .card-grid .card-item input.score { width: 100%; max-width: none; flex: 0 0 auto; margin-left: 0; }
 
 </style>
 </head>
@@ -486,24 +494,20 @@
               const doneExpiry = isDone ? getBatchExpiry(a, p, srcDailyDate) : '';
               const checkTitle = (lvl >= 2 ? '今日已+20，再点一次归零' : lvl === 1 ? '今日已+10，再点一次+20' : '点击+10（今日最多+20）') + (doneExpiry ? ` · ${doneExpiry} 过期` : '');
               return `<div class="card-item">
-                <span class="card-label">${escapeHtml(p)}</span>
+                <div class="card-top"><span class="card-label">${escapeHtml(p)}</span><div class="daily-check ${isDone ? 'checked' : ''} ${lvl >= 2 ? 'level-2' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${checkTitle}">${lvl === 1 ? '+10' : lvl >= 2 ? '+20' : ''}</div></div>
                 <input class="score ${isHigh ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}" ${view ? 'disabled' : ''}>
-                <div class="daily-check ${isDone ? 'checked' : ''} ${lvl >= 2 ? 'level-2' : ''} ${view ? 'disabled' : ''}" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${checkTitle}">${lvl === 1 ? '+10' : lvl >= 2 ? '+20' : ''}</div>
               </div>`;
             }).join('')}</div>
           </div>`;
         });
       }
-      const totalHead = PLATFORMS.map(p => `<span class="ts-item"><span class="ts-label">${escapeHtml(p)}</span></span>`).join('');
-      const totalVals = PLATFORMS.map((p, i) => `<span class="ts-item"><div class="col-total" id="ct-${i}">0</div></span>`).join('');
-      const filterBar = `<div class="card-filterbar">${PLATFORMS.map(p => {
+      const totalHead = PLATFORMS.map(p => {
         const on = youniVisibleList.includes(p);
-        return `<div class="filter-item ${on ? 'on' : ''}" data-pf="${escapeHtml(p)}" title="点击切换「${escapeHtml(p)}」的显示">
-          <span class="filter-name">${escapeHtml(p)}</span>${on ? '<span class="filter-check">✓</span>' : ''}
-        </div>`;
-      }).join('')}</div>`;
+        return `<span class="ts-item"><div class="filter-item ${on ? 'on' : ''}" data-pf="${escapeHtml(p)}" title="点击切换「${escapeHtml(p)}」的显示"><span class="filter-name">${escapeHtml(p)}</span>${on ? '<span class="filter-check">✓</span>' : ''}</div></span>`;
+      }).join('');
+      const totalVals = PLATFORMS.map((p, i) => `<span class="ts-item"><div class="col-total" id="ct-${i}">0</div></span>`).join('');
       box.classList.add('card-mode');
-      box.innerHTML = `<div class="card-totalsbar"><div class="ts-row">${totalHead}</div><div class="ts-row">${totalVals}</div></div>` + filterBar + cards;
+      box.innerHTML = `<div class="card-totalsbar"><div class="ts-row">${totalHead}</div><div class="ts-row">${totalVals}</div></div>` + cards;
     } else {
       box.classList.remove('card-mode');
       let rows = '';
