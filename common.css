@@ -5,7 +5,6 @@
   padding: 0;
   -webkit-tap-highlight-color: transparent;
 }
-
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: #fff;
@@ -14,29 +13,7 @@ body {
   flex-direction: column;
   padding: 8px;
 }
-
-/* ===== 统计卡片 ===== */
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-bottom: 8px;
-  flex-shrink: 0;
-}
-.stat-card {
-  background: #fdf7fa;
-  border-radius: 8px;
-  padding: 6px 8px;
-  border: 1px solid #f3e6ee;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.stat-card .s-label { font-size: 10px; color: #999; font-weight: bold; white-space: nowrap; }
-.stat-card .s-value { font-size: 17px; font-weight: bold; color: #fd8ec6; line-height: 1.1; white-space: nowrap; }
 .stat-card.done .s-value { color: #ff8f40; }
-
 /* ===== 工具栏按钮 ===== */
 .toolbar {
   display: flex;
@@ -70,7 +47,6 @@ body {
 .toolbar button.danger:hover { background: rgba(231,76,60,0.06); }
 .toolbar button.warn { border-color: rgba(255,143,64,0.45); color: #ff8f40; }
 .toolbar button.warn:hover { background: rgba(255,143,64,0.08); }
-
 /* ===== 日期切换 ===== */
 .date-switch { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .date-switch button {
@@ -101,25 +77,6 @@ body {
 body.history-view input { background: #fafafa; color: #888; }
 body.history-view input::-webkit-outer-spin-button,
 body.history-view input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-
-/* ===== 表格容器：横向 + 纵向滚动，高度受限 ===== */
-.table-box {
-  --row-h: 42px;       /* 每行数据高度 */
-  --rows: 10;          /* 显示多少行 */
-  --head-h: 32px;      /* 表头高度（含 padding 和边框的保守值） */
-  --foot-h: 44px;      /* 表尾高度（含边框的保守值） */
-  --extra: 8px;        /* 额外余量，防止差 1–2px 截断 */
-  max-height: calc(var(--head-h) + var(--foot-h) + var(--row-h) * var(--rows) + var(--extra));
-  background: white;
-  border-radius: 8px;
-  border: 1px solid #f3e6ee;
-  overflow-x: auto;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  position: relative;
-  isolation: isolate;
-}
-
 /* ===== 表格通用 ===== */
 table {
   width: 100%;
@@ -129,10 +86,8 @@ table {
   min-width: 720px;
   table-layout: auto;
 }
-
 /* 表头整行背景：盖住行间缝隙 */
 thead tr { background: #fd8ec6; }
-
 /* 普通表头：固定在 table-box 顶部 */
 thead th {
   background: #fd8ec6;
@@ -148,7 +103,6 @@ thead th {
   border: 1px solid rgba(255,255,255,0.3);
   min-width: 60px;
 }
-
 /* 表头账号列：固定在左上角，层级最高 */
 thead th:first-child {
   border-top-left-radius: 6px;
@@ -168,12 +122,10 @@ thead th:first-child {
 thead th:last-child {
   border-top-right-radius: 6px;
 }
-
 /* 行高 */
 tbody tr {
   height: 42px;
 }
-
 /* 普通单元格：z-index 降为 0，避免压过表头表尾 */
 tbody td {
   padding: 0 4px;
@@ -187,7 +139,6 @@ tbody td {
   min-width: 60px;
 }
 tbody tr:nth-child(even) td { background: #fdf7fa; }
-
 /* ===== 表尾合计：固定在 table-box 底部 ===== */
 tfoot tr {
   height: 42px;
@@ -204,7 +155,6 @@ tfoot td {
   z-index: 40;           /* 提高，压过 tbody */
   min-width: 60px;
 }
-
 /* 账号列合计：固定在左下角，层级最高 */
 tfoot td:first-child {
   position: sticky;
@@ -220,33 +170,12 @@ tfoot td:first-child {
   text-align: left;
   padding-left: 6px;
 }
-
 /* 操作列合计：保持 36px，不被 min-width 撑开 */
 tfoot td:last-child {
   min-width: 36px;
   width: 36px;
   max-width: 36px;
 }
-
-/* 账号列 td：固定在左侧，88px */
-.account-cell {
-  text-align: left !important;
-  font-weight: bold;
-  color: #555;
-  padding-left: 6px !important;
-  white-space: nowrap;
-  position: sticky;
-  left: 0;
-  z-index: 998;
-  background: #fff;
-  width: 88px;
-  min-width: 88px;
-  max-width: 88px;
-  box-sizing: border-box;
-  border-right: 1px solid #f3e6ee;
-}
-tbody tr:nth-child(even) .account-cell { background: #fdf7fa; }
-
 .account-text {
   display: block;
   width: 100%;
@@ -254,69 +183,12 @@ tbody tr:nth-child(even) .account-cell { background: #fdf7fa; }
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: bold;
-  color: #555;
+  color: #666;
   font-size: 11px;
 }
-
-/* 数值输入 */
-.cell-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  min-height: 32px;
-}
-input.score {
-  width: 100%;
-  max-width: 76px;
-  height: 30px;
-  padding: 0 4px;
-  text-align: center;
-  line-height: 28px;
-  background: white;
-  border: 1px solid #f0d6e4;
-  border-radius: 6px;
-  color: #333;
-  font-size: 11px;
-  font-weight: bold;
-  outline: none;
-  transition: 0.15s;
-  font-family: inherit;
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-input.score::-webkit-outer-spin-button,
-input.score::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-input.score:focus { border-color: #fd8ec6; box-shadow: 0 0 0 2px rgba(234,54,144,0.12); }
-input.score::placeholder { color: #ccc; font-weight: normal; text-align: center; }
-
-/* 底部合计数字 */
-.col-total {
-  color: #fd8ec6;
-  font-size: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-
-/* 空状态 */
-.empty-row td {
-  padding: 20px 8px !important;
-  text-align: center;
-  color: #bbb;
-  font-size: 12px;
-  line-height: 1.8;
-  white-space: normal;
-}
-
-/* ===== 移动端：按账号卡片排版 ===== */
-.table-box.card-mode { max-height: 560px; overflow-x: hidden; overflow-y: auto; padding: 8px 8px 4px; }
 .acct-card { background: #fff; border: 1px solid #efdae8; border-radius: 12px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(234,54,144,0.06); }
-.acct-card .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: linear-gradient(90deg, rgba(253,142,198,0.18), rgba(255,255,255,0)); border-bottom: 1px solid #f7e8f1; }
-.acct-card .card-head .account-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; color: #555; font-size: 12px; }
+.acct-card .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; }
+.acct-card .card-head .account-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; color: #666; font-size: 12px; }
 .acct-card .card-head .del-btn { opacity: 0.85; flex: 0 0 auto; }
 /* 分项标签：统一 #848484、不加粗、10px */
 .acct-card .card-label { color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; }
@@ -332,12 +204,12 @@ input.score::placeholder { color: #ccc; font-weight: normal; text-align: center;
 /* 电力：勾选一行（竖虚线上下留间距，行高固定 44px） */
 .acct-card .power-checks { display: flex; height: 44px; padding: 0; }
 .acct-card .pw-item { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 5px; flex: 1 1 0; min-width: 0; padding: 0 12px; }
-.acct-card .power-checks .pw-item + .pw-item { border-left: 1px dashed #f7e2ee; }
+.acct-card .power-checks .pw-item + .pw-item { padding-left: 6px; }
 .acct-card .power-checks .pw-item .shared-cell { flex-direction: row-reverse; align-items: center; gap: 5px; margin-left: 0; }
 /* 电力：输入块（团建1 | 个人；备注 | 无法使用），左右内缩、竖线上下留间距 */
-.acct-card .power-inputs { box-sizing: border-box; display: flex; align-items: stretch; height: 44px; border-top: 1px dashed #f7e2ee; margin: 0; padding: 0; }
+.acct-card .power-inputs { box-sizing: border-box; display: flex; align-items: stretch; height: 44px; margin: 0; padding: 0; }
 .acct-card .pw-field { flex: 1 1 0; display: flex; align-items: center; gap: 5px; min-width: 0; padding: 0 12px; }
-.acct-card .power-inputs .pw-field + .pw-field { border-left: 1px dashed #f7e2ee; padding-left: 14px; padding-right: 6px; }
+.acct-card .power-inputs .pw-field + .pw-field { padding-left: 14px; padding-right: 6px; }
 .acct-card .pw-field .power-input { width: 96px; max-width: none; flex: 0 0 auto; height: 30px; margin-left: auto; }
 .acct-card .pw-field .remark-input { width: auto; max-width: 96px; flex: 0 1 auto; height: 30px; margin-left: auto; }
 .acct-card .pw-field .disable-check { margin-left: auto; }
@@ -345,30 +217,18 @@ input.score::placeholder { color: #ccc; font-weight: normal; text-align: center;
   /* 由你积分：固定两列（列间竖虚线上下留间距；单独占行的项补右线） */
 .acct-card .card-grid { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
 .acct-card .card-grid .card-item { display: flex; align-items: center; gap: 5px; padding: 0 12px; }
-.acct-card .card-grid .card-item:nth-child(even) { border-left: 1px dashed #f7e2ee; padding-left: 14px; padding-right: 10px; }
+.acct-card .card-grid .card-item:nth-child(even) { padding-left: 14px; padding-right: 10px; }
 /* 金币：一行三项（竖虚线通高整条） */
 .acct-card .coin-line { display: flex; align-items: stretch; padding: 0 2px; overflow: hidden; }
 .acct-card .coin-line .coin-item { box-sizing: border-box; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 0 12px; }
-.acct-card .coin-line .coin-item + .coin-item { border-left: 1px dashed #f7e2ee; padding-left: 6px; }
+.acct-card .coin-line .coin-item + .coin-item { padding-left: 6px; }
 .acct-card .coin-line .coin-cell { display: flex; }
 .acct-card .coin-line .coin-cell input.coin-input,
 .acct-card .coin-line .coin-cell input.exchange-input { width: 56px; max-width: none; min-width: 0; height: 30px; font-size: 12px; }
 /* 刷播：一行三项（竖虚线上下留间距） */
 .acct-card .play-line { display: flex; padding: 0; }
 .acct-card .play-line .play-item { box-sizing: border-box; flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 12px; }
-.acct-card .play-line .play-item + .play-item { border-left: 1px dashed #f7e2ee; padding-left: 8px; }
-/* 卡片模式：顶部合计两行（表头 + 数据），均分且每列居中 */
-.card-totalsbar { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; padding: 5px 10px; border: 1px solid #f0d6e4; border-radius: 10px; background: #fdf7fa; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.card-totalsbar .ts-row { display: flex; align-items: center; min-height: 22px; }
-.card-totalsbar .ts-row .ts-item { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
-.card-totalsbar .ts-label { color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; }
-.card-totalsbar .col-total { width: auto; height: auto; color: #a3499c; font-weight: bold; font-size: 12px; white-space: nowrap; }
-/* 卡片模式：团建子组下拉，日期选择器风格，居中 */
-.card-teambar { display: flex; justify-content: center; padding: 0 0 10px; }
-.card-teambar .team-dropdown { min-width: 96px; }
-/* 卡片模式：显示分项选择（汇总条下方，一行居中、不出现滚动条；选中=粉底白字打钩；未选中=粉描边粉字） */
-.card-filterbar { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 2px 10px; flex-wrap: nowrap; overflow-x: hidden; scrollbar-width: none; }
-.card-filterbar::-webkit-scrollbar { display: none; }
+.acct-card .play-line .play-item + .play-item { padding-left: 8px; }
 .card-filterbar .filter-item, .card-totalsbar .ts-row .filter-item { box-sizing: border-box; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 3px; cursor: pointer; background: #fff; border: 1px solid rgba(234,54,144,0.45); border-radius: 12px; padding: 2px 2px; min-height: 24px; user-select: none; white-space: nowrap; }
 .card-filterbar .filter-item { flex: 1 1 0; width: 100%; }
 .card-totalsbar .ts-row .filter-item { flex: 0 1 auto; padding: 3px 9px; border-radius: 12px; }
@@ -381,15 +241,10 @@ input.score::placeholder { color: #ccc; font-weight: normal; text-align: center;
 .card-totalsbar .ts-row .filter-item .filter-name { font-size: 10px; padding: 0 1px; }
 .card-totalsbar .ts-row .filter-item .filter-check { font-size: 10px; }
 .card-empty { padding: 20px 8px; text-align: center; color: #bbb; font-size: 12px; line-height: 1.8; border: 1px solid #f3e6ee; border-radius: 8px; background: #fff; }
-
 /* 隐藏文件输入 */
 #fileInput { display: none; }
-
 /* ===== 响应式 ===== */
 @media (max-width: 900px) {
-  .stats-row { gap: 5px; }
-  .stat-card .s-value { font-size: 15px; }
   .toolbar button { min-width: 64px; font-size: 11px; padding: 6px 4px; }
-  .table-box { --rows: 10; }
   table { min-width: 640px; }
 }

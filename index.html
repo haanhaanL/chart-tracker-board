@@ -2,28 +2,27 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>穆祉丞051</title>
 <link rel="stylesheet" href="common.css">
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  body { display: block; background: linear-gradient(135deg, #ffedf6, #fff8f4);; min-height: 100vh; padding: 6px; overflow: auto; }
+  body { display: block; background: linear-gradient(270deg, #ffedf6, #fff8f4);; min-height: 100vh; padding: 6px; overflow: auto; }
   body::after {
     content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 99998;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><text x='20' y='70' font-size='28' font-weight='900' fill='rgba(234,54,144,0.06)' transform='rotate(-25 100 60)'>mzc051</text></svg>");
     background-repeat: repeat; background-size: 200px 120px;
   }
-  .header-area { max-width: 1600px; margin: 0 auto 6px; text-align: center; padding: 0 4px; }
-  .header-area h1 { color: #fd8ec6; font-size: 18px; margin: 22px 0 10px; }
-  .header-area #headerDateSwitch { display: inline-flex; margin-bottom: 12px; }
-  .header-area .subtitle { color: #999; font-size: 12px; margin-bottom: 6px; }
   .date-hint { display: block; margin: -8px 0 10px; color: #999; font-size: 11px; line-height: 1.5; }
   .auth-row { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
   .auth-text-btn { background: transparent; border: none; color: #fd8ec6; font-size: 13px; font-weight: bold; cursor: pointer; padding: 2px 0; font-family: inherit; transition: 0.15s; white-space: nowrap; }
   .auth-text-btn:hover { text-decoration: underline; }
   .auth-text-btn.danger { color: #ff8f40; }
-  .auth-user { font-size: 12px; color: #555; font-weight: bold; white-space: nowrap; }
+  .auth-user { font-size: 12px; color: #666; font-weight: bold; white-space: nowrap; }
   .auth-user b { color: #fd8ec6; }
   .global-toolbar, .backup-toolbar {
     max-width: 1600px; margin: 0 auto 14px; background: #fff; border-radius: 10px;
@@ -33,7 +32,7 @@
   .global-toolbar .label, .backup-toolbar .label { font-size: 12px; font-weight: bold; color: #fd8ec6; white-space: nowrap; margin-right: 2px; }
   .global-toolbar input.new-account {
     flex: 1 1 260px; min-width: 200px; height: 32px; padding: 0 10px;
-    border: 1px dashed #f0d6e4; border-radius: 8px; background: #fdf7fa; color: #555;
+    border: 1px solid #f0d6e4; border-radius: 8px; background: #fdf7fa; color: #666;
     font-size: 12px; font-family: inherit; outline: none; transition: 0.15s;
   }
   .global-toolbar input.new-account:focus { border-color: #fd8ec6; border-style: solid; background: #fff; box-shadow: 0 0 0 2px rgba(234,54,144,0.12); }
@@ -50,36 +49,151 @@
   .global-toolbar .count b { color: #fd8ec6; }
   .backup-toolbar button:disabled { opacity: 0.45; cursor: not-allowed; border-color: #e0e0e0; color: #aaa; }
   .backup-toolbar .hint { font-size: 11px; color: #999; white-space: nowrap; margin-left: auto; }
-  .module-tabs {
-    display: none; max-width: 1600px; margin: 0 auto 10px; gap: 0; flex-wrap: nowrap; overflow: hidden;
-    background: #fff; border: 1px solid rgba(234,54,144,0.35); border-radius: 18px; padding: 3px;
-    box-shadow: 0 2px 8px rgba(234,54,144,0.06);
-  }
-  .module-tab-btn {
-    flex: 1; min-width: 0; padding: 7px 6px; border-radius: 15px; border: none; background: transparent;
-    color: #fd8ec6; font-size: 12px; font-weight: bold; cursor: pointer; transition: all 0.2s ease;
-    outline: none; font-family: inherit; white-space: nowrap;
-  }
+  /* ===== 统一打卡页面（按账号分组卡片） ===== */
+  .mod-strips { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
+  .g-strip { display: flex; align-items: center; gap: 8px; background: transparent; overflow-x: auto; scrollbar-width: none; }
+  .g-strip::-webkit-scrollbar { display: none; }
+  .g-toolbtn { flex: 0 0 auto; height: 24px; padding: 0 10px; border-radius: 12px; background: #fff; font-size: 11px; font-weight: bold; white-space: nowrap; cursor: pointer; font-family: inherit; transition: 0.15s; outline: none; }
+  .g-toolbtn.pink { border: 1px solid rgba(234,54,144,0.35); color: #fd8ec6; }
+  .g-toolbtn.pink:hover { background: rgba(234,54,144,0.06); }
+  .g-toolbtn.orange { border: 1px solid rgba(255,143,64,0.45); color: #ff8f40; }
+  .g-toolbtn.orange:hover { background: rgba(255,143,64,0.08); }
+  .group-cards { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+  #groupedCards { display: flex; flex-direction: column; gap: 15px; }
+  .ucard .ucard-head .account-text { font-weight: bold; font-size: 12px; color: #333; }
+
+  .g-usec .usec-head { display: flex; align-items: center; gap: 6px; padding: 7px 0 5px; flex-wrap: wrap; overflow-x: auto; scrollbar-width: none; }
+  .g-usec .usec-head::-webkit-scrollbar { display: none; }
+  .g-usec .usec-name { position: relative; color: #666; font-size: 11px; font-weight: bold; padding-left: 8px; flex-shrink: 0; }
+  .g-usec .usec-name::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 2px; height: 10px; border-radius: 2px; background: #fd8ec6; }
+  .g-usec .usec-head .filter-item { flex: 0 0 auto; padding: 1px 7px; min-height: 20px; border-radius: 10px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; background: #fff; border: 1px solid rgba(234,54,144,0.45); user-select: none; white-space: nowrap; }
+  .g-usec .usec-head .filter-item .filter-name { color: #fd8ec6; font-weight: bold; font-size: 9px; }
+  .g-usec .usec-head .filter-item.on { background: #fd8ec6; border-color: #fd8ec6; }
+  .g-usec .usec-head .filter-item.on .filter-name { color: #fff; }
+  .g-usec .usec-head .filter-item:not(.on) { border-color: #eee; background: #fafafa; }
+  .g-usec .usec-head .filter-item:not(.on) .filter-name { color: #bbb; font-weight: normal; }
+  .uc-youni input.uc-score.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255,143,64,0.08); }
+  .uc-check:not(.disabled):hover { border-color: #ff8f40; }
+  .uc-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  .uc-check.disabled { background: #fafafa; border-color: #e0e0e0; color: transparent; cursor: not-allowed; pointer-events: none; }
+  .uc-check.sq { border-radius: 5px; }
+  .uc-check.disabled.show-val { background: #d9d9d9; border-color: #d0d0d0; color: #fff; }
+  body.history-view .ucard input { background: #fafafa; color: #888; }
+  .uc-power-inputs .upf input.highlight { border-color: #ff8f40; background: rgba(255,143,64,0.08); }
+  /* ===== 统一打卡页面（旧模块卡样式保留备用） ===== */
+  /* ===== 统一打卡页（沿用原模块卡片样式） ===== */
+  .mod-strips { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+
+  .g-usec .usec-name { position: relative; display: block; color: #666; font-size: 11px; font-weight: bold; padding: 7px 0 7px 10px; }
+  .g-usec .usec-name::before { content: ""; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 3px; height: 13px; border-radius: 2px; background: #fd8ec6; }
+  /* 由你积分：分项标题在上、输入框在下，一行三个 */
+  .acct-card .card-grid { grid-template-columns: 1fr 1fr 1fr; row-gap: 8px; }
+  .acct-card .card-grid .card-item { flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; padding: 5px 10px; }
+  .acct-card .card-grid .card-item .card-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 24px; }
+  .acct-card .card-grid .card-item .card-top .card-label { line-height: 1; }
+  .acct-card .card-grid .card-item input.score { width: 100%; max-width: none; flex: 0 0 auto; margin-left: 0; margin-bottom: 6px; }
+  .daily-check { box-sizing: border-box; min-width: 22px; height: 16px; border-radius: 8px; border: 1.5px solid #f0d6e4; background: #fff; color: transparent; font-size: 8px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; padding: 0 1px; flex-shrink: 0; transition: 0.15s; font-family: inherit; }
+  .daily-check:not(.disabled):hover { border-color: #ff8f40; }
+  .daily-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  .daily-check.checked.disabled { background: #d9d9d9; border-color: #d0d0d0; color: #fff; }
+  .daily-check.disabled { background: #fafafa; border-color: #e0e0e0; color: transparent; cursor: not-allowed; pointer-events: none; }
+  /* 电力/金币/刷播：原 18px 方形小勾 */
+  .daily-check.sq, .play-check { width: 18px; height: 18px; min-width: 18px; border-radius: 5px; font-size: 11px; padding: 0; color: transparent; }
+  .daily-check.sq.checked, .play-check.checked { color: #fff; }
+  .play-check:not(.disabled):hover { border-color: #ff8f40; }
+  .play-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  .play-check.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  .acct-card .pw-field .power-input.highlight { border-color: #ff8f40; background: rgba(255,143,64,0.08); color: #ff8f40; }
+  .acct-card .coin-line .coin-cell input.coin-input.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255,143,64,0.08); }
+  .acct-card .card-head { padding: 0 0 10px; }
+  .acct-card .g-usec { padding: 0 0 10px; }
+  .acct-card .g-usec:last-child { padding-bottom: 0; }
+  .acct-card .g-usec .usec-name { padding: 4px 0 4px 10px; }
+  .acct-card .g-usec .usec-name::before { left: 0; }
+  .acct-card { border: 0; margin-bottom: 0; padding: 8px 12px; box-shadow: 0 4px 14px rgba(234, 54, 144, 0.10), 0 1px 4px rgba(234, 54, 144, 0.06); }
+
+  .ds-cross2 { display: flex; }
+  .ds-cross2 .dt-item { flex: 1 1 0; }
+  .ds-cross2 .dt-item + .dt-item { border-left: 1px dashed #f7e2ee; }
+  .g-pills { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  /* 汇总卡：边距参考账号卡（左右 12、上下 10），小标题与内容左缘对齐 */
+  .u-pwrow { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+  .u-pwrow > * { min-width: 0; }
+  .u-pwrow .u-framed-chip { display: inline-flex; }
+  .mod-strips > .ck-summary { background: #fff; padding: 10px 12px; margin-bottom: 0; }
+  .mod-strips .ck-summary .ds-sub { padding: 0 0 0 10px; }
+  .mod-strips .ck-summary .ds-sub::before { left: 0; }
+  .mod-strips .ck-summary .ds-section { padding: 0; }
+  .mod-strips .ck-summary .ds-section + .ds-section { padding-top: 10px; }
+  .mod-strips .ck-summary .ds-section:last-child .dt-item { padding: 8px 4px 0; }
+  .strip-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(234,54,144,0.06); padding: 10px; display: flex; flex-direction: column; gap: 10px; max-width: 1600px; margin: 0 auto 15px; width: 100%; }
+  .strip-card .g-strip { display: flex; align-items: center; gap: 6px; overflow: visible; }
+  .strip-card .g-strip, .strip-card .g-strip .g-pills { padding: 0; }
+  .strip-card .g-strip .g-pills { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; overflow: visible; }
+  .strip-card .g-strip .filter-item { flex: 1 1 0; min-width: 0; }
+  .g-strip .filter-item { flex: 0 0 auto; padding: 2px 9px; min-height: 22px; border-radius: 11px; gap: 2px; }
+  .g-strip .filter-item .filter-name { font-size: 10px; }
+  .g-strip .filter-item .filter-check { font-size: 10px; }
+  .g-strip .filter-item.on { background: #fff2f8; border-color: #fd8ec6; }
+  .g-strip .filter-item.on .filter-name, .g-strip .filter-item.on .filter-check { color: #fd8ec6; }
+  .g-strip .filter-item .filter-name { color: #fd8ec6; font-weight: bold; font-size: 10px; white-space: nowrap; }
+  .g-strip .filter-item { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 2px; cursor: pointer; background: #fff; border: 1px solid rgba(234,54,144,0.45); border-radius: 11px; padding: 2px 9px; min-height: 22px; user-select: none; white-space: nowrap; }
+  .g-strip .filter-item:not(.on) { border-color: #eee; background: #fafafa; color: #bbb; }
+  .g-strip .filter-item:not(.on) .filter-name { color: #bbb; font-weight: normal; }
+  .g-pills::-webkit-scrollbar { display: none; }
+  /* 分项统一：上下排版（标签上、输入框/勾选下） */
+  .u-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; row-gap: 12px; column-gap: 12px; }
+  .u-stack { display: flex; flex-direction: column; gap: 12px; }
+  /* 电力：三列 1:1:1（打卡列内安卓/苹果纵向叠放） */
+  .u-grid.u-elec { grid-template-columns: 1fr 1fr 1fr; align-items: stretch; }
+  .u-electrow { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+  .u-electrow-title { flex: 0 0 34px; color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; }
+  .u-electrow-body { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; }
+  .u-framed-chip { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 4px 8px; border: 1px solid #f0d6e4; border-radius: 8px; background: #fff; min-height: 32px; min-width: 0; flex: 1 1 0; }
+  .u-framed-chip .u-label { flex: 0 0 auto; }
+  .u-val-chip .u-framed-chip .u-label, .u-val-chip .u-label { flex: 0 0 auto; }
+  .u-val-chip input { flex: 1 1 0; min-width: 0; }
+  .u-electrow-body .u-checkline { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; }
+  .u-electrow-body .u-checkline .u-framed-chip { flex: 1 1 0; }
+  .u-checkline { display: flex; align-items: center; gap: 10px; }
+  .u-checkline .u-framed-chip { flex: 1 1 0; }
+  .u-framed-chip .u-label { color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; text-align: left; }
+  .u-ico-label { display: inline-flex; align-items: center; justify-content: center; width: 100%; color: #848484; }
+  .u-ico-label svg { display: block; margin: 0 auto; }
+
+  .u-framed-chip .u-label ~ input, .u-framed-chip input { box-sizing: border-box; flex: 1 1 0; min-width: 0; width: 100%; height: 18px; border: 0; text-align: right; font-size: 11px; font-weight: bold; background: transparent; color: #333; outline: none; appearance: textfield; -moz-appearance: textfield; font-family: inherit; padding: 0 2px; }
+  .u-framed-chip.chip-highlight { border-color: #ff8f40; background: rgba(255, 143, 64, 0.08); }
+  .u-framed-chip.u-ico-draw .u-draw-label { color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; flex: 0 0 auto; }
+  .u-framed-chip.u-ico-draw .u-draw-tick { display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 15px; border-radius: 50%; border: 1px solid #e5c8d8; background: #fff; color: #ddd; font-size: 9px; font-weight: bold; flex: 0 0 auto; transition: 0.15s; }
+  .u-framed-chip.u-ico-draw.draw-checked { border-color: #ff8f40; background: #fff; }
+  .u-framed-chip.u-ico-draw.draw-checked .u-draw-label { color: #ff8f40; font-weight: bold; }
+  .u-framed-chip.u-ico-draw.draw-checked .u-draw-tick { border-color: #ff8f40; background: #ff8f40; color: #fff; }
+  .u-framed-chip input::-webkit-outer-spin-button, .u-framed-chip input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .u-framed-chip input:focus { font-size: 11px; }
+  .u-framed-chip input.highlight { color: #ff8f40; }
+  .u-ctrl-stack, .u-elec-checks, .u-checkline { display: none; }
+  .u-grid.cols5 { grid-template-columns: repeat(5, 1fr); }
+  .u-grid.cols2 { grid-template-columns: 1fr 1fr; }
+  .u-item { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0; min-width: 0; }
+  /* 刷播分项：描边框住，左标签右勾选 */
+  .acct-card .g-usec.u-sec-play .u-item { box-sizing: border-box; padding: 5px 10px; border: 1px solid #f0d6e4; border-radius: 8px; background: #fff; flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; min-height: 32px; }
+  .acct-card .g-usec.u-sec-play .u-item.u-ico-draw.draw-checked { border-color: #ff8f40; background: #fff; }
+  .acct-card .g-usec.u-sec-play .u-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex: 1 1 auto; min-width: 0; }
+  .u-label { color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; }
+  .u-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .u-ctrl { display: flex; align-items: center; gap: 5px; min-height: 30px; }
+  .u-ctrl input { box-sizing: border-box; flex: 1 1 0; min-width: 0; width: 100%; height: 30px; border: 1px solid #f0d6e4; border-radius: 6px; text-align: center; font-size: 11px; font-weight: bold; background: #fff; color: #333; outline: none; appearance: textfield; -moz-appearance: textfield; padding: 0 4px; font-family: inherit; }
+  .u-ctrl input::-webkit-outer-spin-button, .u-ctrl input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .u-ctrl input:focus { border-color: #fd8ec6; box-shadow: 0 0 0 2px rgba(234,54,144,0.12); }
+  .u-ctrl input::placeholder { color: #e0e0e0; font-weight: normal; }
+  .u-framed-chip input::placeholder { color: #e0e0e0; font-weight: normal; }
+  .u-ctrl input.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255,143,64,0.08); }
+  .u-item.u-center .u-label { align-self: center; }
+  .u-item.u-center .u-ctrl { flex-direction: column; align-items: center; gap: 2px; }
+  .u-item.u-center .u-ctrl .timer-text { height: 12px; min-height: 12px; }
   .module-tab-btn.active { background: linear-gradient(135deg, #fd8ec6, #ff8f40); color: #fff; box-shadow: 0 2px 6px rgba(234,54,144,0.25); }
-  .module-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%;
-    max-width: 1600px; margin: 0 auto 40px; align-items: stretch;
-  }
-  .module-card {
-    background: white; border-radius: 10px; box-shadow: 0 3px 10px rgba(234,54,144,0.07);
-    border: 1px solid rgba(234,54,144,0.10); overflow: hidden; display: flex;
-    flex-direction: column; min-width: 0;
-  }
-  .module-card .module-title { background: linear-gradient(135deg, #fd8ec6, #ff8f40); color: #fff; font-size: 13px; font-weight: bold; padding: 7px 14px; text-align: center; flex-shrink: 0; }
-  .module-card iframe { width: 100%; border: 0; display: block; background: #fff; height: 420px; min-height: 120px; }
   @media (max-width: 900px) {
-    .header-area h1 { font-size: 16px; margin: 16px 0 8px; }
     .auth-row { justify-content: flex-end; }
-    .module-tabs { display: flex; }
-    .module-grid { display: block; margin-bottom: 30px; }
-    .module-card { display: none; margin-bottom: 0; }
-    .module-card.active { display: flex; }
-    .module-card.force-show { display: flex !important; margin-bottom: 8px; }
 
     /* ===== 移动端：打榜账号 ===== */
     .global-toolbar {
@@ -158,33 +272,40 @@
   @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
   .top-header { max-width: 1600px; margin: 0 auto; }
   .top-header h1 { color: #fd8ec6; font-size: 18px; margin: 18px 0 8px; text-align: center; }
-  .row-tools { display: flex; align-items: center; gap: 10px; margin: 0 auto 10px; padding: 0 4px; }
+  .row-tools { display: flex; align-items: center; gap: 6px; margin: 0 auto 10px; padding: 0 4px; overflow: hidden; }
   .row-tools .row-spacer { flex: 1 1 auto; }
-  .row-tools #exportPngBtn { height: 30px; padding: 0 14px; border-radius: 15px; border: 1px solid rgba(234,54,144,0.35); background: #fff; color: #fd8ec6; font-size: 12px; font-weight: bold; cursor: pointer; transition: background 0.15s; }
+  .row-tools #exportPngBtn { height: 30px; padding: 0 14px; border-radius: 15px; border: 1px solid rgba(234,54,144,0.35); background: #fff; color: #fd8ec6; font-size: 12px; font-weight: bold; cursor: pointer; transition: background 0.15s; white-space: nowrap; flex-shrink: 0; }
   .row-tools #exportPngBtn:hover { background: rgba(234,54,144,0.06); }
-  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; max-width: 1600px; margin: 20px auto 10px; padding: 0 4px; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 20px auto 10px; padding: 0 4px; }
   .page-title { color: #fd8ec6; font-size: 15px; font-weight: bold; min-height: 1em; }
   .head-row .auth-row { display: flex; align-items: center; gap: 10px; margin: 0; }
-  .page-note { margin: 0 4px 10px; font-size: 11px; color: #999; }
   /* 桌面端：历史/我的 页内容宽度与单模块一致、居中显示 */
   @media (min-width: 901px) {
-    .top-header.narrow .head-row,
+    .head-row, .row-tools,
     .page[data-page="history"] .calendar,
     .page[data-page="history"] .day-stats,
     .page[data-page="account"] .global-toolbar,
     .page[data-page="account"] .backup-toolbar,
-    .page[data-page="account"] .acct-list { max-width: calc((100% - 12px) / 2); margin-left: auto; margin-right: auto; }
+    .page[data-page="account"] .acct-list { max-width: calc((100% - 12px) / 2 + 160px); margin-left: auto; margin-right: auto; }
+    .mod-strips, .group-cards { max-width: calc((100% - 12px) / 2 + 160px); margin-left: auto; margin-right: auto; }
+    .group-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; }
+    #groupedCards { display: contents; }
   }
   /* 账号列表 */
   .acct-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: transparent; border-radius: 10px; padding: 0; }
   .acct-row { background: #fff; border: 1px solid #efdae8; border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
-  .acct-name { font-size: 12px; color: #555; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .acct-del { flex: 0 0 auto; height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid rgba(231,76,60,0.4); background: #fff; color: #ff8f40; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; transition: background 0.15s; }
-  .acct-del:hover { background: rgba(231,76,60,0.06); }
+  .acct-name { font-size: 12px; color: #666; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acct-ops { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+  .acct-ico { box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #f0d6e4; background: #fff; color: #c77b9e; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: 0.15s; }
+  .acct-ico .ico { width: 13px; height: 13px; }
+  .acct-ico:hover { border-color: #fd8ec6; color: #fd8ec6; }
+  .acct-ico.pin:hover { color: #ff8f40; border-color: rgba(255,143,64,0.45); }
+  .acct-ico.del:hover { color: #ff8f40; border-color: rgba(255,143,64,0.45); }
+  .acct-ico:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
   .acct-empty { grid-column: 1 / -1; padding: 14px 4px; text-align: center; color: #bbb; font-size: 12px; background: #fff; border: 1px solid #efdae8; border-radius: 10px; }
   /* 底部菜单栏 */
   .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: #fff; border-top: 1px solid rgba(234,54,144,0.18); box-shadow: 0 -2px 10px rgba(234,54,144,0.06); z-index: 9999; }
-  .bottom-btn { flex: 1; border: 0; background: none; color: #aaa; font-family: inherit; font-size: 10px; font-weight: bold; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 56px; padding: 4px 0 4px; cursor: pointer; }
+  .bottom-btn { flex: 1; border: 0; background: none; color: #c9c9c9; font-family: inherit; font-size: 10px; font-weight: bold; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 56px; padding: 4px 0 4px; cursor: pointer; }
   .bottom-btn .b-ico { font-size: 20px; line-height: 1; }
   .bottom-btn.active { color: #fd8ec6; }
   /* 历史日历（占位） */
@@ -195,41 +316,39 @@
   .cal-btn:hover { background: rgba(234,54,144,0.06); }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .cal-dow { text-align: center; font-size: 10px; color: #999; font-weight: bold; padding: 2px 0; }
-  .cal-day { text-align: center; padding: 13px 0; border-radius: 8px; background: #fdf7fa; font-size: 12px; color: #555; cursor: pointer; border: 1px solid transparent; }
+  .cal-day { text-align: center; padding: 13px 0; border-radius: 8px; background: #fdf7fa; font-size: 12px; color: #666; cursor: pointer; border: 1px solid transparent; }
   .cal-day:not(.blank):hover { border-color: #f0d6e4; }
   .cal-day.blank { background: transparent; cursor: default; }
-  .cal-day.today { border-color: #fd8ec6; }
-  .cal-day.inwin { background: #fdf0f8; color: #ef82b5; }
-  .cal-day.inwin.hits { background: #fd8ec6; color: #fff; }
-  .cal-day.hasdata { background: #d6d6d6; color: #444; }
+  .cal-day.inwin { background: #fff3fa; color: #ef82b5; }
+  .cal-day.inwin.hits, .cal-day.hasdata { background: #ffe2f0; color: #ff54aa; }
+  .cal-day.inwin.hits, .cal-day.hasdata { position: relative; }
+  .cal-day.inwin.hits::after, .cal-day.hasdata::after { content: '\2605'; position: absolute; top: 1px; right: 3px; font-size: 9px; line-height: 1; color: #ea3690; }
   .cal-day.nodata { background: #f5f5f5; color: #b9b9b9; }
-  .cal-day.selected { background: #fd8ec6; border-color: #fd8ec6; color: #fff; font-weight: bold; }
-  .cal-grid .cal-day.selected, .cal-grid .cal-day.inwin.selected, .cal-grid .cal-day.inwin.hits.selected { background: #ff8f40; border-color: #ff8f40; }
+  .cal-day.selected { background: #ffddee; border-color: #ff54aa; color: #ff54aa; font-weight: bold; }
+  .cal-grid .cal-day.selected, .cal-grid .cal-day.inwin.selected, .cal-grid .cal-day.inwin.hits.selected { background: #ffddee; border-color: #ff54aa; }
   .cal-day.future { color: #ccc; background: #fafafa; cursor: default; }
   .cal-btn:disabled { opacity: 0.35; cursor: default; background: #fff; }
   /* 积分过期简版提示（打卡页/历史页顶部） */
   .expiry-hint { background: #fff7ec; border: 1px solid rgba(255,143,64,0.3); color: #ff8f40; font-size: 11px; font-weight: bold; border-radius: 10px; padding: 7px 12px; max-width: 1600px; margin: 0 auto 10px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  /* 模块标题：左侧粉色小竖线 + 灰黑文字 */
-  .module-card .module-title { background: #fff; color: #555; font-size: 13px; font-weight: bold; padding: 9px 14px 9px 22px; text-align: left; flex-shrink: 0; position: relative; margin-top: 5px;}
-  .module-card .module-title::before { content: ""; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 3px; height: 13px; border-radius: 2px; background: #fd8ec6; }
   /* 历史页：所选日期打卡数据卡片 */
-  .day-stats { background: #fff; border-radius: 10px; border: 1px solid rgba(234,54,144,0.10); padding: 4px 12px 2px; margin-bottom: 12px; }
-  .day-stats .ds-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0 4px; }
+  .day-stats { background: #fff; border-radius: 10px; border: 1px solid rgba(234,54,144,0.10); padding: 10px 12px; margin-bottom: 12px; }
+  .day-stats .ds-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 10px; }
   .day-stats .ds-title { color: #fd8ec6; font-size: 12px; font-weight: bold; }
   .day-stats .ds-detail { border: 0; background: none; padding: 2px 0; color: #fd8ec6; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; }
   .day-stats .ds-detail:hover { text-decoration: underline; }
-  .day-stats .ds-sub { position: relative; padding-left: 17px; color: #555; font-weight: bold; font-size: 11px; padding-top: 4px; padding-bottom: 5px; }
-  .day-stats .ds-sub::before { content: ""; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 3px; height: 13px; border-radius: 2px; background: #fd8ec6; }
-  .day-stats .ds-section { padding: 10px 0; }
+  .day-stats .ds-sub { position: relative; padding: 0 0 0 10px; color: #666; font-weight: bold; font-size: 11px; }
+  .day-stats .ds-sub::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 13px; border-radius: 2px; background: #fd8ec6; }
+  .day-stats .ds-section { padding: 0; }
+  .day-stats .ds-section + .ds-section { padding-top: 10px; }
   .day-stats .ds-total { display: flex; }
   .day-stats .dt-item { flex: 1 1 0; text-align: center; }
   .day-stats .dt-item .dt-name { color: #848484; font-weight: normal; font-size: 10px; margin-bottom: 3px; }
   .day-stats .dt-item .dt-val { color: #fd8ec6; font-weight: bold; font-size: 12px; }
   .day-stats .dt-item + .dt-item { border-left: 1px dashed #f7e2ee; }
-  .day-stats .ds-cross { display: grid; grid-template-columns: 1fr 1fr; }
-  .day-stats .ds-item { padding: 8px 4px; text-align: center; min-width: 0; }
-  .day-stats .ds-item:nth-child(even) { border-left: 1px dashed #f7e2ee; }
-  .day-stats .ds-item:nth-child(n+3) { border-top: 1px dashed #f7e2ee; }
+  .day-stats .ds-section:last-child .ds-item { padding: 8px 4px 0; }
+  .day-stats .ds-cross { display: flex; }
+  .day-stats .ds-item { flex: 1 1 0; padding: 8px 4px; text-align: center; min-width: 0; }
+  .day-stats .ds-item + .ds-item { border-left: 1px dashed #f7e2ee; }
   .day-stats .ds-item .ds-name { color: #848484; font-weight: normal; font-size: 10px; margin-bottom: 3px; }
   .day-stats .ds-item .ds-val { color: #fd8ec6; font-weight: bold; font-size: 12px; }
   .modal-overlay {
@@ -294,33 +413,15 @@
           <button id="dateNextBtn" title="后一天">›</button>
         </div>
         <span class="row-spacer"></span>
-        <button id="exportPngBtn" title="导出四模块整页 PNG">导出 PNG</button>
+        <button id="exportPngBtn" title="导出整页 PNG">导出 PNG</button>
       </div>
       <div class="date-hint" id="dateHint" style="display:none;"></div>
 
-      <div class="module-tabs" id="moduleTabs">
-        <button class="module-tab-btn active" data-module="youni">由你积分</button>
-        <button class="module-tab-btn" data-module="power">电力</button>
-        <button class="module-tab-btn" data-module="coin">金币</button>
-        <button class="module-tab-btn" data-module="play">刷播</button>
-      </div>
+      <div id="checkinCapture">
+        <div class="mod-strips" id="modStrips"></div>
 
-      <div class="module-grid" id="moduleGrid">
-        <div class="module-card active" data-module="youni">
-          <div class="module-title">由你积分（≥200）</div>
-          <iframe src="youni.html" title="由你积分"></iframe>
-        </div>
-        <div class="module-card" data-module="power">
-          <div class="module-title">电力（盲盒CD：4h）</div>
-          <iframe src="power.html" title="电力"></iframe>
-        </div>
-        <div class="module-card" data-module="coin">
-          <div class="module-title">金币（≥16w）</div>
-          <iframe src="coin.html" title="金币"></iframe>
-        </div>
-        <div class="module-card" data-module="play">
-          <div class="module-title">刷播</div>
-          <iframe src="play.html" title="刷播"></iframe>
+        <div class="group-cards" id="groupedWrap">
+          <div id="groupedCards"></div>
         </div>
       </div>
     </section>
@@ -579,7 +680,7 @@
       cloudLastUpdatedAt = serverUpdatedAt || new Date(ts).toISOString();
       setCloudStatus('已从云端同步', 'ok');
       renderGlobalDatePicker();
-      reloadIframes();
+      refreshAllViews();
     }
 
     async function saveToCloud(options) {
@@ -770,10 +871,10 @@
       }
     }
 
-    function reloadIframes() {
-      document.querySelectorAll('.module-card iframe').forEach(iframe => {
-        try { iframe.contentWindow.location.reload(); } catch(e) {}
-      });
+    function refreshAllViews() {
+      renderCheckin();
+      renderCalendar();
+      renderGlobalDatePicker();
     }
 
     // ===== 全局日期切换（统一控制四个模块） =====
@@ -822,10 +923,7 @@
       el.textContent = missing ? `${d} 当天没有保存过快照（可能当天没有打开过页面），当前显示为空数据` : '';
     }
     function broadcastViewDate() {
-      const d = currentViewDate();
-      document.querySelectorAll('.module-card iframe').forEach(iframe => {
-        try { iframe.contentWindow.postMessage({ type: 'view-date', date: d }, '*'); } catch(e) {}
-      });
+      renderCheckin();
     }
     function setViewDate(d) {
       if (!isValidViewDate(d)) {
@@ -892,11 +990,8 @@
     }
 
     function broadcastAccountsChanged() {
-      document.querySelectorAll('.module-card iframe').forEach(iframe => {
-        try {
-          iframe.contentWindow.postMessage({ type: 'accounts-changed', accounts: globalAccounts }, '*');
-        } catch(e) {}
-      });
+      setLocalChangeNow();
+      renderCheckin();
     }
 
     function updateGlobalCount() {
@@ -949,6 +1044,7 @@
       });
       clearBtn.addEventListener('click', clearGlobalAccounts);
       document.getElementById('exportPngBtn').addEventListener('click', exportPageAsPng);
+
     }
 
     function initAuthBar() {
@@ -956,31 +1052,636 @@
       document.getElementById('authLogoutBtn').addEventListener('click', logout);
     }
 
-    function initModuleTabs() {
-      const tabs = document.querySelectorAll('.module-tab-btn');
-      const cards = document.querySelectorAll('.module-card');
-      tabs.forEach(btn => {
-        btn.addEventListener('click', function() {
-          const mod = this.dataset.module;
-          tabs.forEach(b => b.classList.toggle('active', b === this));
-          cards.forEach(c => c.classList.toggle('active', c.dataset.module === mod));
-          setTimeout(() => {
-            cards.forEach(c => {
-              if (c.classList.contains('active')) {
-                const iframe = c.querySelector('iframe');
-                if (iframe) {
-                  try { iframe.contentWindow.postMessage({ type: 'accounts-changed', accounts: globalAccounts }, '*'); } catch(e) {}
-                }
-              }
-            });
-          }, 50);
-        });
-      });
-    }
-
     function todayStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+
+    // ===== 统一打卡页引擎（按账号分组，替代四个 iframe 模块） =====
+    const YOUNI_PLATFORMS = ['q音', '酷狗', '酷我', '波点', '波点2'];
+    const POWER_SUBS = ['安卓', '苹果', '团建', '个人'];
+    const POWER_INTERVAL_MS = 4 * 60 * 60 * 1000;
+    const TEAM_SUB_COUNT = 3;
+    const COIN_SUBS = ['金币', '已兑换', '每日'];
+    const PLAY_PLATFORMS = ['q音', '酷狗', '酷我'];
+    const CK_KEYS = {
+      youni: { scores: 'bang_youni_scores', daily: 'bang_youni_daily', history: 'bang_youni_history', visible: 'bang_youni_visible' },
+      power: { records: 'bang_power_state', daily: 'bang_power_daily', history: 'bang_power_history', visible: 'bang_power_visible' },
+      coin: { scores: 'bang_coin_scores', daily: 'bang_coin_daily', history: 'bang_coin_history', visible: 'bang_coin_visible' },
+      play: { state: 'bang_play_state', history: 'bang_play_history', visible: 'bang_play_visible' }
+    };
+
+    function jread(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw == null) return fallback;
+        const v = JSON.parse(raw);
+        return (v === null || v === undefined) ? fallback : v;
+      } catch (e) { return fallback; }
+    }
+    function jwrite(key, v) {
+      if (Array.isArray(globalAccounts) && !globalAccounts.length) return;
+      localStorage.setItem(key, JSON.stringify(v));
+    }
+    function numOr0(v) { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
+
+    // --- 可见性（沿用原 bang_*_visible 键；全部取消时全显） ---
+    function visibleList(mod, labels) {
+      const obj = jread(CK_KEYS[mod].visible, {});
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return labels.slice();
+      return labels.filter(x => obj[x] !== false);
+    }
+    function toggleVisible(mod, labels, label) {
+      const obj = jread(CK_KEYS[mod].visible, {});
+      const list = visibleList(mod, labels);
+      const turnedOn = list.includes(label);
+      // 八项（积分 5 个分项 + 电力/金币/刷播 内个模块）至少保留一个，不做弹窗
+      const totalOn = list.length + ['power', 'coin', 'play'].filter(modOn).length;
+      if (turnedOn && totalOn <= 1) return;
+      obj[label] = turnedOn ? false : true;
+      jwrite(CK_KEYS[mod].visible, obj);
+      setLocalChangeNow();
+    }
+
+    // --- 状态读取（含每日重置） ---
+    function readYouniDailyPack(apply) {
+      let pack = jread(CK_KEYS.youni.daily, null);
+      if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
+      if (apply && pack.dailyDate !== todayStr()) {
+        pack = { daily: {}, dailyDate: todayStr() };
+        jwrite(CK_KEYS.youni.daily, pack);
+        setLocalChangeNow();
+      }
+      return pack;
+    }
+    function readCoinDailyPack(apply) {
+      let pack = jread(CK_KEYS.coin.daily, null);
+      if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
+      if (apply && pack.dailyDate !== todayStr()) {
+        pack = { daily: {}, dailyDate: todayStr() };
+        jwrite(CK_KEYS.coin.daily, pack);
+        setLocalChangeNow();
+      }
+      return pack;
+    }
+    function readPlayPack(apply) {
+      let pack = jread(CK_KEYS.play.state, null);
+      if (pack && typeof pack === 'object' && pack.data && typeof pack.data === 'object') {
+        /* 保持结构 */
+      } else if (pack && typeof pack === 'object') {
+        pack = { data: pack, dailyDate: todayStr() };
+      } else {
+        pack = { data: {}, dailyDate: todayStr() };
+      }
+      if (apply && pack.dailyDate !== todayStr()) {
+        Object.keys(pack.data).forEach(a => { Object.keys(pack.data[a] || {}).forEach(p => { pack.data[a][p] = false; }); });
+        pack.dailyDate = todayStr();
+        jwrite(CK_KEYS.play.state, pack);
+        setLocalChangeNow();
+      }
+      return pack;
+    }
+    function readPowerDailyPack(apply) {
+      let pack = jread(CK_KEYS.power.daily, null);
+      if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
+      if (apply && pack.dailyDate !== todayStr()) {
+        pack = { daily: {}, dailyDate: todayStr() };
+        jwrite(CK_KEYS.power.daily, pack);
+        setLocalChangeNow();
+      }
+      return pack;
+    }
+
+    // --- 电力：盲盒状态（4h 冷却，当天有效；沿用 power 逻辑） ---
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function isSameDayTs(ts) {
+      if (!ts) return false;
+      const d = new Date(ts), n = new Date();
+      return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+    }
+    function sharedStatus(r) {
+      if (!r || !r.done || !isSameDayTs(r.ts)) return { phase: 'idle', remaining: 0, nextTs: 0 };
+      const after4h = r.ts + POWER_INTERVAL_MS;
+      const d = new Date(r.ts);
+      const nextMidnight = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0).getTime();
+      const nextTs = Math.min(after4h, nextMidnight);
+      const remaining = nextTs - Date.now();
+      if (remaining <= 0) return { phase: 'ready', remaining: 0, nextTs };
+      return { phase: 'cooldown', remaining, nextTs };
+    }
+    function fmtCountdown(ms) {
+      if (ms <= 0) return '可做';
+      const m = Math.floor(ms / 60000);
+      if (m < 1) return '<1分';
+      const h = Math.floor(m / 60), mm = m % 60;
+      return h > 0 ? `${pad2(h)}:${pad2(mm)}` : `${mm}分`;
+    }
+    function visibleGroups() {
+      const g = jread('bang_power_groups', ['组1']);
+      return (Array.isArray(g) && g.length) ? g : ['组1'];
+    }
+    function powerCurrentGroup(groups) {
+      const raw = localStorage.getItem('bang_power_current_group');
+      return (raw && groups.includes(raw)) ? raw : groups[0];
+    }
+    function powerTeamSub() {
+      const n = parseInt(localStorage.getItem('bang_power_team_sub'), 10);
+      return (isNaN(n) || n < 0 || n >= TEAM_SUB_COUNT) ? 0 : n;
+    }
+    function addMonths3(dateStr) {
+      const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '';
+      const d = new Date(+m[1], +m[2] - 1, +m[3]);
+      const day = d.getDate();
+      const t = new Date(d.getFullYear(), d.getMonth() + 3, 1);
+      const last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+      t.setDate(Math.min(day, last));
+      return `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`;
+    }
+
+    // --- 快照记录（结构沿用各模块 recordHistory，只为今天写入） ---
+    function recordSnapshots() {
+      if (!globalAccounts.length) return;
+      const today = todayStr();
+      const now = Date.now();
+      const ysc = jread(CK_KEYS.youni.scores, {});
+      const ydp = jread(CK_KEYS.youni.daily, { daily: {}, dailyDate: '' });
+      const yh = jread(CK_KEYS.youni.history, {});
+      yh[today] = { savedAt: now, data: JSON.parse(JSON.stringify(ysc)), daily: JSON.parse(JSON.stringify(ydp.daily || {})), dailyDate: today };
+      const csc = jread(CK_KEYS.coin.scores, {});
+      const cdp = jread(CK_KEYS.coin.daily, { daily: {}, dailyDate: '' });
+      const ch = jread(CK_KEYS.coin.history, {});
+      ch[today] = { savedAt: now, data: JSON.parse(JSON.stringify(csc)), daily: JSON.parse(JSON.stringify(cdp.daily || {})), dailyDate: today };
+      const pr = jread(CK_KEYS.power.records, {});
+      const pdp = jread(CK_KEYS.power.daily, { daily: {}, dailyDate: '' });
+      const stripped = JSON.parse(JSON.stringify(pr));
+      const groups = visibleGroups();
+      const ph = jread(CK_KEYS.power.history, {});
+      ph[today] = { savedAt: now, records: stripped, daily: JSON.parse(JSON.stringify(pdp.daily || {})), dailyDate: today, groups: groups.slice(), currentGroup: powerCurrentGroup(groups), currentTeamSub: powerTeamSub() };
+      const pp = readPlayPack(false);
+      const pl = jread(CK_KEYS.play.history, {});
+      pl[today] = { savedAt: now, data: JSON.parse(JSON.stringify(pp.data)), dailyDate: today };
+      ckTrims([yh, ch, ph, pl]);
+      jwrite(CK_KEYS.youni.history, yh);
+      jwrite(CK_KEYS.coin.history, ch);
+      jwrite(CK_KEYS.power.history, ph);
+      jwrite(CK_KEYS.play.history, pl);
+      setLocalChangeNow();
+      renderExpiryHint();
+    }
+    function ckTrims(objs) {
+      objs.forEach(o => {
+        const keys = Object.keys(o).sort();
+        while (keys.length > 90) { delete o[keys.shift()]; }
+      });
+    }
+
+    // --- 渲染 ---
+    let ckTimers = null;
+    function renderCheckin() {
+      const isToday = currentViewDate() === todayStr();
+      const src = {};
+      src.youni = isToday
+        ? (() => { const p = readYouniDailyPack(true); return { data: jread(CK_KEYS.youni.scores, {}), daily: p.daily }; })()
+        : (jread(CK_KEYS.youni.history, {})[currentViewDate()] || null);
+      src.coin = isToday
+        ? (() => { const p = readCoinDailyPack(true); return { data: jread(CK_KEYS.coin.scores, {}), daily: p.daily }; })()
+        : (jread(CK_KEYS.coin.history, {})[currentViewDate()] || null);
+      src.power = isToday
+        ? (() => { const p = readPowerDailyPack(true); return { records: jread(CK_KEYS.power.records, {}), daily: p.daily, groups: visibleGroups(), currentGroup: powerCurrentGroup(visibleGroups()), currentTeamSub: powerTeamSub() }; })()
+        : (jread(CK_KEYS.power.history, {})[currentViewDate()] || null);
+      src.play = isToday
+        ? (() => { const p = readPlayPack(true); return { data: p.data }; })()
+        : (jread(CK_KEYS.play.history, {})[currentViewDate()] || null);
+      document.body.classList.toggle('history-view', !isToday);
+      renderStrip();
+      renderGroupedCards(src, !isToday);
+      renderExpiryHint();
+    }
+
+    function modOn(mod) {
+      const o = jread('bang_ck_mod_visible', {});
+      return !(o && o[mod] === false);
+    }
+    function renderStrip() {
+      const host = document.getElementById('modStrips');
+      if (!host) return;
+      const view = !isTodayView();
+      const ds = currentViewDate();
+      // ===== 数据源 =====
+      const yh = view ? (jread(CK_KEYS.youni.history, {})[ds] || null) : null;
+      const yData = yh ? (yh.data || {}) : jread(CK_KEYS.youni.scores, {});
+      const yDaily = yh ? (yh.daily || {}) : readYouniDailyPack(true).daily;
+      const chSnap = view ? (jread(CK_KEYS.coin.history, {})[ds] || null) : null;
+      const cData = chSnap ? (chSnap.data || {}) : jread(CK_KEYS.coin.scores, {});
+      const cDaily = chSnap ? (chSnap.daily || {}) : readCoinDailyPack(true).daily;
+      const ph = jread(CK_KEYS.power.history, {});
+      const pRecs = view ? ((ph[ds] || {}).records || {}) : jread(CK_KEYS.power.records, {});
+      const pDaily = view ? ((ph[ds] || {}).daily || {}) : readPowerDailyPack(true).daily;
+      const plData = view ? ((jread(CK_KEYS.play.history, {})[ds] || {}).data || {}) : readPlayPack(true).data;
+      const all = globalAccounts;
+      const n = all.length;
+      const yHas = view ? !!yh : n > 0;
+      const cHas = view ? !!chSnap : n > 0;
+      // ===== 汇总（历史页样式：总数据 / 目标 / 打卡） =====
+      let scoreSum = 0;
+      all.forEach(a => { YOUNI_PLATFORMS.forEach(p => { scoreSum += numOr0((yData[a] || {})[p]); }); });
+      let coinSum = 0;
+      all.forEach(a => { coinSum += numOr0((cData[a] || {}).coin); });
+      let powerSum = 0;
+      all.forEach(a => {
+        const rec = pRecs[a] || {};
+        Object.keys(rec.groups || {}).forEach(g => {
+          const grp = rec.groups[g] || {};
+          const tp = Array.isArray(grp.teamPowers) ? grp.teamPowers : [];
+          for (let i = 0; i < TEAM_SUB_COUNT; i++) powerSum += numOr0(tp[i]);
+          powerSum += numOr0(grp.personalPower);
+        });
+      });
+      let yTarget = 0;
+      all.forEach(a => { YOUNI_PLATFORMS.forEach(p => { if (numOr0((yData[a] || {})[p]) >= 200) yTarget++; }); });
+      const yTargetN = n * YOUNI_PLATFORMS.length;
+      let cTarget = 0;
+      all.forEach(a => { if (numOr0((cData[a] || {}).coin) >= 16) cTarget++; });
+      const yDone = all.reduce((s2, a) => s2 + YOUNI_PLATFORMS.filter(p => (yDaily[a] || {})[p]).length, 0);
+      const cDone = all.reduce((s2, a) => s2 + (cDaily[a] ? 1 : 0), 0);
+      const pwDone = all.reduce((s2, a) => s2 + (((pDaily[a] || {}).安卓 ? 1 : 0) + ((pDaily[a] || {}).苹果 ? 1 : 0)), 0);
+      const plDone = all.reduce((s2, a) => s2 + PLAY_PLATFORMS.filter(p => (plData[a] || {})[p]).length, 0);
+      const v = val => val === null ? '—' : val;
+      const summary = `<div class="day-stats ck-summary">
+        <div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
+          <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(yHas === false ? null : scoreSum.toLocaleString())}</div></div>
+          <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(cHas === false ? null : coinSum.toLocaleString() + 'w')}</div></div>
+          <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(n === 0 ? null : powerSum.toLocaleString())}</div></div>
+        </div></div>
+        <div class="ds-section"><div class="ds-sub">目标</div><div class="ds-total">
+          <div class="dt-item"><div class="dt-name">积分（≥200）</div><div class="dt-val">${v(yHas === false ? null : `${yTarget} / ${yTargetN}`)}</div></div>
+          <div class="dt-item"><div class="dt-name">金币（≥16w）</div><div class="dt-val">${v(cHas === false ? null : `${cTarget} / ${n}`)}</div></div>
+        </div></div>
+        <div class="ds-section"><div class="ds-sub">打卡</div><div class="ds-total ds-cross2">
+          <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(yHas === false ? null : `${yDone} / ${yTargetN}`)}</div></div>
+          <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(cHas === false ? null : `${cDone} / ${n}`)}</div></div>
+          <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(n === 0 ? null : `${pwDone} / ${n * 2}`)}</div></div>
+          <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${v(n === 0 ? null : `${plDone} / ${n * PLAY_PLATFORMS.length}`)}</div></div>
+        </div></div>
+      </div>`;
+      // ===== 模块条：两行 =====
+      const pillChips = (mod, labels) => {
+        const shown = visibleList(mod, labels);
+        return labels.map(l => `<div class="filter-item ${shown.includes(l) ? 'on' : ''}" data-mod="${mod}" data-pf="${escapeHtml(l)}" title="点击切换「${escapeHtml(l)}」的显示"><span class="filter-name">${escapeHtml(l)}</span>${shown.includes(l) ? '<span class="filter-check">✓</span>' : ''}</div>`).join('');
+      };
+      const strip = (mod, extra) => `<div class="g-strip" data-strip="${mod}">${extra}</div>`;
+      const blocks = strip('youni', `<span class="g-pills">${pillChips('youni', YOUNI_PLATFORMS)}</span>`)
+        + strip('switches', `
+          <span class="g-pills">
+            ${['power', 'coin', 'play'].map(m => {
+              const label = m === 'power' ? '电力' : m === 'coin' ? '金币' : '刷播';
+              return `<div class="filter-item ${modOn(m) ? 'on' : ''}" data-modoff="${m}" title="点击切换整个「${label}」的显示/隐藏"><span class="filter-name">${label}</span>${modOn(m) ? '<span class="filter-check">✓</span>' : ''}</div>`;
+            }).join('')}
+          </span>`);
+      host.innerHTML = summary + `<div class="strip-card">${blocks}</div>`;
+      host.querySelectorAll('button.g-toolbtn').forEach(b => {
+        b.addEventListener('click', function(){ stripAction(this.dataset.act, this.dataset.mod); });
+      });
+    }
+    function isTodayView() { return currentViewDate() === todayStr(); }
+
+    function renderGroupedCards(src, view) {
+      const host = document.getElementById('groupedCards');
+      if (!host) return;
+      const dis = view ? 'disabled' : '';
+      const disCls = view ? ' disabled' : '';
+      if (!globalAccounts.length) { host.innerHTML = `<div class="card-empty">当前无账号，请在「我的」页添加打榜账号</div>`; return; }
+      const y = src.youni;
+      const yData = (y && y.data) || {}, yDaily = (y && y.daily) || {};
+      const yShown = visibleList('youni', YOUNI_PLATFORMS);
+      const pwAll = src.power;
+      const pRecs = (pwAll && pwAll.records) || {};
+      const pDaily = (pwAll && pwAll.daily) || {};
+      const cgroup = '组1';
+      const teamSub = Math.min(parseInt(pwAll && pwAll.currentTeamSub, 10) || 0, TEAM_SUB_COUNT - 1) || 0;
+      const pwShown = visibleList('power', POWER_SUBS);
+      const c = src.coin;
+      const cData = (c && c.data) || {}, cDaily = (c && c.daily) || {};
+      const cShown = visibleList('coin', COIN_SUBS);
+      const pl = src.play;
+      const plData = (pl && pl.data) || {};
+      const plShown = visibleList('play', PLAY_PLATFORMS);
+      const showPower = modOn('power'), showCoin = modOn('coin'), showPlay = modOn('play');
+      let html = '';
+      globalAccounts.forEach((a, idx) => {
+        html += `<div class="acct-card" data-acc="${escapeHtml(a)}">
+          <div class="card-head"><span class="account-text">${idx + 1}. ${escapeHtml(a)}</span></div>`;
+
+        // ===== 由你积分 =====
+        if (yShown.length) {
+        html += `<div class="g-usec"><div class="usec-name">积分（≥200）</div><div class="u-grid cols5">`;
+        yShown.forEach(p => {
+          const val = (yData[a] && yData[a][p] !== undefined) ? yData[a][p] : '';
+          const lvl = Math.min(parseInt((yDaily[a] || {})[p], 10) || 0, 2);
+          const checkTitle = lvl >= 2 ? '今日已+20，再点一次归零' : lvl === 1 ? '今日已+10，再点一次+20' : '点击+10（今日最多+20）';
+          html += `<div class="u-item">
+            <div class="u-top"><span class="u-label">${escapeHtml(p)}</span><div class="daily-check ${lvl > 0 ? 'checked' : ''}${disCls}" data-kind="ycheck" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${view ? '' : checkTitle}">${lvl === 1 ? '+10' : lvl >= 2 ? '+20' : ''}</div></div>
+            <div class="u-ctrl"><input class="${numOr0(val) >= 200 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="yscore" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" value="${escapeHtml(val)}" ${dis}></div>
+          </div>`;
+        });
+        html += `</div></div>`;
+        }
+
+        // ===== 电力（竖向三行：打卡(安卓/苹果横排1:1) / 团建 / 个人，参考刷播样式） =====
+        const iconAndroid = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none"><path d="M4 9.6a8 8 0 0 1 16 0z"/><path d="M6.5 1l1.9 1.4M17.5 1l-1.9 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="8.7" cy="7.5" r=".95" fill="#fff"/><circle cx="15.3" cy="7.5" r=".95" fill="#fff"/></svg>`;
+        const iconApple = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none"><path d="M16.4 12.9c0-2 1.7-3 1.8-3.1-.9-1.3-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.4 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.6 2 1 0 1.4-.6 2.7-.6s1.6.6 2.7.6c1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.2-.9-2.2-3.1z"/><path d="M14.3 5.7c.5-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5 1 .1 2-.4 2.5-1.1z"/></svg>`;
+        const pRec = pRecs[a] || {};
+        const grp = pRec.groups && pRec.groups[cgroup] ? pRec.groups[cgroup] : { teamPowers: ['', '', ''], personalPower: '' };
+        const teamPowers = Array.isArray(grp.teamPowers) ? grp.teamPowers : ['', '', ''];
+        const teamVal = teamPowers[teamSub] || '';
+        const personal = grp.personalPower || '';
+        const pNum = parseInt(personal, 10);
+        const pwTrack = [];
+        let pwChips = '';
+        if (pwShown.includes('安卓')) { pwChips += `<div class="u-framed-chip u-ico-draw ${((pDaily[a] || {}).安卓) ? 'draw-checked' : ''}${disCls}" data-kind="pcheck" data-acc="${escapeHtml(a)}" data-pf="安卓" title="${view ? '' : ((!((pDaily[a] || {}).安卓)) ? '点击打卡' : '点击取消')}"><span class="u-label u-draw-label">安卓</span><span class="u-draw-tick">${((pDaily[a] || {}).安卓) ? '✓' : ''}</span></div>`; pwTrack.push(1); }
+        if (pwShown.includes('苹果')) { pwChips += `<div class="u-framed-chip u-ico-draw ${((pDaily[a] || {}).苹果) ? 'draw-checked' : ''}${disCls}" data-kind="pcheck" data-acc="${escapeHtml(a)}" data-pf="苹果" title="${view ? '' : ((!((pDaily[a] || {}).苹果)) ? '点击打卡' : '点击取消')}"><span class="u-label u-draw-label">苹果</span><span class="u-draw-tick">${((pDaily[a] || {}).苹果) ? '✓' : ''}</span></div>`; pwTrack.push(1); }
+        if (pwShown.includes('团建')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">团建</span><input type="number" min="0" step="1" placeholder="—" data-kind="pteam" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(teamVal)}" ${dis}></div>`; pwTrack.push(2); }
+        if (pwShown.includes('个人')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">个人</span><input class="${pNum >= 18000 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="ppersonal" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(personal)}" ${dis}></div>`; pwTrack.push(2); }
+        if (showPower) html += `<div class="g-usec"><div class="usec-name">电力</div><div class="u-pwrow">${pwChips}</div></div>`;
+
+        // ===== 金币 =====
+        const cVal = (cData[a] || {}).coin || '';
+        const cEx = (cData[a] || {}).exchange || '';
+        const cDone = !!cDaily[a];
+        if (showCoin) {
+          let coinChips = '';
+          if (cShown.includes('每日')) coinChips += `<div class="u-framed-chip u-ico-draw ${cDone ? 'draw-checked' : ''}${disCls}" data-kind="ccheck" data-acc="${escapeHtml(a)}" title="${view ? '' : (cDone ? '每日：点击取消' : '每日：点击标记完成')}"><span class="u-draw-label">每日</span><span class="u-draw-tick">${cDone ? '✓' : ''}</span></div>`;
+          if (cShown.includes('金币')) coinChips += `<div class="u-framed-chip ${numOr0(cVal) >= 16 ? 'chip-highlight' : ''}" style="flex:1 1 0;"><span class="u-label">金币</span><input class="${numOr0(cVal) >= 16 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="cscore" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cVal)}" ${dis}></div>`;
+          if (cShown.includes('已兑换')) coinChips += `<div class="u-framed-chip" style="flex:1 1 0;"><span class="u-label">已兑换</span><input type="number" min="0" step="1" placeholder="—" data-kind="cexchange" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cEx)}" ${dis}></div>`;
+          html += `<div class="g-usec"><div class="usec-name">金币（≥16w）</div><div class="u-pwrow">${coinChips}</div></div>`;
+        }
+
+        // ===== 刷播 =====
+        if (showPlay) {
+          html += `<div class="g-usec u-sec-play"><div class="usec-name">刷播</div><div class="u-grid">`;
+          plShown.forEach(p => {
+            const checked = !!((plData[a] || {})[p]);
+            html += `<div class="u-item u-framed-chip u-ico-draw ${checked ? 'draw-checked' : ''}${disCls}" data-kind="plcheck" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${view ? '' : (checked ? '点击取消' : '点击标记完成')}"><span class="u-draw-label">${escapeHtml(p)}</span><span class="u-draw-tick">${checked ? '✓' : ''}</span></div>`;
+          });
+          html += `</div></div>`;
+        }
+
+        html += `</div>`;
+      });
+      host.innerHTML = html;
+      if (ckTimers) clearInterval(ckTimers);
+      ckTimers = setInterval(() => {
+
+        const p = readYouniDailyPack(true);
+        readCoinDailyPack(true);
+        readPlayPack(true);
+        readPowerDailyPack(true);
+        if (p.dailyDate === todayStr()) return;
+        renderCheckin();
+      }, 30000);
+    }
+
+    function stripAction(act, mod) {
+      const today = todayStr();
+      const notToday = () => showAlert('提示', '正在查看历史数据，请先切回「今天」再操作');
+      if (act === 'clear') {
+        if (!globalAccounts.length) { showAlert('提示', '当前没有账号，无需清空数据'); return; }
+        if (currentViewDate() !== today) { notToday(); return; }
+        if (mod === 'youni') {
+          showConfirm('清空积分类数据', '确定要清空所有账号的积分吗？每日任务勾选会保留，积分过期记录也会一并清空。', ok => {
+            if (!ok) return;
+            jwrite(CK_KEYS.youni.scores, {});
+            const ex = jread('bang_youni_expiry', {});
+            Object.keys(ex).forEach(k => delete ex[k]);
+            jwrite('bang_youni_expiry', ex);
+            recordSnapshots();
+            renderCheckin();
+          });
+        } else if (mod === 'coin') {
+          showConfirm('清空数据', '确定要清空所有账号的金币和已兑换数据吗？每日任务勾选会保留。', ok => {
+            if (!ok) return;
+            jwrite(CK_KEYS.coin.scores, {});
+            recordSnapshots();
+            renderCheckin();
+          });
+        } else if (mod === 'power') {
+          const groups = visibleGroups();
+          const cg = powerCurrentGroup(groups);
+          showConfirm('清空当前组数据', `确定要清空所有账号「${escapeHtml(cg)}」的团建电力（3 个子组）和个人电力数值吗？其他组、勾选状态会保留。`, ok => {
+            if (!ok) return;
+            const recs = jread(CK_KEYS.power.records, {});
+            globalAccounts.forEach(a => {
+              const r = recs[a];
+              if (!r) return;
+              if (!r.groups || typeof r.groups !== 'object') r.groups = {};
+              r.groups[cg] = { teamPowers: ['', '', ''], personalPower: '' };
+            });
+            jwrite(CK_KEYS.power.records, recs);
+            recordSnapshots();
+            renderCheckin();
+          });
+        } else if (mod === 'play') {
+          showConfirm('清空数据', '确定要清空所有账号的刷播记录吗？账号列表将保留。', ok => {
+            if (!ok) return;
+            const pack = readPlayPack(true);
+            globalAccounts.forEach(a => {
+              if (!pack.data[a]) pack.data[a] = {};
+              Object.keys(pack.data[a]).forEach(p => { pack.data[a][p] = false; });
+            });
+            jwrite(CK_KEYS.play.state, pack);
+            recordSnapshots();
+            renderCheckin();
+          });
+        }
+      } else if (act === 'reset') {
+        if (!globalAccounts.length) { showAlert('提示', '当前没有账号，无需重置打卡'); return; }
+        if (currentViewDate() !== today) { notToday(); return; }
+        showConfirm('重置打卡', '确定要重置所有账号的打卡勾选吗？相关数据会保留。', ok => {
+          if (!ok) return;
+          if (mod === 'youni') {
+            jwrite(CK_KEYS.youni.daily, { daily: {}, dailyDate: today });
+          } else if (mod === 'coin') {
+            jwrite(CK_KEYS.coin.daily, { daily: {}, dailyDate: today });
+          } else if (mod === 'power') {
+            jwrite(CK_KEYS.power.daily, { daily: {}, dailyDate: today });
+          } else if (mod === 'play') {
+            const pack = readPlayPack(false);
+            globalAccounts.forEach(a => {
+              if (!pack.data[a]) pack.data[a] = {};
+              Object.keys(pack.data[a]).forEach(p => { pack.data[a][p] = false; });
+            });
+            pack.dailyDate = today;
+            jwrite(CK_KEYS.play.state, pack);
+          }
+          recordSnapshots();
+          renderCheckin();
+        });
+      }
+    }
+
+    // --- 事件绑定 ---    }
+
+    // --- 事件绑定 ---
+    function initCheckinModules() {
+      readYouniDailyPack(true);
+      readCoinDailyPack(true);
+      readPowerDailyPack(true);
+      readPlayPack(true);
+      const cards = document.getElementById('groupedCards');
+      if (!cards) return;
+      renderCheckin();
+      document.body.addEventListener('input', function(e) {
+        const el = e.target;
+        const kind = el.dataset.kind;
+        if (!kind || el.tagName !== 'INPUT') return;
+        if (currentViewDate() !== todayStr()) return;
+        const a = el.dataset.acc;
+        if (kind === 'yscore') {
+          const pf = el.dataset.pf;
+          const scores = jread(CK_KEYS.youni.scores, {});
+          if (!scores[a]) scores[a] = {};
+          scores[a][pf] = el.value;
+          jwrite(CK_KEYS.youni.scores, scores);
+          const n = parseInt(el.value, 10);
+          el.classList.toggle('highlight', !isNaN(n) && n >= 200);
+        } else if (kind === 'pteam' || kind === 'ppersonal') {
+          if (el.value.length > 6) { el.value = el.value.slice(0, 6); }
+          const groups = visibleGroups();
+          const cg = powerCurrentGroup(groups);
+          const teamSub = powerTeamSub();
+          const recs = jread(CK_KEYS.power.records, {});
+          if (!recs[a]) recs[a] = {};
+          const r = recs[a];
+          if (!r.groups || typeof r.groups !== 'object') r.groups = {};
+          if (!r.groups[cg] || typeof r.groups[cg] !== 'object') r.groups[cg] = { teamPowers: ['', '', ''], personalPower: '' };
+          const grp = r.groups[cg];
+          if (!Array.isArray(grp.teamPowers) || grp.teamPowers.length !== TEAM_SUB_COUNT) grp.teamPowers = ['', '', ''];
+          if (kind === 'pteam') grp.teamPowers[teamSub] = el.value;
+          else grp.personalPower = el.value;
+          jwrite(CK_KEYS.power.records, recs);
+          el.classList.toggle('highlight', kind === 'ppersonal' && parseInt(el.value, 10) >= 18000);
+        } else if (kind === 'cscore' || kind === 'cexchange') {
+          if (el.value.length > 5) { el.value = el.value.slice(0, 5); }
+          const scores = jread(CK_KEYS.coin.scores, {});
+          if (!scores[a]) scores[a] = {};
+          scores[a][kind === 'cscore' ? 'coin' : 'exchange'] = el.value;
+          jwrite(CK_KEYS.coin.scores, scores);
+          const hit16 = kind === 'cscore' && parseInt(el.value, 10) >= 16;
+          el.classList.toggle('highlight', hit16);
+          el.closest('.u-framed-chip').classList.toggle('chip-highlight', hit16);
+        }
+        recordSnapshots();
+      });
+      document.body.addEventListener('click', function(e) {
+        // 模块整体开关
+        const mchip = e.target.closest('.filter-item[data-modoff]');
+        if (mchip) {
+          const m2 = mchip.dataset.modoff;
+          // 八项（积分分项 + 模块）至少保留一个：只剩最后一项时不弹窗、保持状态
+          const youniOn = visibleList('youni', YOUNI_PLATFORMS).length + ['power', 'coin', 'play'].filter(modOn).length;
+          if (modOn(m2) && youniOn <= 1) return;
+          const o = jread('bang_ck_mod_visible', {});
+          o[m2] = !modOn(m2);
+          jwrite('bang_ck_mod_visible', o);
+          setLocalChangeNow();
+          renderCheckin();
+          return;
+        }
+        // 分项胶囊 / 组 / 团建子组
+        const pill = e.target.closest('.filter-item[data-mod]');
+        if (pill) {
+          if (pill.dataset.pf && pill.dataset.mod) {
+            const mod = pill.dataset.mod;
+            const labels = mod === 'coin' ? COIN_SUBS : mod === 'power' ? POWER_SUBS : mod === 'play' ? PLAY_PLATFORMS : YOUNI_PLATFORMS;
+            toggleVisible(mod, labels, pill.dataset.pf);
+            renderCheckin();
+            return;
+          }
+          if (pill.dataset.g) {
+            localStorage.setItem('bang_power_current_group', pill.dataset.g);
+            renderCheckin();
+            return;
+          }
+          if (pill.dataset.tsub !== undefined) {
+            localStorage.setItem('bang_power_team_sub', String(parseInt(pill.dataset.tsub, 10) || 0));
+            renderCheckin();
+            return;
+          }
+        }
+        const chk = e.target.closest('.daily-check, .check-box, .play-check, .u-framed-chip[data-kind]');
+        if (!chk) return;
+        if (currentViewDate() !== todayStr()) return; // 历史只读
+        const kind = chk.dataset.kind;
+        const a = chk.dataset.acc;
+        const today = todayStr();
+        if (kind === 'ycheck') {
+          const pf = chk.dataset.pf;
+          const dp = jread(CK_KEYS.youni.daily, { daily: {}, dailyDate: '' });
+          const daily = dp.daily || {};
+          const scores = jread(CK_KEYS.youni.scores, {});
+          if (!scores[a]) scores[a] = {};
+          const level = Math.min(parseInt((daily[a] || {})[pf], 10) || 0, 2);
+          const next = level >= 2 ? 0 : level + 1;
+          if (!daily[a]) daily[a] = {};
+          daily[a][pf] = next;
+          const cur = parseInt(scores[a][pf], 10) || 0;
+          const ex = jread('bang_youni_expiry', {});
+          if (next === 0) {
+            scores[a][pf] = Math.max(0, cur - 20);
+            if (ex[a] && Array.isArray(ex[a][pf])) {
+              const kept = ex[a][pf].filter(b => b.date !== today);
+              if (kept.length) ex[a][pf] = kept; else delete ex[a][pf];
+              if (!Object.keys(ex[a]).length) delete ex[a];
+            }
+          } else {
+            scores[a][pf] = cur + 10;
+            if (!ex[a] || typeof ex[a] !== 'object') ex[a] = {};
+            if (!Array.isArray(ex[a][pf])) ex[a][pf] = [];
+            const list = ex[a][pf];
+            const expireDate = addMonths3(today);
+            const last = list[list.length - 1];
+            if (last && last.date === today && last.expiry === expireDate) {
+              last.amount = (parseInt(last.amount, 10) || 0) + 10;
+              last.warnDismissed = false;
+              last.expiredDismissed = false;
+            } else {
+              list.push({ date: today, expiry: expireDate, amount: 10, warnDismissed: false, expiredDismissed: false });
+            }
+          }
+          jwrite('bang_youni_expiry', ex);
+          jwrite(CK_KEYS.youni.scores, scores);
+          jwrite(CK_KEYS.youni.daily, { daily, dailyDate: today });
+          recordSnapshots();
+          renderCheckin();
+        } else if (kind === 'pcheck') {
+          const pf = chk.dataset.pf;
+          const dp = jread(CK_KEYS.power.daily, { daily: {}, dailyDate: '' });
+          const daily = dp.daily || {};
+          if (!daily[a]) daily[a] = {};
+          daily[a][pf] = !daily[a][pf];
+          jwrite(CK_KEYS.power.daily, { daily, dailyDate: today });
+          recordSnapshots();
+          renderCheckin();
+        } else if (kind === 'ccheck') {
+          const dp = jread(CK_KEYS.coin.daily, { daily: {}, dailyDate: '' });
+          const daily = dp.daily || {};
+          daily[a] = !daily[a];
+          jwrite(CK_KEYS.coin.daily, { daily, dailyDate: today });
+          recordSnapshots();
+          renderCheckin();
+        } else if (kind === 'plcheck') {
+          const pf = chk.dataset.pf;
+          const pack = readPlayPack(true);
+          if (!pack.data[a]) pack.data[a] = {};
+          pack.data[a][pf] = !pack.data[a][pf];
+          pack.dailyDate = today;
+          jwrite(CK_KEYS.play.state, pack);
+          recordSnapshots();
+          renderCheckin();
+        }
+      });
     }
 
     function exportAllData() {
@@ -1050,352 +1751,60 @@
     }
 
     // ===== 导出 PNG =====
-    const MODULE_TITLES = {
-      power: '电力（盲盒CD：4h）',
-      youni: '由你积分（≥200）',
-      coin: '金币（≥16w）',
-      play: '刷播'
-    };
-
-    function requestModuleCapture(iframe) {
-      return new Promise((resolve) => {
-        let finished = false;
-        const timeout = setTimeout(() => {
-          if (!finished) { finished = true; resolve(null); }
-        }, 8000);
-        function onMsg(e) {
-          if (!e.data || e.data.type !== 'capture-result') return;
-          finished = true;
-          clearTimeout(timeout);
-          window.removeEventListener('message', onMsg);
-          resolve(e.data.dataURL || null);
-        }
-        window.addEventListener('message', onMsg);
-        try { iframe.contentWindow.postMessage({ type: 'capture' }, '*'); }
-        catch(err) {
-          finished = true;
-          clearTimeout(timeout);
-          window.removeEventListener('message', onMsg);
-          resolve(null);
-        }
-      });
-    }
 
     async function exportPageAsPng() {
       const btn = document.getElementById('exportPngBtn');
       btn.disabled = true;
       btn.textContent = '生成中...';
-      const grid = document.getElementById('moduleGrid');
-      const isMobile = window.matchMedia('(max-width: 900px)').matches;
-      let prevActiveModule = null;
-      if (isMobile) {
-        const activeCard = document.querySelector('.module-card.active');
-        if (activeCard) prevActiveModule = activeCard.dataset.module;
-        grid.querySelectorAll('.module-card').forEach(c => c.classList.add('force-show'));
-        await new Promise(r => setTimeout(r, 200));
-      }
+      let savedText = null;
+      const target = document.getElementById('checkinCapture');
       try {
-        const title = '穆祉丞051';
-        const subtitle = currentViewDate().slice(5).replace('-', '/');
-        const cards = document.querySelectorAll('.module-card');
-        const results = [];
-        for (let i = 0; i < cards.length; i++) {
-          const card = cards[i];
-          const mod = card.dataset.module;
-          const iframe = card.querySelector('iframe');
-          let dataURL = null;
-          if (iframe) dataURL = await requestModuleCapture(iframe);
-          results.push({ mod, title: MODULE_TITLES[mod] || mod, dataURL });
-        }
-        const scale = 4;
-        const gap = 12 * scale;
-        const padding = 32 * scale;
-        const titleH = 24 * scale;
-        const subtitleH = 16 * scale;
-        const cardTitleH = 20 * scale;
-        const colW = 360 * scale;
-        const loadedImgs = [];
-        for (let i = 0; i < results.length; i++) {
-          const r = results[i];
-          if (r.dataURL) {
-            try {
-              const img = await loadImage(r.dataURL);
-              loadedImgs.push({ img, drawH: colW * (img.height / img.width) });
-            } catch(e) { loadedImgs.push({ img: null, drawH: 200 * scale }); }
-          } else {
-            loadedImgs.push({ img: null, drawH: 200 * scale });
-          }
-        }
-        const rowHeights = loadedImgs.map(item => item.drawH + cardTitleH);
-        const rows = rowHeights.length;
-        const totalW = padding * 2 + colW;
-        let totalH = padding * 2 + titleH + subtitleH;
-        rowHeights.forEach(h => { totalH += h; });
-        totalH += gap * (rows - 1);
-
+        // 遮罩账号名
+        const texts = [...document.querySelectorAll('#groupedCards .account-text')];
+        savedText = texts.map(el => el.textContent);
+        texts.forEach(el => { el.textContent = el.textContent.replace(/^(.*?)[^\s]([^\s]*)$/, (m0, a, b) => `${a}***`); });
+        target.style.maxHeight = 'none';
+        const scale = 2;
+        const cA = await html2canvas(target, { backgroundColor: 'transparent', scale, useCORS: true, logging: false });
         const canvas = document.createElement('canvas');
-        canvas.width = totalW;
-        canvas.height = totalH;
+        const pad = 16 * scale;
+        canvas.width = cA.width + pad * 2;
+        canvas.height = cA.height + pad * 2;
         const ctx = canvas.getContext('2d');
-        const bgGrad = ctx.createLinearGradient(0, 0, totalW, totalH);
-        bgGrad.addColorStop(0, '#ffedf6');
-        bgGrad.addColorStop(1, '#fff8f4');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, totalW, totalH);
+        ctx.fillStyle = '#fdf0f7';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(cA, pad, pad);
+        // 标题与日期
         ctx.fillStyle = '#fd8ec6';
-        ctx.font = `bold ${16 * scale}px system-ui, sans-serif`;
+        ctx.font = 'bold 28px sans-serif';
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.fillText(title, totalW / 2, padding);
-        ctx.fillStyle = '#999';
-        ctx.font = `${8 * scale}px system-ui, sans-serif`;
-        ctx.fillText(subtitle, totalW / 2, padding + titleH);
-
-        let currentY = padding + titleH + subtitleH;
-        for (let row = 0; row < rows; row++) {
-          const rowH = rowHeights[row];
-          const r = results[row];
-          const x = padding;
-          const y = currentY;
-          ctx.fillStyle = '#fff';
-          roundRect(ctx, x, y, colW, rowH, 6 * scale);
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(234,54,144,0.15)';
-          ctx.lineWidth = 1 * scale;
-          roundRect(ctx, x, y, colW, rowH, 6 * scale);
-          ctx.stroke();
-          const titleGrad = ctx.createLinearGradient(x, y, x + colW, y + cardTitleH);
-          titleGrad.addColorStop(0, '#fd8ec6');
-          titleGrad.addColorStop(1, '#ff8f40');
-          ctx.fillStyle = titleGrad;
-          roundRectTop(ctx, x, y, colW, cardTitleH, 6 * scale);
-          ctx.fill();
-          ctx.fillStyle = '#fff';
-          ctx.font = `bold ${8 * scale}px system-ui, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(r.title, x + colW / 2, y + cardTitleH / 2);
-          if (r.dataURL) {
-            try {
-              const img = await loadImage(r.dataURL);
-              const contentY = y + cardTitleH;
-              const contentH = rowH - cardTitleH;
-              const imgRatio = img.width / img.height;
-              const boxRatio = colW / contentH;
-              let drawW, drawH, drawX, drawY;
-              if (imgRatio > boxRatio) { drawW = colW; drawH = colW / imgRatio; drawX = x; drawY = contentY; }
-              else { drawH = contentH; drawW = contentH * imgRatio; drawX = x + (colW - drawW) / 2; drawY = contentY; }
-              ctx.drawImage(img, drawX, drawY, drawW, drawH);
-            } catch(err) {}
-          } else {
-            ctx.fillStyle = '#bbb';
-            ctx.font = `${12 * scale}px system-ui, sans-serif`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('（无法获取截图）', x + colW / 2, y + cardTitleH + (rowH - cardTitleH) / 2);
-          }
-          currentY += rowH + gap;
-        }
-
-        const wmText = 'mzc051';
-        const wmFontSize = 28 * scale;
+        ctx.fillText('穆祉丞051', canvas.width / 2, 40 * scale);
+        ctx.fillStyle = '#f0a6c8';
+        ctx.font = '20px sans-serif';
+        ctx.fillText(currentViewDate().slice(5).replace('-', '/'), canvas.width / 2, 62 * scale);
+        // 水印
         ctx.save();
-        ctx.font = `900 ${wmFontSize}px system-ui, sans-serif`;
-        ctx.fillStyle = 'rgba(234, 54, 144, 0.08)';
+        ctx.font = 'bold 40px sans-serif';
+        ctx.globalAlpha = 0.08;
+        ctx.fillStyle = '#e05a9a';
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const wmStepX = 200 * scale;
-        const wmStepY = 120 * scale;
-        for (let y = -wmStepY; y < canvas.height + wmStepY; y += wmStepY) {
-          for (let x = -wmStepX; x < canvas.width + wmStepX; x += wmStepX) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(-25 * Math.PI / 180);
-            ctx.fillText(wmText, 0, 0);
-            ctx.restore();
-          }
+        for (let y = canvas.height / 6; y < canvas.height; y += canvas.height / 3) {
+          ctx.fillText('mzc051', canvas.width / 2, y);
         }
         ctx.restore();
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
-        a.download = `打榜截图_${todayStr()}.png`;
+        a.download = `打卡_${currentViewDate().slice(0, 10)}.png`;
         a.click();
-        showAlert('导出成功', 'PNG 已生成，账号已统一打码为 ***。');
-      } catch(err) {
-        console.error(err);
-        showAlert('导出失败', escapeHtml(err.message || String(err)));
       } finally {
-        if (isMobile) {
-          grid.querySelectorAll('.module-card').forEach(c => c.classList.remove('force-show'));
-          const cards = document.querySelectorAll('.module-card');
-          cards.forEach(c => c.classList.remove('active'));
-          const restore = document.querySelector(`.module-card[data-module="${prevActiveModule || 'power'}"]`);
-          if (restore) restore.classList.add('active');
-          setTimeout(() => {
-            cards.forEach(c => {
-              if (c.classList.contains('active')) {
-                const iframe = c.querySelector('iframe');
-                if (iframe) {
-                  try { iframe.contentWindow.postMessage({ type: 'accounts-changed', accounts: globalAccounts }, '*'); } catch(e) {}
-                }
-              }
-            });
-          }, 50);
+        if (savedText) {
+          const texts = [...document.querySelectorAll('#groupedCards .account-text')];
+          texts.forEach((el, i) => { if (savedText[i] != null) el.textContent = savedText[i]; el.title = savedText[i]; });
         }
+        target.style.maxHeight = '';
         btn.disabled = false;
         btn.textContent = '导出 PNG';
       }
-    }
-
-    const MODULE_EXPORT_FILES = { power: '电力图', youni: '由你图', coin: '金币图', play: '刷播图' };
-    let exportingSinglePng = false;
-
-    async function exportSinglePng(mod) {
-      if (exportingSinglePng) return;
-      const cardEl = document.querySelector(`.module-card[data-module="${mod}"]`);
-      const iframe = cardEl ? cardEl.querySelector('iframe') : null;
-      if (!iframe) return;
-      exportingSinglePng = true;
-      const isMobile = window.matchMedia('(max-width: 900px)').matches;
-      if (isMobile) { cardEl.classList.add('force-show'); await new Promise(r => setTimeout(r, 300)); }
-      try {
-        const dataURL = await requestModuleCapture(iframe);
-        if (!dataURL) { showAlert('导出失败', '（无法获取截图）'); return; }
-        const scale = 4;
-        const padding = 32 * scale, titleH = 24 * scale, subtitleH = 16 * scale, cardTitleH = 20 * scale;
-        const colW = 460 * scale;
-        const img = await loadImage(dataURL);
-        const contentH = colW * (img.height / img.width);
-        const rowH = contentH + cardTitleH;
-        const totalW = padding * 2 + colW;
-        const totalH = padding * 2 + titleH + subtitleH + rowH;
-        const canvas = document.createElement('canvas');
-        canvas.width = totalW; canvas.height = totalH;
-        const ctx = canvas.getContext('2d');
-        const bgGrad = ctx.createLinearGradient(0, 0, totalW, totalH);
-        bgGrad.addColorStop(0, '#ffedf6'); bgGrad.addColorStop(1, '#fff8f4');
-        ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, totalW, totalH);
-        const title = MODULE_TITLES[mod] || mod;
-        ctx.fillStyle = '#fd8ec6';
-        ctx.font = `bold ${16 * scale}px system-ui, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.fillText(title, totalW / 2, padding);
-        ctx.fillStyle = '#999';
-        ctx.font = `${8 * scale}px system-ui, sans-serif`;
-        ctx.fillText(currentViewDate().slice(5).replace('-', '/'), totalW / 2, padding + titleH);
-        const y = padding + titleH + subtitleH;
-        ctx.fillStyle = '#fff';
-        roundRect(ctx, padding, y, colW, rowH, 6 * scale); ctx.fill();
-        ctx.strokeStyle = 'rgba(234,54,144,0.15)'; ctx.lineWidth = 1 * scale;
-        roundRect(ctx, padding, y, colW, rowH, 6 * scale); ctx.stroke();
-        const titleGrad = ctx.createLinearGradient(padding, y, padding + colW, y + cardTitleH);
-        titleGrad.addColorStop(0, '#fd8ec6'); titleGrad.addColorStop(1, '#ff8f40');
-        ctx.fillStyle = titleGrad;
-        roundRectTop(ctx, padding, y, colW, cardTitleH, 6 * scale); ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.font = `bold ${8 * scale}px system-ui, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(MODULE_EXPORT_FILES[mod], padding + colW / 2, y + cardTitleH / 2);
-        const imgRatio = img.width / img.height;
-        const boxRatio = colW / (rowH - cardTitleH);
-        if (imgRatio > boxRatio) { ctx.drawImage(img, padding, y + cardTitleH, colW, colW / imgRatio); }
-        else { ctx.drawImage(img, padding + (colW - (rowH - cardTitleH) * imgRatio) / 2, y + cardTitleH, (rowH - cardTitleH) * imgRatio, rowH - cardTitleH); }
-        const wmText = 'mzc051';
-        const wmFontSize = 28 * scale;
-        ctx.save();
-        ctx.font = `900 ${wmFontSize}px system-ui, sans-serif`;
-        ctx.fillStyle = 'rgba(234, 54, 144, 0.08)';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        for (let wy = -wmFontSize * 4, stepY = 120 * scale; wy < canvas.height + stepY; wy += stepY) {
-          for (let wx = -wmFontSize * 2, stepX = 200 * scale; wx < canvas.width + stepX; wx += stepX) {
-            ctx.save(); ctx.translate(wx, wy); ctx.rotate(-25 * Math.PI / 180); ctx.fillText(wmText, 0, 0); ctx.restore();
-          }
-        }
-        ctx.restore();
-        const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
-        a.download = `${MODULE_EXPORT_FILES[mod]}_${todayStr()}.png`;
-        a.click();
-        showAlert('导出成功', `已生成「${title}」PNG，账号已统一打码。`);
-      } catch (err) {
-        showAlert('导出失败', escapeHtml(err.message || String(err)));
-      } finally {
-        if (isMobile) {
-          cardEl.classList.remove('force-show');
-          setTimeout(() => { try { iframe.contentWindow.postMessage({ type: 'accounts-changed', accounts: globalAccounts }, '*'); } catch (e) {} }, 50);
-        }
-        exportingSinglePng = false;
-      }
-    }
-
-    function loadImage(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = src;
-      });
-    }
-    function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-    }
-    function roundRectTop(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h);
-      ctx.lineTo(x, y + h);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-    }
-
-    const IFRAME_MODULE_MAP = {
-      '电力': 'power',
-      '由你积分': 'youni',
-      '金币': 'coin',
-      '刷播': 'play'
-    };
-    const MODULE_IFRAME_MAP = {};
-    document.querySelectorAll('.module-card iframe').forEach(iframe => {
-      const title = iframe.getAttribute('title');
-      const moduleName = IFRAME_MODULE_MAP[title] || title;
-      MODULE_IFRAME_MAP[moduleName] = iframe;
-    });
-    const moduleHeights = {};
-
-    function applyUniformHeight() {
-      const values = Object.values(moduleHeights).filter(h => typeof h === 'number' && h > 0);
-      if (values.length === 0) return;
-      const isMobile = window.matchMedia('(max-width: 900px)').matches;
-      if (isMobile) {
-        // 移动端：各模块使用自身内容高度，只调整正在显示的卡片，避免大片空白
-        Object.keys(MODULE_IFRAME_MAP).forEach(name => {
-          const iframe = MODULE_IFRAME_MAP[name];
-          if (!iframe) return;
-          const card = iframe.closest ? iframe.closest('.module-card') : null;
-          if (card && card.classList.contains('active') && moduleHeights[name]) {
-            iframe.style.height = moduleHeights[name] + 'px';
-          }
-        });
-        return;
-      }
-      const maxH = Math.max.apply(null, values);
-      Object.keys(MODULE_IFRAME_MAP).forEach(name => {
-        const iframe = MODULE_IFRAME_MAP[name];
-        if (iframe) iframe.style.height = maxH + 'px';
-      });
     }
 
     // ===== 统一弹窗 =====
@@ -1514,10 +1923,6 @@
 
     window.addEventListener('message', function(e) {
       if (!e.data) return;
-      if (e.data.type === 'export-module-png') {
-        exportSinglePng(e.data.module);
-        return;
-      }
       if (e.data.type === 'show-modal') {
         showModal(e.data.payload || {}, e.source, e.data.requestId || '');
         return;
@@ -1536,14 +1941,6 @@
         });
         return;
       }
-      if (e.data.type === 'resize') {
-        const moduleName = e.data.module;
-        const h = Number(e.data.height) || 0;
-        if (!moduleName || h <= 0) return;
-        moduleHeights[moduleName] = h;
-        applyUniformHeight();
-        return;
-      }
       if (e.data.type === 'dirty') {
         setLocalChangeNow();
         renderExpiryHint();
@@ -1551,35 +1948,10 @@
       }
     });
 
-    function syncIframeHeightFromDoc(iframe, moduleName) {
-      try {
-        const doc = iframe.contentWindow.document;
-        const h = Math.max(
-          doc.body.scrollHeight, doc.documentElement.scrollHeight,
-          doc.body.offsetHeight, doc.documentElement.offsetHeight
-        );
-        if (h > 0) {
-          moduleHeights[moduleName] = h;
-          applyUniformHeight();
-        }
-      } catch (err) {}
-    }
-
-    document.querySelectorAll('.module-card iframe').forEach(iframe => {
-      const title = iframe.getAttribute('title');
-      const moduleName = IFRAME_MODULE_MAP[title] || title;
-      iframe.addEventListener('load', function() {
-        try { this.contentWindow.postMessage({ type: 'accounts-changed', accounts: globalAccounts }, '*'); } catch(e) {}
-        syncIframeHeightFromDoc(this, moduleName);
-        setTimeout(() => syncIframeHeightFromDoc(this, moduleName), 300);
-      });
-    });
-
     initAuthBar();
     initGlobalToolbar();
     initBackupToolbar();
-    initModuleTabs();
-    window.addEventListener('resize', applyUniformHeight);
+    initCheckinModules();
     // 每次进入网站默认当天日期
     localStorage.setItem(VIEW_DATE_KEY, todayStr());
     initGlobalDateSwitch();
@@ -1587,11 +1959,12 @@
     function showPage(page) {
       document.querySelectorAll('.bottom-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
       document.querySelectorAll('.page').forEach(sec => sec.classList.toggle('active', sec.dataset.page === page));
-      document.querySelector('.top-header').classList.toggle('narrow', page === 'history' || page === 'account');
+
       const t = document.getElementById('headPageTitle');
       if (t) t.textContent = page === 'history' ? '历史数据' : page === 'account' ? '账号管理' : '';
       window.scrollTo(0, 0);
       if (page === 'history') renderCalendar();
+      if (page === 'checkin') renderCheckin();
     }
     // ===== 积分过期简版提示 =====
     function daysBetweenYouni(fromStr, toStr) {
@@ -1627,31 +2000,49 @@
     }
     renderExpiryHint();
     document.querySelectorAll('.bottom-btn').forEach(btn => {
-      btn.addEventListener('click', function(){
-        if (this.dataset.page === 'checkin') setViewDate(todayStr()); // 点菜单打卡：默认回到今日
-        showPage(this.dataset.page);
-      });
+      btn.addEventListener('click', function(){ showPage(this.dataset.page); });
     });
     function renderAccountList() {
       const list = document.getElementById('acctList');
       if (!list) return;
       if (!globalAccounts.length) { list.innerHTML = `<div class="acct-empty">还没有打榜账号，在上方添加吧</div>`; return; }
+      const svgPin = `<svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M14 3l7 7-2.5 2.5-1.5-.5-4 4 .5 3L12 20l-3.5-3.5L4 21l-1-1 4.5-4.5L4 12l1.5-1.5 3 .5 4-4-.5-1.5z"/></svg>`;
+      const svgDel = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14"/></svg>`;
       list.innerHTML = globalAccounts.map((name, i) => `
-        <div class="acct-row">
+        <div class="acct-row" data-name="${escapeHtml(name)}">
           <span class="acct-name">${i + 1}. ${escapeHtml(name)}</span>
-          <button class="acct-del" data-name="${escapeHtml(name)}">删除</button>
+          <span class="acct-ops">
+            <button class="acct-ico pin" title="置顶" ${i === 0 ? 'disabled' : ''}>${svgPin}</button>
+            <button class="acct-ico del" title="删除">${svgDel}</button>
+          </span>
         </div>`).join('');
-      list.querySelectorAll('.acct-del').forEach(btn => {
+      const persist = () => {
+        saveGlobalAccounts(globalAccounts);
+        updateGlobalCount();
+        broadcastAccountsChanged();
+        renderAccountList();
+      };
+      const rowIdx = row => globalAccounts.indexOf(row.dataset.name);
+
+      list.querySelectorAll('.acct-ico.pin').forEach(btn => {
         btn.addEventListener('click', function(){
-          const name = this.dataset.name;
+          const row = this.closest('.acct-row');
+          const i = rowIdx(row);
+          if (i <= 0) return;
+          globalAccounts.splice(i, 1);
+          globalAccounts.unshift(row.dataset.name);
+          persist();
+        });
+      });
+      list.querySelectorAll('.acct-ico.del').forEach(btn => {
+        btn.addEventListener('click', function(){
+          const name = this.closest('.acct-row').dataset.name;
           showConfirm('删除打榜账号', `确定删除打榜账号「<b>${escapeHtml(name)}</b>」吗？<br>所有模块中该账号的数据都会被清除。`, (ok) => {
             if (!ok) return;
             const idx = globalAccounts.indexOf(name);
             if (idx === -1) return;
             globalAccounts.splice(idx, 1);
-            saveGlobalAccounts(globalAccounts);
-            updateGlobalCount();
-            broadcastAccountsChanged();
+            persist();
           });
         });
       });
@@ -1668,33 +2059,37 @@
       const fmt = v => v.toLocaleString();
       // 总数据三项
       let youniTotal = null, coinTotal = null, powerTotal = null;
+      // 小分项目标（积分≥200 格子数、金币≥16w 账号数）
+      let youniGoal = null, coinGoal = null;
       // 打卡四模块
       let youniDone = null, youniCells = 0, coinDone = null, coinN = 0, pwDone = null, pwCells = 0, playDone = null, playCells = 0;
       const sy = snap('youni');
       if (sy) {
         const d = sy.daily || {}, dt = sy.data || {};
         const accs = new Set([...Object.keys(dt), ...Object.keys(d)]);
-        let total = 0, done = 0;
+        let total = 0, done = 0, goal = 0;
         accs.forEach(a => {
           const pls = new Set([...Object.keys(dt[a] || {}), ...Object.keys(d[a] || {})]);
           pls.forEach(p => {
             total += num((dt[a] || {})[p]);
             if ((d[a] || {})[p]) done++;
+            if (num((dt[a] || {})[p]) >= 200) goal++;
           });
         });
-        youniTotal = total; youniDone = done; youniCells = accs.size * 5;
+        youniTotal = total; youniDone = done; youniCells = accs.size * 5; youniGoal = goal;
       }
       const sc = snap('coin');
       if (sc) {
         const d = sc.daily || {}, dt = sc.data || {};
-        let total = 0, done = 0;
+        let total = 0, done = 0, goal = 0;
         Object.keys(dt).forEach(a => {
           const r = dt[a] || {};
           coinN++;
           total += num(r.coin);
           if (d[a]) done++;
+          if (num(r.coin) >= 16) goal++;
         });
-        coinTotal = total; coinDone = done;
+        coinTotal = total; coinDone = done; coinGoal = coinN ? goal : null;
       }
       const sp = snap('power');
       if (sp) {
@@ -1723,17 +2118,21 @@
       const val = v => v === null ? '—' : v;
       const head = `<div class="ds-head"><span class="ds-title">${ds.replace(/-/g, '/')}</span><button class="ds-detail" type="button">详情 ›</button></div>`;
       const total3 = `<div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
-        <div class="dt-item"><div class="dt-name">总积分</div><div class="dt-val">${val(youniTotal === null ? null : fmt(youniTotal))}</div></div>
-        <div class="dt-item"><div class="dt-name">总金币</div><div class="dt-val">${val(coinTotal === null ? null : fmt(coinTotal) + 'w')}</div></div>
-        <div class="dt-item"><div class="dt-name">总电力</div><div class="dt-val">${val(powerTotal === null ? null : fmt(powerTotal))}</div></div>
+        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${val(youniTotal === null ? null : fmt(youniTotal))}</div></div>
+        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${val(coinTotal === null ? null : fmt(coinTotal) + 'w')}</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${val(powerTotal === null ? null : fmt(powerTotal))}</div></div>
+      </div></div>`;
+      const goals = `<div class="ds-section"><div class="ds-sub">目标</div><div class="ds-total">
+        <div class="dt-item"><div class="dt-name">积分（≥200）</div><div class="dt-val">${youniGoal === null ? '—' : `${youniGoal} / ${youniCells}`}</div></div>
+        <div class="dt-item"><div class="dt-name">金币（≥16w）</div><div class="dt-val">${coinGoal === null ? '—' : `${coinGoal} / ${coinN}`}</div></div>
       </div></div>`;
       const cross = `<div class="ds-section"><div class="ds-sub">打卡</div><div class="ds-cross">
-        <div class="ds-item"><div class="ds-name">由你积分</div><div class="ds-val">${youniDone === null ? '—' : `${youniDone} / ${youniCells}`}</div></div>
+        <div class="ds-item"><div class="ds-name">积分</div><div class="ds-val">${youniDone === null ? '—' : `${youniDone} / ${youniCells}`}</div></div>
         <div class="ds-item"><div class="ds-name">金币</div><div class="ds-val">${coinDone === null ? '—' : `${coinDone} / ${coinN}`}</div></div>
         <div class="ds-item"><div class="ds-name">电力</div><div class="ds-val">${pwDone === null ? '—' : `${pwDone} / ${pwCells}`}</div></div>
         <div class="ds-item"><div class="ds-name">刷播</div><div class="ds-val">${playDone === null ? '—' : `${playDone} / ${playCells}`}</div></div>
       </div></div>`;
-      el.innerHTML = head + total3 + cross;
+      el.innerHTML = head + total3 + goals + cross;
       el.querySelectorAll('.ds-detail').forEach(btn => {
         btn.addEventListener('click', function(){ setViewDate(ds); showPage('checkin'); }); // 详情 ›：跳转对应日期的打卡页
       });
