@@ -150,7 +150,7 @@
   .u-item.u-center .u-ctrl { flex-direction: column; align-items: center; gap: 2px; }
   .u-item.u-center .u-ctrl .timer-text { height: 12px; min-height: 12px; }
 
-  .u-framed-chip { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 4px 8px; border: 1px solid #f0d6e4; border-radius: 8px; background: #fff; min-height: 32px; min-width: 0; flex: 1 1 0; }
+  .u-framed-chip { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 4px 8px; border: 1px solid #f0d6e4; border-radius: 8px; background: #fff; min-height: 32px; height: 32px; min-width: 0; flex: 1 1 0; }
   .u-framed-chip .u-label { flex: 0 0 auto; }
   .u-framed-chip .u-label ~ input, .u-framed-chip input { box-sizing: border-box; flex: 1 1 0; min-width: 0; width: 100%; height: 18px; border: 0; text-align: right; font-size: 11px; font-weight: bold; background: transparent; color: #333; outline: none; appearance: textfield; -moz-appearance: textfield; font-family: inherit; padding: 0 2px; }
   .u-framed-chip input::-webkit-outer-spin-button, .u-framed-chip input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -181,13 +181,14 @@
 
   .module-tab-btn.active { background: linear-gradient(135deg, #fd8ec6, #ff8f40); color: #fff; box-shadow: 0 2px 6px rgba(234,54,144,0.25); }
 
+  /* 金币输入框右侧 w 后缀（真实 DOM，导出 PNG 也对齐） */
   .u-framed-chip.coin-input-w { position: relative; }
-  .u-framed-chip.coin-input-w input { padding-right: 12px; }
-  .u-framed-chip.coin-input-w::after {
-    content: "w"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-    font-size: 10px; font-weight: bold; color: #848484; pointer-events: none;
-  }
-  .u-framed-chip.coin-input-w.chip-highlight::after { color: #ff8f40; }
+  .u-framed-chip.coin-input-w input { flex: 1 1 auto; width: auto; padding-right: 2px; text-align: right; }
+  .u-framed-chip.coin-input-w .coin-w { flex: 0 0 auto; font-size: 10px; font-weight: bold; color: #848484; pointer-events: none; }
+  .u-framed-chip.coin-input-w.chip-highlight .coin-w { color: #ff8f40; }
+
+  /* 日期切换按钮禁用样式 */
+  .date-switch button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
 
   @media (max-width: 900px) {
     .auth-row { justify-content: flex-end; }
@@ -211,9 +212,11 @@
   .row-tools .row-spacer { flex: 1 1 auto; }
   .row-tools #exportPngBtn { height: 30px; padding: 0 14px; border-radius: 15px; border: 1px solid rgba(234,54,144,0.35); background: #fff; color: #fd8ec6; font-size: 12px; font-weight: bold; cursor: pointer; transition: background 0.15s; white-space: nowrap; flex-shrink: 0; }
   .row-tools #exportPngBtn:hover { background: rgba(234,54,144,0.06); }
+  .row-tools #exportPngBtn:disabled { opacity: 0.45; cursor: not-allowed; color: #fd8ec6; border-color: rgba(234,54,144,0.35); background: #fff; }
   .head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 20px auto 10px; padding: 0 4px; }
   .page-title { color: #fd8ec6; font-size: 15px; font-weight: bold; min-height: 1em; }
   .head-row .auth-row { display: flex; align-items: center; gap: 10px; margin: 0; }
+  .export-input-text { box-sizing: border-box; }
 
   @media (min-width: 901px) {
     .head-row, .row-tools,
@@ -1332,7 +1335,7 @@
         if (showCoin) {
           let coinChips = '';
           if (cShown.includes('每日')) coinChips += `<div class="u-framed-chip u-ico-draw ${cDone ? 'draw-checked' : ''}${disCls}" data-kind="ccheck" data-acc="${escapeHtml(a)}" title="${view ? '' : (cDone ? '每日：点击取消' : '每日：点击标记完成')}"><span class="u-draw-label">每日</span><span class="u-draw-tick">${cDone ? '✓' : ''}</span></div>`;
-          if (cShown.includes('金币')) coinChips += `<div class="u-framed-chip coin-input-w ${numOr0(cVal) >= 16 ? 'chip-highlight' : ''}" style="flex:1 1 0;"><span class="u-label">金币</span><input class="${numOr0(cVal) >= 16 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="cscore" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cVal)}" ${dis}></div>`;
+          if (cShown.includes('金币')) coinChips += `<div class="u-framed-chip coin-input-w ${numOr0(cVal) >= 16 ? 'chip-highlight' : ''}" style="flex:1 1 0;"><span class="u-label">金币</span><input class="${numOr0(cVal) >= 16 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="cscore" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cVal)}" ${dis}><span class="coin-w">w</span></div>`;
           if (cShown.includes('已兑换')) coinChips += `<div class="u-framed-chip" style="flex:1 1 0;"><span class="u-label">已兑换</span><input type="number" min="0" step="1" placeholder="—" data-kind="cexchange" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cEx)}" ${dis}></div>`;
           html += `<div class="g-usec"><div class="usec-name">金币（≥16w）</div><div class="u-pwrow">${coinChips}</div></div>`;
         }
@@ -1668,32 +1671,49 @@
     }
 
     // ===== 导出 PNG =====
-
     async function exportPageAsPng() {
       const btn = document.getElementById('exportPngBtn');
       btn.disabled = true;
       btn.textContent = '生成中...';
       let savedText = null;
       const target = document.getElementById('checkinCapture');
+      const inputEls = [];
       try {
+        // 遮罩账号名
         const texts = [...document.querySelectorAll('#groupedCards .account-text')];
         savedText = texts.map(el => el.textContent);
         texts.forEach(el => { el.textContent = el.textContent.replace(/^(.*?)[^\s]([^\s]*)$/, (m0, a, b) => `${a}***`); });
+
+        // 所有输入框临时换成 span，避免 html2canvas 里文字下掉
+        document.querySelectorAll('#checkinCapture input').forEach(inp => {
+          const span = document.createElement('span');
+          span.className = 'export-input-text';
+          span.textContent = inp.value || inp.placeholder || '—';
+          const inChip = !!inp.closest('.u-framed-chip');
+          const hl = inp.classList.contains('highlight');
+          if (inChip) {
+            span.style.cssText = `display:inline-flex;align-items:center;justify-content:flex-end;flex:1 1 0;min-width:0;height:18px;line-height:18px;text-align:right;font-size:11px;font-weight:bold;color:${hl ? '#ff8f40' : '#333'};`;
+          } else {
+            span.style.cssText = `box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;width:100%;height:30px;line-height:30px;text-align:center;font-size:11px;font-weight:bold;border:1px solid ${hl ? '#ff8f40' : '#f0d6e4'};border-radius:6px;background:${hl ? 'rgba(255,143,64,0.08)' : '#fff'};color:${hl ? '#ff8f40' : '#333'};`;
+          }
+          inp.style.display = 'none';
+          inp.parentNode.insertBefore(span, inp.nextSibling);
+          inputEls.push({ inp, span });
+        });
+
         target.style.maxHeight = 'none';
         const scale = 2;
         const cA = await html2canvas(target, { backgroundColor: 'transparent', scale, useCORS: true, logging: false });
         const canvas = document.createElement('canvas');
         const padSide = 16 * scale;
-        const headerH = 70 * scale;   // 顶部标题区高度
+        const headerH = 70 * scale;
         const padBottom = 16 * scale;
         canvas.width = cA.width + padSide * 2;
         canvas.height = cA.height + headerH + padBottom;
         const ctx = canvas.getContext('2d');
         ctx.fillStyle = '#fdf0f7';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        // 截图放到标题区下方
         ctx.drawImage(cA, padSide, headerH);
-        // 标题与日期画在顶部预留区
         ctx.fillStyle = '#fd8ec6';
         ctx.font = 'bold 28px sans-serif';
         ctx.textAlign = 'center';
@@ -1701,7 +1721,6 @@
         ctx.fillStyle = '#f0a6c8';
         ctx.font = '20px sans-serif';
         ctx.fillText(currentViewDate().slice(5).replace('-', '/'), canvas.width / 2, 60 * scale);
-        // 水印
         ctx.save();
         ctx.font = 'bold 40px sans-serif';
         ctx.globalAlpha = 0.08;
@@ -1720,11 +1739,15 @@
           const texts = [...document.querySelectorAll('#groupedCards .account-text')];
           texts.forEach((el, i) => { if (savedText[i] != null) el.textContent = savedText[i]; el.title = savedText[i]; });
         }
+        inputEls.forEach(({ inp, span }) => { span.remove(); inp.style.display = ''; });
         target.style.maxHeight = '';
         btn.disabled = false;
         btn.textContent = '导出 PNG';
+        btn.blur();
+        btn.classList.remove('active');
       }
     }
+
     // ===== 统一弹窗 =====
     let pendingModal = null;
 
