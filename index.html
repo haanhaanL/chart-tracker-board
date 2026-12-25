@@ -251,7 +251,7 @@
   .cal-btn:disabled { opacity: 0.35; cursor: default; background: #fff; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .cal-dow { text-align: center; font-size: 10px; color: #999; font-weight: bold; padding: 2px 0; }
-  .cal-day { text-align: center; padding: 13px 0; border-radius: 8px; background: #fdf7fa; font-size: 12px; color: #666; cursor: pointer; border: 1px solid transparent; }
+  .cal-day { text-align: center; padding: 13px 0; border-radius: 8px; background: #fdf7fa; font-size: 12px; color: #fd8ec6; cursor: pointer; border: 1px solid transparent; }
   .cal-day:not(.blank):hover { border-color: #f0d6e4; }
   .cal-day.blank { background: transparent; cursor: default; }
   .cal-day.inwin { background: #fff3fa; color: #ef82b5; }
@@ -261,6 +261,7 @@
   .cal-day.selected { background: #ffddee; border-color: #ff54aa; color: #ff54aa; font-weight: bold; }
   .cal-grid .cal-day.selected, .cal-grid .cal-day.inwin.selected, .cal-grid .cal-day.inwin.hits.selected { background: #ffddee; border-color: #ff54aa; }
   .cal-day.future { color: #ccc; background: #fafafa; cursor: default; }
+  .cal-day.old { background: #f1f1f1; color: #999; }
 
   .expiry-hint { background: #fff7ec; border: 1px solid rgba(255,143,64,0.3); color: #ff8f40; font-size: 11px; font-weight: bold; border-radius: 10px; padding: 7px 12px; max-width: 1600px; margin: 0 auto 10px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -2080,8 +2081,13 @@
         const ds = `${calY}-${String(calM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const isFuture = ds > today;
         const hasData = avail.has(ds) && ds !== today;
+        const oldDate = new Date();
+        oldDate.setDate(oldDate.getDate() - 90);
+        const oldCutoff = `${oldDate.getFullYear()}-${String(oldDate.getMonth()+1).padStart(2,'0')}-${String(oldDate.getDate()).padStart(2,'0')}`;
+        const isOld = ds < oldCutoff;
         const cls = ['cal-day'];
         if (isFuture) cls.push('future');
+        else if (isOld) cls.push('old');
         else if (hasData) cls.push('hasdata');
         if (ds === selected) cls.push('selected');
         html += `<div class="${cls.join(' ')}" data-date="${ds}">${d}</div>`;
