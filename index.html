@@ -61,7 +61,6 @@
   .g-usec .usec-name { position: relative; display: flex; align-items: center; gap: 5px; color: #666; font-size: 11px; font-weight: bold; padding: 7px 0; }
   .g-usec .usec-name::before { content: none; display: none; }
 
-  /* 标题左侧总勾选 */
   .usec-check-all {
     box-sizing: border-box;
     width: 15px; height: 15px; min-width: 15px;
@@ -89,7 +88,6 @@
   .acct-card .g-usec .usec-name { padding: 4px 0; }
   .acct-card .g-usec .usec-name::before { content: none; display: none; }
 
-  /* 积分分项：与积分总勾选同款 */
   .daily-check {
     box-sizing: border-box;
     min-width: 22px; height: 15px; min-height: 15px;
@@ -235,11 +233,13 @@
   .cal-day:not(.blank):hover { border-color: #f0d6e4; }
   .cal-day.blank { background: transparent; cursor: default; }
   .cal-day.hasdata { background: #ffe2f0; color: #ff54aa; position: relative; }
-  .cal-day.hasdata::after { content: '\2605'; position: absolute; top: 1px; right: 3px; font-size: 9px; line-height: 1; color: #ea3690; }
+  .cal-day.hasdata.changed::after { content: '\2605'; position: absolute; top: 1px; right: 3px; font-size: 9px; line-height: 1; color: #ea3690; }
+  .cal-day.old { background: #f1f1f1; color: #999; }
+  .cal-day.old-changed { background: #f1f1f1; color: #999; position: relative; }
+  .cal-day.old-changed::after { content: '\2605'; position: absolute; top: 1px; right: 3px; font-size: 9px; line-height: 1; color: #999; }
   .cal-day.selected { background: #ffddee; border-color: #ff54aa; color: #ff54aa; font-weight: bold; }
   .cal-grid .cal-day.selected { background: #ffddee; border-color: #ff54aa; }
   .cal-day.future { color: #ccc; background: #fafafa; cursor: default; }
-  .cal-day.old { background: #f1f1f1; color: #999; }
 
   .expiry-hint { background: #fff7ec; border: 1px solid rgba(255,143,64,0.3); color: #ff8f40; font-size: 11px; font-weight: bold; border-radius: 10px; padding: 7px 12px; max-width: 1600px; margin: 0 auto 10px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -265,7 +265,6 @@
   .day-stats .ds-item .ds-val { color: #fd8ec6; font-weight: bold; font-size: 12px; }
   .mod-strips > .day-stats { margin-bottom: 0; }
 
-  /* ===== 历史视图：只读样式 ===== */
   body.history-view .u-ctrl input { background: #fafafa; color: #888; border-color: #e0e0e0; cursor: not-allowed; }
   body.history-view .u-ctrl input.highlight { color: #ff9e59; border-color: #ffceb1; background: rgba(255, 143, 64, 0.08); }
   body.history-view .u-framed-chip { background: #fafafa; border-color: #e0e0e0; }
@@ -1289,7 +1288,6 @@
       const cAllChecked = !!cDaily[a];
       const plAllChecked = plShown.length > 0 && plShown.every(p => (plData[a] || {})[p]);
 
-      // 1. 积分
       if (showYouni) {
         html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all youni-all ${yAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="youni" data-acc="${escapeHtml(a)}" title="当前账号积分一键勾选">${yAllLabel}</button>积分（≥200）</div><div class="u-grid cols5">`;
         yShown.forEach(p => {
@@ -1304,7 +1302,6 @@
         html += `</div></div>`;
       }
 
-      // 2. 金币（每日打卡由标题总勾选代替）
       const cVal = (cData[a] || {}).coin || '';
       const cEx = (cData[a] || {}).exchange || '';
       if (showCoin) {
@@ -1314,7 +1311,6 @@
         html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all ${cAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="coin" data-acc="${escapeHtml(a)}" title="点击切换当前账号金币打卡">✓</button>金币（≥16w）</div><div class="u-pwrow">${coinChips}</div></div>`;
       }
 
-      // 3. 电力
       const pRec = pRecs[a] || {};
       const grp = pRec.groups && pRec.groups[cgroup] ? pRec.groups[cgroup] : { teamPowers: ['', '', ''], personalPower: '' };
       const teamPowers = Array.isArray(grp.teamPowers) ? grp.teamPowers : ['', '', ''];
@@ -1328,7 +1324,6 @@
       if (pwShown.includes('个人')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">个人</span><input class="${pNum >= 18000 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="ppersonal" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(personal)}" ${dis}></div>`; }
       if (showPower) html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all ${pwAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="power" data-acc="${escapeHtml(a)}" title="一键勾选当前账号电力">✓</button>电力</div><div class="u-pwrow">${pwChips}</div></div>`;
 
-      // 4. 刷播
       if (showPlay) {
         html += `<div class="g-usec u-sec-play"><div class="usec-name"><button class="usec-check-all ${plAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="play" data-acc="${escapeHtml(a)}" title="一键勾选当前账号刷播">✓</button>刷播</div><div class="u-grid">`;
         plShown.forEach(p => {
@@ -1493,28 +1488,22 @@
           const daily = dp.daily || {};
           const scores = jread(CK_KEYS.youni.scores, {});
           const ex = jread('bang_youni_expiry', {});
-
           const curD = daily[a] || {};
           const levels = YOUNI_PLATFORMS.map(p => Math.min(parseInt(curD[p], 10) || 0, 2));
           const minLevel = levels.length ? Math.min(...levels) : 0;
           const next = minLevel >= 2 ? 0 : minLevel + 1;
-
           if (!daily[a]) daily[a] = {};
           if (!scores[a]) scores[a] = {};
           if (!ex[a] || typeof ex[a] !== 'object') ex[a] = {};
-
           YOUNI_PLATFORMS.forEach(p => {
             const cur = Math.min(parseInt(daily[a][p], 10) || 0, 2);
             const diff = next - cur;
             if (!diff) return;
-
             const curScore = parseInt(scores[a][p], 10) || 0;
             scores[a][p] = Math.max(0, curScore + diff * 10);
-
             if (!Array.isArray(ex[a][p])) ex[a][p] = [];
             const list = ex[a][p];
             const expireDate = addMonths3(today);
-
             if (diff > 0) {
               const last = list[list.length - 1];
               if (last && last.date === today && last.expiry === expireDate) {
@@ -1525,14 +1514,11 @@
                 list.push({ date: today, expiry: expireDate, amount: diff * 10, warnDismissed: false, expiredDismissed: false });
               }
             } else if (diff < 0) {
-              // 回退时移除当天批次（与单点清零规则一致）
               const kept = list.filter(b => b.date !== today);
               if (kept.length) ex[a][p] = kept; else delete ex[a][p];
             }
-
             daily[a][p] = next;
           });
-
           if (!Object.keys(ex[a]).length) delete ex[a];
           jwrite('bang_youni_expiry', ex);
           jwrite(CK_KEYS.youni.daily, { daily, dailyDate: today });
@@ -1542,14 +1528,12 @@
           const daily = dp.daily || {};
           if (!daily[a]) daily[a] = {};
           const anyUnchecked = ['安卓', '苹果'].some(p => !daily[a][p]);
-          const target = anyUnchecked;
-          ['安卓', '苹果'].forEach(p => { daily[a][p] = target; });
+          ['安卓', '苹果'].forEach(p => { daily[a][p] = anyUnchecked; });
           jwrite(CK_KEYS.power.daily, { daily, dailyDate: today });
         } else if (mod === 'coin') {
           const dp = jread(CK_KEYS.coin.daily, { daily: {}, dailyDate: '' });
           const daily = dp.daily || {};
-          const anyUnchecked = !daily[a];
-          daily[a] = anyUnchecked;
+          daily[a] = !daily[a];
           jwrite(CK_KEYS.coin.daily, { daily, dailyDate: today });
         } else if (mod === 'play') {
           const pack = readPlayPack(true);
@@ -2127,6 +2111,7 @@
     const n = all.length;
 
     el.innerHTML = `
+      <div class="ds-head"><span class="ds-title">${ds}</span></div>
       <div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
         <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(youniTotal === null ? null : fmt(youniTotal))}</div></div>
         <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(coinTotal === null ? null : fmt(coinTotal) + 'w')}</div></div>
@@ -2145,6 +2130,35 @@
     `;
   }
 
+  function snapshotSignature(snap, type) {
+    if (!snap) return '';
+    if (type === 'youni') return JSON.stringify({ data: snap.data || {}, daily: snap.daily || {} });
+    if (type === 'coin') return JSON.stringify({ data: snap.data || {}, daily: snap.daily || {} });
+    if (type === 'power') return JSON.stringify({ records: snap.records || {}, daily: snap.daily || {} });
+    if (type === 'play') return JSON.stringify({ data: snap.data || {} });
+    return '';
+  }
+
+  function dayChanged(ds) {
+    const types = ['youni', 'coin', 'power', 'play'];
+    const allDates = globalAvailDates().filter(d => d < ds).sort();
+    const prevDate = allDates.length ? allDates[allDates.length - 1] : null;
+    let hasAny = false;
+    let changed = false;
+    types.forEach(type => {
+      const key = HISTORY_STORAGE_KEYS[type];
+      let hist = {};
+      try { hist = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+      const cur = hist[ds];
+      if (!cur) return;
+      hasAny = true;
+      if (!prevDate) { changed = true; return; }
+      const prev = hist[prevDate];
+      if (!prev || snapshotSignature(cur, type) !== snapshotSignature(prev, type)) changed = true;
+    });
+    return { hasAny, changed };
+  }
+
   function renderCalendar() {
     const grid = document.getElementById('calGrid');
     const title = document.getElementById('calTitle');
@@ -2155,7 +2169,6 @@
     const startDow = first.getDay();
     const daysInMonth = new Date(calY, calM + 1, 0).getDate();
     const today = todayStr();
-    const avail = new Set(globalAvailDates());
     const selected = currentViewDate();
     title.textContent = `${calY} 年 ${calM + 1} 月`;
 
@@ -2165,15 +2178,22 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const ds = `${calY}-${String(calM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       const isFuture = ds > today;
-      const hasData = avail.has(ds) && ds !== today;
       const oldDate = new Date();
       oldDate.setDate(oldDate.getDate() - 90);
       const oldCutoff = `${oldDate.getFullYear()}-${String(oldDate.getMonth()+1).padStart(2,'0')}-${String(oldDate.getDate()).padStart(2,'0')}`;
       const isOld = ds < oldCutoff;
       const cls = ['cal-day'];
       if (isFuture) cls.push('future');
-      else if (isOld) cls.push('old');
-      else if (hasData) cls.push('hasdata');
+      if (!isFuture && ds !== today) {
+        if (isOld) cls.push('old');
+        const info = dayChanged(ds);
+        if (info.hasAny && info.changed) {
+          if (isOld) cls.push('old-changed');
+          else cls.push('hasdata', 'changed');
+        } else if (info.hasAny && !isOld) {
+          cls.push('hasdata');
+        }
+      }
       if (ds === selected) cls.push('selected');
       html += `<div class="${cls.join(' ')}" data-date="${ds}">${d}</div>`;
     }
