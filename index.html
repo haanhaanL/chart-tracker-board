@@ -18,7 +18,7 @@
     background-repeat: repeat; background-size: 200px 120px;
   }
 
-  .date-hint { display: block; margin: -8px 0 10px; color: #999; font-size: 11px; line-height: 1.5; }
+  .date-hint { display: block; margin: -4px 0 5px 10px; color: #999; font-size: 11px; line-height: 1.5; }
   .auth-row { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
   .auth-text-btn { background: transparent; border: none; color: #fd8ec6; font-size: 13px; font-weight: bold; cursor: pointer; padding: 2px 0; font-family: inherit; transition: 0.15s; white-space: nowrap; }
   .auth-text-btn:hover { text-decoration: underline; }
@@ -55,59 +55,54 @@
   .mod-strips { max-width: 1600px; margin: 0 auto 15px; display: flex; flex-direction: column; gap: 15px; }
   .g-strip { display: flex; align-items: center; gap: 8px; background: transparent; overflow-x: auto; scrollbar-width: none; }
   .g-strip::-webkit-scrollbar { display: none; }
-  .g-toolbtn { flex: 0 0 auto; height: 24px; padding: 0 10px; border-radius: 12px; background: #fff; font-size: 11px; font-weight: bold; white-space: nowrap; cursor: pointer; font-family: inherit; transition: 0.15s; outline: none; }
-  .g-toolbtn.pink { border: 1px solid rgba(234,54,144,0.35); color: #fd8ec6; }
-  .g-toolbtn.pink:hover { background: rgba(234,54,144,0.06); }
-  .g-toolbtn.orange { border: 1px solid rgba(255,143,64,0.45); color: #ff8f40; }
-  .g-toolbtn.orange:hover { background: rgba(255,143,64,0.08); }
   .group-cards { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
   #groupedCards { display: flex; flex-direction: column; gap: 15px; }
-  .ucard .ucard-head .account-text { font-weight: bold; font-size: 12px; color: #333; }
 
-  .g-usec .usec-head { display: flex; align-items: center; gap: 6px; padding: 7px 0 5px; flex-wrap: wrap; overflow-x: auto; scrollbar-width: none; }
-  .g-usec .usec-head::-webkit-scrollbar { display: none; }
-  .g-usec .usec-name { position: relative; display: block; color: #666; font-size: 11px; font-weight: bold; padding: 7px 0 7px 10px; }
-  .g-usec .usec-name::before { content: ""; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 3px; height: 13px; border-radius: 2px; background: #fd8ec6; }
-  .g-usec .usec-head .filter-item { flex: 0 0 auto; padding: 1px 7px; min-height: 20px; border-radius: 10px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; background: #fff; border: 1px solid rgba(234,54,144,0.45); user-select: none; white-space: nowrap; }
-  .g-usec .usec-head .filter-item .filter-name { color: #fd8ec6; font-weight: bold; font-size: 9px; }
-  .g-usec .usec-head .filter-item.on { background: #fd8ec6; border-color: #fd8ec6; }
-  .g-usec .usec-head .filter-item.on .filter-name { color: #fff; }
-  .g-usec .usec-head .filter-item:not(.on) { border-color: #eee; background: #fafafa; }
-  .g-usec .usec-head .filter-item:not(.on) .filter-name { color: #bbb; font-weight: normal; }
+  .g-usec .usec-name { position: relative; display: flex; align-items: center; gap: 5px; color: #666; font-size: 11px; font-weight: bold; padding: 7px 0; }
+  .g-usec .usec-name::before { content: none; display: none; }
 
-  .uc-youni input.uc-score.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255,143,64,0.08); }
-  .uc-check:not(.disabled):hover { border-color: #ff8f40; }
-  .uc-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
-  .uc-check.disabled { background: #fafafa; border-color: #e0e0e0; color: transparent; cursor: not-allowed; pointer-events: none; }
-  .uc-check.sq { border-radius: 5px; }
-  .uc-check.disabled.show-val { background: #d9d9d9; border-color: #d0d0d0; color: #fff; }
-  body.history-view .ucard input { background: #fafafa; color: #888; }
-  .uc-power-inputs .upf input.highlight { border-color: #ff8f40; background: rgba(255,143,64,0.08); }
+  /* 标题左侧总勾选 */
+  .usec-check-all {
+    box-sizing: border-box;
+    width: 15px; height: 15px; min-width: 15px;
+    border-radius: 4px;
+    border: 1.5px solid #f0d6e4;
+    background: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 9px; font-weight: bold; color: transparent;
+    padding: 0; flex-shrink: 0; transition: 0.15s; font-family: inherit;
+  }
+  .usec-check-all:not(.disabled):hover { border-color: #ff8f40; }
+  .usec-check-all.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  .usec-check-all.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  .usec-check-all.youni-all {
+    height: 15px; min-height: 15px; min-width: 22px;
+    padding: 0 3px; font-size: 8px; line-height: 1; border-radius: 4px;
+  }
+  .usec-check-all.youni-all.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  .usec-check-all.youni-all.disabled { opacity: 0.45; }
 
   .acct-card { border: 0; margin-bottom: 0; padding: 8px 12px; box-shadow: 0 4px 14px rgba(234,54,144,0.10), 0 1px 4px rgba(234,54,144,0.06); }
   .acct-card .card-head { padding: 0 0 10px; }
   .acct-card .g-usec { padding: 0 0 10px; }
   .acct-card .g-usec:last-child { padding-bottom: 0; }
-  .acct-card .g-usec .usec-name { padding: 4px 0 4px 10px; }
-  .acct-card .g-usec .usec-name::before { left: 0; }
-  .acct-card .card-grid { grid-template-columns: 1fr 1fr 1fr; row-gap: 8px; }
-  .acct-card .card-grid .card-item { flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; padding: 5px 10px; }
-  .acct-card .card-grid .card-item .card-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 24px; }
-  .acct-card .card-grid .card-item .card-top .card-label { line-height: 1; }
-  .acct-card .card-grid .card-item input.score { width: 100%; max-width: none; flex: 0 0 auto; margin-left: 0; margin-bottom: 6px; }
-  .acct-card .pw-field .power-input.highlight { border-color: #ff8f40; background: rgba(255,143,64,0.08); color: #ff8f40; }
-  .acct-card .coin-line .coin-cell input.coin-input.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255,143,64,0.08); }
+  .acct-card .g-usec .usec-name { padding: 4px 0; }
+  .acct-card .g-usec .usec-name::before { content: none; display: none; }
 
-  .daily-check { box-sizing: border-box; min-width: 22px; height: 16px; border-radius: 8px; border: 1.5px solid #f0d6e4; background: #fff; color: transparent; font-size: 8px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; padding: 0 1px; flex-shrink: 0; transition: 0.15s; font-family: inherit; }
+  /* 积分分项：与积分总勾选同款 */
+  .daily-check {
+    box-sizing: border-box;
+    min-width: 22px; height: 15px; min-height: 15px;
+    padding: 0 3px; border-radius: 4px;
+    border: 1.5px solid #f0d6e4; background: #fff;
+    color: transparent; font-size: 8px; font-weight: bold; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none; flex-shrink: 0; transition: 0.15s; font-family: inherit;
+  }
   .daily-check:not(.disabled):hover { border-color: #ff8f40; }
   .daily-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
   .daily-check.checked.disabled { background: #d9d9d9; border-color: #d0d0d0; color: #fff; }
   .daily-check.disabled { background: #fafafa; border-color: #e0e0e0; color: transparent; cursor: not-allowed; pointer-events: none; }
-  .daily-check.sq, .play-check { width: 18px; height: 18px; min-width: 18px; border-radius: 5px; font-size: 11px; padding: 0; color: transparent; }
-  .daily-check.sq.checked, .play-check.checked { color: #fff; }
-  .play-check:not(.disabled):hover { border-color: #ff8f40; }
-  .play-check.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
-  .play-check.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
 
   .ds-cross2 { display: flex; }
   .ds-cross2 .dt-item { flex: 1 1 0; }
@@ -133,10 +128,7 @@
   .g-strip .filter-item:not(.on) .filter-name { color: #bbb; font-weight: normal; }
 
   .u-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; row-gap: 12px; column-gap: 12px; }
-  .u-stack { display: flex; flex-direction: column; gap: 12px; }
-  .u-grid.u-elec { grid-template-columns: 1fr 1fr 1fr; align-items: stretch; }
   .u-grid.cols5 { grid-template-columns: repeat(5, 1fr); }
-  .u-grid.cols2 { grid-template-columns: 1fr 1fr; }
   .u-item { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0; min-width: 0; }
   .u-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
   .u-label { color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; }
@@ -146,9 +138,6 @@
   .u-ctrl input:focus { border-color: #fd8ec6; box-shadow: 0 0 0 2px rgba(234,54,144,0.12); }
   .u-ctrl input::placeholder { color: #e0e0e0; font-weight: normal; }
   .u-ctrl input.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255,143,64,0.08); }
-  .u-item.u-center .u-label { align-self: center; }
-  .u-item.u-center .u-ctrl { flex-direction: column; align-items: center; gap: 2px; }
-  .u-item.u-center .u-ctrl .timer-text { height: 12px; min-height: 12px; }
 
   .u-framed-chip { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 4px 8px; border: 1px solid #f0d6e4; border-radius: 8px; background: #fff; min-height: 32px; height: 32px; min-width: 0; flex: 1 1 0; }
   .u-framed-chip .u-label { flex: 0 0 auto; }
@@ -159,35 +148,23 @@
   .u-framed-chip input::placeholder { color: #e0e0e0; font-weight: normal; }
   .u-framed-chip.chip-highlight { border-color: #ff8f40; background: rgba(255,143,64,0.08); }
   .u-framed-chip.u-ico-draw .u-draw-label { color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; flex: 0 0 auto; }
-  .u-framed-chip.u-ico-draw .u-draw-tick { display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 15px; border-radius: 50%; border: 1px solid #e5c8d8; background: #fff; color: #ddd; font-size: 9px; font-weight: bold; flex: 0 0 auto; transition: 0.15s; }
+  .u-framed-chip.u-ico-draw .u-draw-tick { display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 15px; border-radius: 4px; border: 1px solid #e5c8d8; background: #fff; color: #ddd; font-size: 9px; font-weight: bold; flex: 0 0 auto; transition: 0.15s; }
   .u-framed-chip.u-ico-draw.draw-checked { border-color: #ff8f40; background: #fff; }
   .u-framed-chip.u-ico-draw.draw-checked .u-draw-label { color: #ff8f40; font-weight: bold; }
   .u-framed-chip.u-ico-draw.draw-checked .u-draw-tick { border-color: #ff8f40; background: #ff8f40; color: #fff; }
 
   .u-val-chip .u-label { flex: 0 0 auto; }
   .u-val-chip input { flex: 1 1 0; min-width: 0; }
-  .u-electrow { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
-  .u-electrow-title { flex: 0 0 34px; color: #848484; font-weight: normal; font-size: 10px; white-space: nowrap; }
-  .u-electrow-body { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; }
-  .u-electrow-body .u-checkline { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; }
-  .u-electrow-body .u-checkline .u-framed-chip { flex: 1 1 0; }
-  .u-checkline { display: flex; align-items: center; gap: 10px; }
-  .u-checkline .u-framed-chip { flex: 1 1 0; }
-  .u-ctrl-stack, .u-elec-checks, .u-checkline { display: none; }
 
   .acct-card .g-usec.u-sec-play .u-item { box-sizing: border-box; padding: 5px 10px; border: 1px solid #f0d6e4; border-radius: 8px; background: #fff; flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; min-height: 32px; }
   .acct-card .g-usec.u-sec-play .u-item.u-ico-draw.draw-checked { border-color: #ff8f40; background: #fff; }
   .acct-card .g-usec.u-sec-play .u-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex: 1 1 auto; min-width: 0; }
 
-  .module-tab-btn.active { background: linear-gradient(135deg, #fd8ec6, #ff8f40); color: #fff; box-shadow: 0 2px 6px rgba(234,54,144,0.25); }
-
-  /* 金币输入框右侧 w 后缀（真实 DOM，导出 PNG 也对齐） */
   .u-framed-chip.coin-input-w { position: relative; }
   .u-framed-chip.coin-input-w input { flex: 1 1 auto; width: auto; padding-right: 2px; text-align: right; }
   .u-framed-chip.coin-input-w .coin-w { flex: 0 0 auto; font-size: 10px; font-weight: bold; color: #848484; pointer-events: none; }
   .u-framed-chip.coin-input-w.chip-highlight .coin-w { color: #ff8f40; }
 
-  /* 日期切换按钮禁用样式 */
   .date-switch button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
 
   @media (max-width: 900px) {
@@ -257,12 +234,10 @@
   .cal-day { text-align: center; padding: 13px 0; border-radius: 8px; background: #fdf7fa; font-size: 12px; color: #fd8ec6; cursor: pointer; border: 1px solid transparent; }
   .cal-day:not(.blank):hover { border-color: #f0d6e4; }
   .cal-day.blank { background: transparent; cursor: default; }
-  .cal-day.inwin { background: #fff3fa; color: #ef82b5; }
-  .cal-day.inwin.hits, .cal-day.hasdata { background: #ffe2f0; color: #ff54aa; position: relative; }
-  .cal-day.inwin.hits::after, .cal-day.hasdata::after { content: '\2605'; position: absolute; top: 1px; right: 3px; font-size: 9px; line-height: 1; color: #ea3690; }
-  .cal-day.nodata { background: #f5f5f5; color: #b9b9b9; }
+  .cal-day.hasdata { background: #ffe2f0; color: #ff54aa; position: relative; }
+  .cal-day.hasdata::after { content: '\2605'; position: absolute; top: 1px; right: 3px; font-size: 9px; line-height: 1; color: #ea3690; }
   .cal-day.selected { background: #ffddee; border-color: #ff54aa; color: #ff54aa; font-weight: bold; }
-  .cal-grid .cal-day.selected, .cal-grid .cal-day.inwin.selected, .cal-grid .cal-day.inwin.hits.selected { background: #ffddee; border-color: #ff54aa; }
+  .cal-grid .cal-day.selected { background: #ffddee; border-color: #ff54aa; }
   .cal-day.future { color: #ccc; background: #fafafa; cursor: default; }
   .cal-day.old { background: #f1f1f1; color: #999; }
 
@@ -289,6 +264,32 @@
   .day-stats .ds-item .ds-name { color: #848484; font-weight: normal; font-size: 10px; margin-bottom: 3px; }
   .day-stats .ds-item .ds-val { color: #fd8ec6; font-weight: bold; font-size: 12px; }
   .mod-strips > .day-stats { margin-bottom: 0; }
+
+  /* ===== 历史视图：只读样式 ===== */
+  body.history-view .u-ctrl input { background: #fafafa; color: #888; border-color: #e0e0e0; cursor: not-allowed; }
+  body.history-view .u-ctrl input.highlight { color: #ff9e59; border-color: #ffceb1; background: rgba(255, 143, 64, 0.08); }
+  body.history-view .u-framed-chip { background: #fafafa; border-color: #e0e0e0; }
+  body.history-view .u-framed-chip input { color: #888; background: transparent; }
+  body.history-view .u-framed-chip input.highlight { color: #ff9e59; background: transparent; }
+  body.history-view .u-framed-chip.chip-highlight { border-color: #ffceb1; background: rgba(255, 143, 64, 0.08); }
+  body.history-view .u-framed-chip.chip-highlight input.highlight { color: #ff9e59; background: transparent; }
+  body.history-view .u-framed-chip.coin-input-w .coin-w { color: #aaa; }
+  body.history-view .u-framed-chip.coin-input-w.chip-highlight .coin-w { color: #ff9e59; }
+
+  body.history-view .daily-check.checked,
+  body.history-view .u-framed-chip.u-ico-draw.draw-checked,
+  body.history-view .usec-check-all.checked { opacity: 0.45; }
+  body.history-view .usec-check-all.youni-all.checked { opacity: 0.45; background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  body.history-view .u-framed-chip.u-ico-draw.draw-checked .u-draw-tick { opacity: 1; background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  body.history-view .u-framed-chip.u-ico-draw.draw-checked .u-draw-label { color: #ff8f40; }
+
+  body.history-view .daily-check.disabled,
+  body.history-view .u-framed-chip.u-ico-draw.disabled:not(.draw-checked),
+  body.history-view .usec-check-all.disabled:not(.checked) { background: #fafafa; border-color: #e0e0e0; }
+  body.history-view .u-framed-chip.u-ico-draw.disabled:not(.draw-checked) .u-draw-tick { background: #fafafa; border-color: #e0e0e0; color: transparent; }
+  body.history-view .u-framed-chip.u-ico-draw.disabled .u-draw-label { color: #999; }
+  body.history-view .usec-check-all.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  body.history-view .usec-check-all.disabled:not(.checked) { color: transparent; }
 
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 16px; animation: fadeIn 0.15s ease; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -401,904 +402,896 @@
     </button>
   </nav>
 
-  <script>
-    // ===== Supabase 配置 =====
-    const SUPABASE_URL = 'https://vymukyyihiykkdmmqvyi.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KpaSfKbb-HTb3z8ouXt8AA_9oeeRmps';
-    let supabaseClient = null;
-    let currentUser = null;
-    let cloudReady = false;
+<script>
+  // ===== Supabase 配置 =====
+  const SUPABASE_URL = 'https://vymukyyihiykkdmmqvyi.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KpaSfKbb-HTb3z8ouXt8AA_9oeeRmps';
+  let supabaseClient = null;
+  let currentUser = null;
+  let cloudReady = false;
 
-    const LOCAL_CHANGE_KEY = 'bang_last_local_change';
-    let cloudLastUpdatedAt = null;
-    let syncInProgress = false;
+  const LOCAL_CHANGE_KEY = 'bang_last_local_change';
+  let cloudLastUpdatedAt = null;
+  let syncInProgress = false;
 
-    function getLocalChangeTs() {
-      return parseInt(localStorage.getItem(LOCAL_CHANGE_KEY) || '0', 10);
-    }
-    function setLocalChangeNow(ts) {
-      const v = (typeof ts === 'number' && ts > 0) ? ts : Date.now();
-      localStorage.setItem(LOCAL_CHANGE_KEY, String(v));
-    }
-    function formatTs(isoOrMs) {
-      if (!isoOrMs) return '—';
-      const d = new Date(isoOrMs);
-      if (isNaN(d.getTime())) return '—';
-      const p = n => String(n).padStart(2, '0');
-      return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-    }
-    function setCloudStatus(text, type) {
-      const el = document.getElementById('cloudStatus');
-      if (!el) return;
-      el.textContent = text;
-      if (type === 'ok') el.style.color = '#22c55e';
-      else if (type === 'warn') el.style.color = '#ff8f40';
-      else if (type === 'error') el.style.color = '#ff8f40';
-      else el.style.color = '#999';
-    }
+  function getLocalChangeTs() {
+    return parseInt(localStorage.getItem(LOCAL_CHANGE_KEY) || '0', 10);
+  }
+  function setLocalChangeNow(ts) {
+    const v = (typeof ts === 'number' && ts > 0) ? ts : Date.now();
+    localStorage.setItem(LOCAL_CHANGE_KEY, String(v));
+  }
+  function formatTs(isoOrMs) {
+    if (!isoOrMs) return '—';
+    const d = new Date(isoOrMs);
+    if (isNaN(d.getTime())) return '—';
+    const p = n => String(n).padStart(2, '0');
+    return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function setCloudStatus(text, type) {
+    const el = document.getElementById('cloudStatus');
+    if (!el) return;
+    el.textContent = text;
+    if (type === 'ok') el.style.color = '#22c55e';
+    else if (type === 'warn') el.style.color = '#ff8f40';
+    else if (type === 'error') el.style.color = '#ff8f40';
+    else el.style.color = '#999';
+  }
 
-    function updateAuthUI() {
-      const openBtn = document.getElementById('authOpenBtn');
-      const logoutBtn = document.getElementById('authLogoutBtn');
-      const userSpan = document.getElementById('authUser');
-      const saveBtn = document.getElementById('cloudSaveBtn');
-      const loadBtn = document.getElementById('cloudLoadBtn');
-      if (currentUser) {
-        openBtn.style.display = 'none';
-        logoutBtn.style.display = '';
-        userSpan.style.display = '';
-        userSpan.innerHTML = `已登录：<b>${escapeHtml(currentUser.email || '')}</b>`;
-        saveBtn.disabled = false;
-        loadBtn.disabled = false;
-      } else {
-        openBtn.style.display = '';
-        logoutBtn.style.display = 'none';
-        userSpan.style.display = 'none';
-        userSpan.innerHTML = '';
-        saveBtn.disabled = true;
-        loadBtn.disabled = true;
-        setCloudStatus('请先登录', 'muted');
-      }
+  function updateAuthUI() {
+    const openBtn = document.getElementById('authOpenBtn');
+    const logoutBtn = document.getElementById('authLogoutBtn');
+    const userSpan = document.getElementById('authUser');
+    const saveBtn = document.getElementById('cloudSaveBtn');
+    const loadBtn = document.getElementById('cloudLoadBtn');
+    if (currentUser) {
+      openBtn.style.display = 'none';
+      logoutBtn.style.display = '';
+      userSpan.style.display = '';
+      userSpan.innerHTML = `已登录：<b>${escapeHtml(currentUser.email || '')}</b>`;
+      saveBtn.disabled = false;
+      loadBtn.disabled = false;
+    } else {
+      openBtn.style.display = '';
+      logoutBtn.style.display = 'none';
+      userSpan.style.display = 'none';
+      userSpan.innerHTML = '';
+      saveBtn.disabled = true;
+      loadBtn.disabled = true;
+      setCloudStatus('请先登录', 'muted');
     }
+  }
 
-    async function initSupabase() {
-      try {
-        supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-        supabaseClient.auth.onAuthStateChange((event, session) => {
-          if (session && session.user) {
-            const isNewLogin = !currentUser || currentUser.id !== session.user.id;
-            currentUser = session.user;
-            cloudReady = true;
-            updateAuthUI();
-            if (isNewLogin) pullFromCloud(true);
-          } else {
-            currentUser = null;
-            cloudReady = false;
-            updateAuthUI();
-          }
-        });
-        const { data, error } = await supabaseClient.auth.getSession();
-        if (error) throw error;
-        if (data.session && data.session.user) {
-          currentUser = data.session.user;
+  async function initSupabase() {
+    try {
+      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (session && session.user) {
+          const isNewLogin = !currentUser || currentUser.id !== session.user.id;
+          currentUser = session.user;
           cloudReady = true;
           updateAuthUI();
-          await pullFromCloud(true);
+          if (isNewLogin) pullFromCloud(true);
         } else {
+          currentUser = null;
+          cloudReady = false;
           updateAuthUI();
         }
-      } catch (err) {
-        console.error('Supabase init failed', err);
-        setCloudStatus('云端连接失败：' + (err.message || err), 'error');
+      });
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      if (data.session && data.session.user) {
+        currentUser = data.session.user;
+        cloudReady = true;
+        updateAuthUI();
+        await pullFromCloud(true);
+      } else {
+        updateAuthUI();
       }
+    } catch (err) {
+      console.error('Supabase init failed', err);
+      setCloudStatus('云端连接失败：' + (err.message || err), 'error');
     }
+  }
 
-    // ===== 登录/注册弹窗 =====
-    function showAuthModal() {
-      const overlay = document.createElement('div');
-      overlay.className = 'modal-overlay';
-      overlay.id = 'authModalOverlay';
-      overlay.innerHTML = `
-        <div class="modal-box">
-          <div class="modal-title">登录 / 注册</div>
-          <div class="modal-body">
-            <div class="modal-message">
-              邮箱需符合格式, 如 <b>mzc051@mzc051.com</b>。<br>
-              请记住，换设备找回数据时需要用同一个邮箱登录
-            </div>
-            <div class="modal-field">
-              <label>邮箱</label>
-              <input class="modal-input" type="email" id="modalAuthEmail" placeholder="例如 xiaoming@example.com" autocomplete="username">
-            </div>
-            <div class="modal-field">
-              <label>密码（至少 6 位）</label>
-              <input class="modal-input" type="password" id="modalAuthPassword" placeholder="请输入密码" autocomplete="current-password">
-            </div>
-            <div class="modal-actions">
-              <button class="modal-btn-secondary" id="modalAuthRegister">注册</button>
-              <button class="modal-btn-ok" id="modalAuthLogin">登录</button>
-            </div>
+  // ===== 登录/注册弹窗 =====
+  function showAuthModal() {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.id = 'authModalOverlay';
+    overlay.innerHTML = `
+      <div class="modal-box">
+        <div class="modal-title">登录 / 注册</div>
+        <div class="modal-body">
+          <div class="modal-message">
+            邮箱需符合格式, 如 <b>mzc051@mzc051.com</b>。<br>
+            请记住，换设备找回数据时需要用同一个邮箱登录
+          </div>
+          <div class="modal-field">
+            <label>邮箱</label>
+            <input class="modal-input" type="email" id="modalAuthEmail" placeholder="例如 xiaoming@example.com" autocomplete="username">
+          </div>
+          <div class="modal-field">
+            <label>密码（至少 6 位）</label>
+            <input class="modal-input" type="password" id="modalAuthPassword" placeholder="请输入密码" autocomplete="current-password">
+          </div>
+          <div class="modal-actions">
+            <button class="modal-btn-secondary" id="modalAuthRegister">注册</button>
+            <button class="modal-btn-ok" id="modalAuthLogin">登录</button>
           </div>
         </div>
-      `;
-      document.body.appendChild(overlay);
-      const emailInput = overlay.querySelector('#modalAuthEmail');
-      const pwdInput = overlay.querySelector('#modalAuthPassword');
-      const loginBtn = overlay.querySelector('#modalAuthLogin');
-      const regBtn = overlay.querySelector('#modalAuthRegister');
-      setTimeout(() => emailInput.focus(), 50);
-      function close() { overlay.remove(); document.removeEventListener('keydown', onKey); }
-      function onKey(e) {
-        if (e.key === 'Escape') { e.preventDefault(); close(); }
-        else if (e.key === 'Enter') { e.preventDefault(); doLogin(); }
-      }
-      document.addEventListener('keydown', onKey);
-      overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
-
-      async function doLogin() {
-        const email = emailInput.value.trim();
-        const password = pwdInput.value;
-        if (!email || !password) { showAlert('提示', '请填写邮箱和密码'); return; }
-        try {
-          const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          close();
-          showAlert('登录成功', '已登录，正在同步云端数据...');
-        } catch (err) {
-          const msg = err.message || String(err);
-          if (msg.includes('Invalid login credentials')) showAlert('登录失败', '邮箱或密码错误，请检查后重试。');
-          else showAlert('登录失败', escapeHtml(msg));
-        }
-      }
-      async function doRegister() {
-        const email = emailInput.value.trim();
-        const password = pwdInput.value;
-        if (!email || !password) { showAlert('提示', '请填写邮箱和密码'); return; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert('提示', '邮箱格式不对，例如 xiaoming@example.com'); return; }
-        if (password.length < 6) { showAlert('提示', '密码至少 6 位'); return; }
-        try {
-          const { data, error } = await supabaseClient.auth.signUp({ email, password });
-          if (error) throw error;
-          close();
-          if (data.session) showAlert('注册成功', '已自动登录，正在同步云端数据...');
-          else showAlert('注册成功', '请使用刚才的邮箱和密码登录。');
-        } catch (err) {
-          const msg = err.message || String(err);
-          if (msg.includes('already registered') || msg.includes('User already registered')) showAlert('注册失败', '该邮箱已经注册过了，请直接登录。');
-          else if (msg.includes('invalid format') || msg.includes('validate email')) showAlert('提示', '邮箱格式不对，例如 xiaoming@example.com');
-          else if (msg.includes('Password should be')) showAlert('提示', '密码太简单或太短，请至少 6 位。');
-          else showAlert('注册失败', escapeHtml(msg));
-        }
-      }
-      loginBtn.addEventListener('click', doLogin);
-      regBtn.addEventListener('click', doRegister);
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    const emailInput = overlay.querySelector('#modalAuthEmail');
+    const pwdInput = overlay.querySelector('#modalAuthPassword');
+    const loginBtn = overlay.querySelector('#modalAuthLogin');
+    const regBtn = overlay.querySelector('#modalAuthRegister');
+    setTimeout(() => emailInput.focus(), 50);
+    function close() { overlay.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'Enter') { e.preventDefault(); doLogin(); }
     }
+    document.addEventListener('keydown', onKey);
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
 
-    async function logout() {
-      showConfirm('退出登录', '确定退出当前账号吗？<br>本地数据不会删除。', async function(ok) {
-        if (!ok) return;
-        await supabaseClient.auth.signOut();
-        currentUser = null;
-        cloudReady = false;
-        updateAuthUI();
-      });
-    }
-
-    // ===== 云端同步 =====
-    function collectLocalData() {
-      const payload = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key.startsWith('bang_') && key !== LOCAL_CHANGE_KEY) payload[key] = localStorage.getItem(key);
-      }
-      return payload;
-    }
-
-    function applyCloudData(cloudData, serverUpdatedAt) {
-      Object.keys(cloudData).forEach(k => {
-        if (k.startsWith('bang_') && k !== LOCAL_CHANGE_KEY) localStorage.setItem(k, cloudData[k]);
-      });
-      const ts = serverUpdatedAt ? new Date(serverUpdatedAt).getTime() : Date.now();
-      setLocalChangeNow(ts);
-      cloudLastUpdatedAt = serverUpdatedAt || new Date(ts).toISOString();
-      setCloudStatus('已从云端同步', 'ok');
-      renderGlobalDatePicker();
-      refreshAllViews();
-    }
-
-    async function saveToCloud(options) {
-      const silent = options && options.silent;
-      if (!cloudReady || !supabaseClient || !currentUser) {
-        if (!silent) showAlert('未登录', '请先登录账号。');
-        return false;
-      }
-      const payload = collectLocalData();
-      if (Object.keys(payload).length === 0) {
-        if (!silent) showAlert('提示', '当前没有任何可保存的数据');
-        return false;
-      }
+    async function doLogin() {
+      const email = emailInput.value.trim();
+      const password = pwdInput.value;
+      if (!email || !password) { showAlert('提示', '请填写邮箱和密码'); return; }
       try {
-        setCloudStatus('保存中...', 'ok');
-        const nowIso = new Date().toISOString();
-        const { data: existing, error: qErr } = await supabaseClient
-          .from('bang_data').select('id').eq('user_id', currentUser.id).limit(1);
-        if (qErr) throw qErr;
-        if (existing && existing.length > 0) {
-          const { error } = await supabaseClient
-            .from('bang_data').update({ data: payload, updated_at: nowIso }).eq('id', existing[0].id);
-          if (error) throw error;
-        } else {
-          const { error } = await supabaseClient
-            .from('bang_data').insert({ user_id: currentUser.id, data: payload, updated_at: nowIso });
-          if (error) throw error;
-        }
-        let serverTs = nowIso;
-        try {
-          const { data: rows } = await supabaseClient
-            .from('bang_data').select('updated_at').eq('user_id', currentUser.id).limit(1);
-          if (rows && rows[0] && rows[0].updated_at) serverTs = rows[0].updated_at;
-        } catch(e) {}
-        const tsMs = new Date(serverTs).getTime();
-        setLocalChangeNow(tsMs);
-        cloudLastUpdatedAt = serverTs;
-        setCloudStatus('已保存到云端', 'ok');
-        if (!silent) showAlert('保存成功', '当前数据已保存到云端。');
-        return true;
-      } catch (err) {
-        console.error(err);
-        setCloudStatus('保存失败', 'error');
-        if (!silent) showAlert('保存失败', escapeHtml(err.message || String(err)));
-        return false;
-      }
-    }
-
-    // 登录/刷新自动对比：仅本地新时弹上传询问；云端新/一致/本地无时间戳静默用云端
-    async function pullFromCloud(silent) {
-      if (!cloudReady || !supabaseClient || !currentUser) return;
-      if (syncInProgress) return;
-      syncInProgress = true;
-      try {
-        setCloudStatus('正在对比云端数据...', 'ok');
-        const { data, error } = await supabaseClient
-          .from('bang_data').select('data, updated_at').eq('user_id', currentUser.id).limit(1);
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        if (!data || data.length === 0 || !data[0].data || Object.keys(data[0].data).length === 0) {
-          cloudLastUpdatedAt = null;
-          setCloudStatus('云端为空，可点「云端保存」上传', 'muted');
-          return;
-        }
-        const cloudData = data[0].data;
-        const cloudUpdatedAt = data[0].updated_at;
-        cloudLastUpdatedAt = cloudUpdatedAt;
-        const cloudTs = cloudUpdatedAt ? new Date(cloudUpdatedAt).getTime() : 0;
-        const localTs = getLocalChangeTs();
-
-        // 本地无时间戳 / 云端新 / 一致 → 静默用云端
-        if (localTs <= 0 || localTs <= cloudTs) {
-          applyCloudData(cloudData, cloudUpdatedAt);
-          return;
-        }
-
-        // 仅本地新 → 弹上传询问
-        showUploadPrompt({ localTs, cloudTs, cloudUpdatedAt, cloudData });
+        close();
+        showAlert('登录成功', '已登录，正在同步云端数据...');
       } catch (err) {
-        console.error(err);
-        setCloudStatus('云端同步失败', 'error');
-      } finally {
-        syncInProgress = false;
+        const msg = err.message || String(err);
+        if (msg.includes('Invalid login credentials')) showAlert('登录失败', '邮箱或密码错误，请检查后重试。');
+        else showAlert('登录失败', escapeHtml(msg));
       }
     }
-
-    // 本地新：询问是否上传到云端
-    function showUploadPrompt(ctx) {
-      const { localTs, cloudTs } = ctx;
-      const html = `本地最后修改：${formatTs(localTs)}<br>云端最后保存：${formatTs(cloudTs)}<br><br>本地比云端新，是否上传到云端？`;
-      showModal({
-        title: '本地数据有更新',
-        messageHtml: html,
-        showCancel: true,
-        forceChoose: false,
-        okText: '上传到云端',
-        cancelText: '取消',
-        onResult: function(result) {
-          if (result && result.confirmed) {
-            doUploadLocal();
-          } else {
-            setCloudStatus('未同步，下次登录会再次提示', 'warn');
-          }
-        }
-      }, null, '');
-    }
-
-    async function doUploadLocal() {
-      const ok = await saveToCloud({ silent: true });
-      if (ok) showAlert('上传成功', '本地数据已上传到云端。');
-      else {
-        setCloudStatus('上传失败，请重试', 'error');
-        showAlert('上传失败', '本地数据未能上传到云端，请稍后重试或点「云端保存」。');
-      }
-    }
-
-    // 手动云端读取：仅本地新时确认，其他直接读
-    async function handleManualLoad() {
-      if (!cloudReady || !currentUser) { showAlert('未登录', '请先登录账号。'); return; }
+    async function doRegister() {
+      const email = emailInput.value.trim();
+      const password = pwdInput.value;
+      if (!email || !password) { showAlert('提示', '请填写邮箱和密码'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert('提示', '邮箱格式不对，例如 xiaoming@example.com'); return; }
+      if (password.length < 6) { showAlert('提示', '密码至少 6 位'); return; }
       try {
-        const { data } = await supabaseClient
-          .from('bang_data').select('updated_at').eq('user_id', currentUser.id).limit(1);
-        const cloudTs = (data && data[0] && data[0].updated_at)
-          ? new Date(data[0].updated_at).getTime() : 0;
-        const localTs = getLocalChangeTs();
-        if (localTs > cloudTs && cloudTs > 0) {
-          confirmSecond({
-            title: '确认使用云端覆盖本地？',
-            line1: '当前本地数据较新',
-            line2: '覆盖后，本地数据将丢失，且不可恢复',
-            cancelText: '取消', okText: '仍用云端',
-            onOk: function() { loadFromCloud(false); }
-          });
-        } else {
-          loadFromCloud(false);
-        }
-      } catch (err) {
-        showAlert('读取失败', escapeHtml(err.message || String(err)));
-      }
-    }
-
-    // 二次确认（手动读取本地新时用）
-    function confirmSecond(opts) {
-      showModal({
-        title: opts.title,
-        messageHtml: `${opts.line1}<br>${opts.line2}`,
-        showCancel: true,
-        forceChoose: false,
-        okText: opts.okText || '确定',
-        cancelText: opts.cancelText || '取消',
-        onResult: function(result) {
-          if (result && result.confirmed) { if (opts.onOk) opts.onOk(); }
-          else setCloudStatus('未同步，下次登录会再次提示', 'warn');
-        }
-      }, null, '');
-    }
-
-    async function loadFromCloud(silent) {
-      if (!cloudReady || !supabaseClient || !currentUser) {
-        if (!silent) showAlert('未登录', '请先登录账号。');
-        return;
-      }
-      try {
-        setCloudStatus('读取中...', 'ok');
-        const { data, error } = await supabaseClient
-          .from('bang_data').select('data, updated_at').eq('user_id', currentUser.id).limit(1);
+        const { data, error } = await supabaseClient.auth.signUp({ email, password });
         if (error) throw error;
-        if (!data || data.length === 0 || !data[0].data) {
-          setCloudStatus('云端暂无数据', 'ok');
-          if (!silent) showAlert('提示', '云端还没有保存过数据。');
-          return;
-        }
-        const cloudData = data[0].data;
-        const cloudUpdatedAt = data[0].updated_at;
-        if (Object.keys(cloudData).length === 0) {
-          setCloudStatus('云端数据为空', 'ok');
-          if (!silent) showAlert('提示', '云端数据为空。');
-          return;
-        }
-        applyCloudData(cloudData, cloudUpdatedAt);
-        setCloudStatus('已从云端读取', 'ok');
-        if (!silent) {
-          showAlert('读取成功', '云端数据已写入本地，页面将刷新。', function() { location.reload(); });
-        }
+        close();
+        if (data.session) showAlert('注册成功', '已自动登录，正在同步云端数据...');
+        else showAlert('注册成功', '请使用刚才的邮箱和密码登录。');
       } catch (err) {
-        console.error(err);
-        setCloudStatus('读取失败', 'error');
-        if (!silent) showAlert('读取失败', escapeHtml(err.message || String(err)));
+        const msg = err.message || String(err);
+        if (msg.includes('already registered') || msg.includes('User already registered')) showAlert('注册失败', '该邮箱已经注册过了，请直接登录。');
+        else if (msg.includes('invalid format') || msg.includes('validate email')) showAlert('提示', '邮箱格式不对，例如 xiaoming@example.com');
+        else if (msg.includes('Password should be')) showAlert('提示', '密码太简单或太短，请至少 6 位。');
+        else showAlert('注册失败', escapeHtml(msg));
       }
     }
+    loginBtn.addEventListener('click', doLogin);
+    regBtn.addEventListener('click', doRegister);
+  }
 
-    function refreshAllViews() {
-      renderCheckin();
-      renderCalendar();
-      renderGlobalDatePicker();
-    }
+  async function logout() {
+    showConfirm('退出登录', '确定退出当前账号吗？<br>本地数据不会删除。', async function(ok) {
+      if (!ok) return;
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      cloudReady = false;
+      updateAuthUI();
+    });
+  }
 
-    // ===== 全局日期切换（统一控制四个模块） =====
-    const VIEW_DATE_KEY = 'bang_view_date';
-    const HISTORY_STORAGE_KEYS = {
-      power: 'bang_power_history',
-      youni: 'bang_youni_history',
-      coin: 'bang_coin_history',
-      play: 'bang_play_history'
-    };
+  // ===== 云端同步 =====
+  function collectLocalData() {
+    const payload = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('bang_') && key !== LOCAL_CHANGE_KEY) payload[key] = localStorage.getItem(key);
+    }
+    return payload;
+  }
 
-    function globalAvailDates() {
-      const set = new Set([todayStr()]);
-      Object.keys(HISTORY_STORAGE_KEYS).forEach(k => {
-        try {
-          const raw = localStorage.getItem(HISTORY_STORAGE_KEYS[k]);
-          if (raw) Object.keys(JSON.parse(raw)).forEach(d => set.add(d));
-        } catch(e) {}
-      });
-      return [...set].sort();
-    }
-    function isValidViewDate(d) {
-      return /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= todayStr();
-    }
-    function currentViewDate() {
-      const d = localStorage.getItem(VIEW_DATE_KEY);
-      return isValidViewDate(d) ? d : todayStr();
-    }
-    function hasSnapshotOn(d) {
-      return globalAvailDates().includes(d);
-    }
-    function renderGlobalDatePicker() {
-      const inp = document.getElementById('datePick');
-      const d = currentViewDate();
-      const today = todayStr();
-      if (inp) {
-        inp.max = today;
-        inp.value = d;
-      }
-      const next = document.getElementById('dateNextBtn');
-      if (next) next.disabled = d >= today;
-      updateDateHint();
-    }
-    function updateDateHint() {
-      const el = document.getElementById('dateHint');
-      if (!el) return;
-      const d = currentViewDate();
-      const missing = d !== todayStr() && !hasSnapshotOn(d);
-      el.style.display = missing ? '' : 'none';
-      el.textContent = missing ? `${d} 当天没有保存过快照（可能当天没有打开过页面），当前显示为空数据` : '';
-    }
-    function broadcastViewDate() {
-      renderCheckin();
-    }
-    function setViewDate(d) {
-      if (!isValidViewDate(d)) {
-        renderGlobalDatePicker();
-        return;
-      }
-      localStorage.setItem(VIEW_DATE_KEY, d);
-      renderGlobalDatePicker();
-      broadcastViewDate();
-    }
-    function shiftDateStr(d, dir) {
-      const parts = d.split('-').map(Number);
-      const dt = new Date(parts[0], parts[1] - 1, parts[2] + dir);
-      return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
-    }
-    function changeGlobalDate(dir) {
-      const next = shiftDateStr(currentViewDate(), dir);
-      if (next > todayStr() || next < '2020-01-01') return;
-      setViewDate(next);
-    }
-    function initGlobalDateSwitch() {
-      renderGlobalDatePicker();
-      const inp = document.getElementById('datePick');
-      if (inp) inp.addEventListener('change', function(){ setViewDate(this.value); });
-      const prev = document.getElementById('datePrevBtn');
-      const next = document.getElementById('dateNextBtn');
-      if (prev) prev.addEventListener('click', function(){ changeGlobalDate(-1); });
-      if (next) next.addEventListener('click', function(){ changeGlobalDate(1); });
-    }
+  function applyCloudData(cloudData, serverUpdatedAt) {
+    Object.keys(cloudData).forEach(k => {
+      if (k.startsWith('bang_') && k !== LOCAL_CHANGE_KEY) localStorage.setItem(k, cloudData[k]);
+    });
+    const ts = serverUpdatedAt ? new Date(serverUpdatedAt).getTime() : Date.now();
+    setLocalChangeNow(ts);
+    cloudLastUpdatedAt = serverUpdatedAt || new Date(ts).toISOString();
+    setCloudStatus('已从云端同步', 'ok');
+    renderGlobalDatePicker();
+    refreshAllViews();
+  }
 
-    // ===== 账号管理 =====
-    const ACCOUNTS_STORAGE_KEY = 'bang_global_accounts';
-    const STORAGE_PREFIX = 'bang_';
-
-    function loadGlobalAccounts() {
-      try {
-        const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
-        if (raw) {
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) {
-            return arr.filter(x => typeof x === 'string' && x.trim() !== '')
-                      .map(x => x.trim().replace(/\s+/g, ' '));
-          }
-        }
-      } catch(e) {}
-      return [];
+  async function saveToCloud(options) {
+    const silent = options && options.silent;
+    if (!cloudReady || !supabaseClient || !currentUser) {
+      if (!silent) showAlert('未登录', '请先登录账号。');
+      return false;
     }
-    function saveGlobalAccounts(arr) {
-      localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(arr));
-      setLocalChangeNow();
+    const payload = collectLocalData();
+    if (Object.keys(payload).length === 0) {
+      if (!silent) showAlert('提示', '当前没有任何可保存的数据');
+      return false;
     }
-    let globalAccounts = loadGlobalAccounts();
-
-    function parseNames(input) {
-      if (!input || typeof input !== 'string') return [];
-      const parts = input.split(/[,，\s]+/);
-      const seen = new Set();
-      const result = [];
-      parts.forEach(p => {
-        const name = p.trim().replace(/\s+/g, ' ');
-        if (name && !seen.has(name)) { seen.add(name); result.push(name); }
-      });
-      return result;
-    }
-
-    function broadcastAccountsChanged() {
-      setLocalChangeNow();
-      renderCheckin();
-    }
-
-    function updateGlobalCount() {
-      const el = document.getElementById('globalAccountCount');
-      if (el) el.textContent = globalAccounts.length;
-      renderAccountList();
-    }
-
-    function addGlobalAccounts(inputEl) {
-      const names = parseNames(inputEl.value);
-      if (names.length === 0) { inputEl.value = ''; return; }
-      const existing = new Set(globalAccounts);
-      const added = [], skipped = [];
-      names.forEach(name => {
-        if (existing.has(name)) skipped.push(name);
-        else { existing.add(name); globalAccounts.push(name); added.push(name); }
-      });
-      if (added.length) {
-        saveGlobalAccounts(globalAccounts);
-        updateGlobalCount();
-        broadcastAccountsChanged();
-      }
-      inputEl.value = '';
-      if (skipped.length) showAlert('账号已存在', `以下账号已存在，已跳过：<br>${skipped.map(escapeHtml).join('、')}`);
-    }
-
-    function clearGlobalAccounts() {
-      if (globalAccounts.length === 0) { showAlert('提示', '当前已经没有账号了'); return; }
-      showConfirm('清空账号', '确定要清空所有打榜账号吗？<br>各模块中对应的账号数据也会被移除，此操作不可撤销。', function(ok) {
-        if (!ok) return;
-        globalAccounts = [];
-        saveGlobalAccounts(globalAccounts);
-        updateGlobalCount();
-        broadcastAccountsChanged();
-      });
-    }
-
-    function initGlobalToolbar() {
-      updateGlobalCount();
-      const input = document.getElementById('globalNewAccount');
-      const addBtn = document.getElementById('globalAddBtn');
-      const clearBtn = document.getElementById('globalClearAccountsBtn');
-      addBtn.addEventListener('click', () => addGlobalAccounts(input));
-      input.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') { e.preventDefault(); addGlobalAccounts(this); }
-      });
-      input.addEventListener('blur', function() {
-        const el = this;
-        setTimeout(() => { if (el.value.trim()) addGlobalAccounts(el); }, 100);
-      });
-      clearBtn.addEventListener('click', clearGlobalAccounts);
-      document.getElementById('exportPngBtn').addEventListener('click', exportPageAsPng);
-
-    }
-
-    function initAuthBar() {
-      document.getElementById('authOpenBtn').addEventListener('click', showAuthModal);
-      document.getElementById('authLogoutBtn').addEventListener('click', logout);
-    }
-
-    function todayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    }
-
-
-    // ===== 统一打卡页引擎（按账号分组，替代四个 iframe 模块） =====
-    const YOUNI_PLATFORMS = ['q音', '酷狗', '酷我', '波点', '波点2'];
-    const POWER_SUBS = ['安卓', '苹果', '团建', '个人'];
-    const POWER_INTERVAL_MS = 4 * 60 * 60 * 1000;
-    const TEAM_SUB_COUNT = 3;
-    const COIN_SUBS = ['金币', '已兑换', '每日'];
-    const PLAY_PLATFORMS = ['q音', '酷狗', '酷我'];
-    const CK_KEYS = {
-      youni: { scores: 'bang_youni_scores', daily: 'bang_youni_daily', history: 'bang_youni_history', visible: 'bang_youni_visible' },
-      power: { records: 'bang_power_state', daily: 'bang_power_daily', history: 'bang_power_history', visible: 'bang_power_visible' },
-      coin: { scores: 'bang_coin_scores', daily: 'bang_coin_daily', history: 'bang_coin_history', visible: 'bang_coin_visible' },
-      play: { state: 'bang_play_state', history: 'bang_play_history', visible: 'bang_play_visible' }
-    };
-
-    function jread(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw == null) return fallback;
-        const v = JSON.parse(raw);
-        return (v === null || v === undefined) ? fallback : v;
-      } catch (e) { return fallback; }
-    }
-    function jwrite(key, v) {
-      if (Array.isArray(globalAccounts) && !globalAccounts.length) return;
-      localStorage.setItem(key, JSON.stringify(v));
-    }
-    function numOr0(v) { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
-
-    // --- 可见性（沿用原 bang_*_visible 键；全部取消时全显） ---
-    function visibleList(mod, labels) {
-      const obj = jread(CK_KEYS[mod].visible, {});
-      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return labels.slice();
-      return labels.filter(x => obj[x] !== false);
-    }
-    function toggleVisible(mod, labels, label) {
-      const obj = jread(CK_KEYS[mod].visible, {});
-      const list = visibleList(mod, labels);
-      const turnedOn = list.includes(label);
-      // 八项（积分 5 个分项 + 电力/金币/刷播 内个模块）至少保留一个，不做弹窗
-      const totalOn = list.length + ['power', 'coin', 'play'].filter(modOn).length;
-      if (turnedOn && totalOn <= 1) return;
-      obj[label] = turnedOn ? false : true;
-      jwrite(CK_KEYS[mod].visible, obj);
-      setLocalChangeNow();
-    }
-
-    // --- 状态读取（含每日重置） ---
-    function readYouniDailyPack(apply) {
-      let pack = jread(CK_KEYS.youni.daily, null);
-      if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
-      if (apply && pack.dailyDate !== todayStr()) {
-        pack = { daily: {}, dailyDate: todayStr() };
-        jwrite(CK_KEYS.youni.daily, pack);
-        setLocalChangeNow();
-      }
-      return pack;
-    }
-    function readCoinDailyPack(apply) {
-      let pack = jread(CK_KEYS.coin.daily, null);
-      if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
-      if (apply && pack.dailyDate !== todayStr()) {
-        pack = { daily: {}, dailyDate: todayStr() };
-        jwrite(CK_KEYS.coin.daily, pack);
-        setLocalChangeNow();
-      }
-      return pack;
-    }
-    function readPlayPack(apply) {
-      let pack = jread(CK_KEYS.play.state, null);
-      if (pack && typeof pack === 'object' && pack.data && typeof pack.data === 'object') {
-        /* 保持结构 */
-      } else if (pack && typeof pack === 'object') {
-        pack = { data: pack, dailyDate: todayStr() };
+    try {
+      setCloudStatus('保存中...', 'ok');
+      const nowIso = new Date().toISOString();
+      const { data: existing, error: qErr } = await supabaseClient
+        .from('bang_data').select('id').eq('user_id', currentUser.id).limit(1);
+      if (qErr) throw qErr;
+      if (existing && existing.length > 0) {
+        const { error } = await supabaseClient
+          .from('bang_data').update({ data: payload, updated_at: nowIso }).eq('id', existing[0].id);
+        if (error) throw error;
       } else {
-        pack = { data: {}, dailyDate: todayStr() };
+        const { error } = await supabaseClient
+          .from('bang_data').insert({ user_id: currentUser.id, data: payload, updated_at: nowIso });
+        if (error) throw error;
       }
-      if (apply && pack.dailyDate !== todayStr()) {
-        Object.keys(pack.data).forEach(a => { Object.keys(pack.data[a] || {}).forEach(p => { pack.data[a][p] = false; }); });
-        pack.dailyDate = todayStr();
-        jwrite(CK_KEYS.play.state, pack);
-        setLocalChangeNow();
+      let serverTs = nowIso;
+      try {
+        const { data: rows } = await supabaseClient
+          .from('bang_data').select('updated_at').eq('user_id', currentUser.id).limit(1);
+        if (rows && rows[0] && rows[0].updated_at) serverTs = rows[0].updated_at;
+      } catch(e) {}
+      const tsMs = new Date(serverTs).getTime();
+      setLocalChangeNow(tsMs);
+      cloudLastUpdatedAt = serverTs;
+      setCloudStatus('已保存到云端', 'ok');
+      if (!silent) showAlert('保存成功', '当前数据已保存到云端。');
+      return true;
+    } catch (err) {
+      console.error(err);
+      setCloudStatus('保存失败', 'error');
+      if (!silent) showAlert('保存失败', escapeHtml(err.message || String(err)));
+      return false;
+    }
+  }
+
+  async function pullFromCloud(silent) {
+    if (!cloudReady || !supabaseClient || !currentUser) return;
+    if (syncInProgress) return;
+    syncInProgress = true;
+    try {
+      setCloudStatus('正在对比云端数据...', 'ok');
+      const { data, error } = await supabaseClient
+        .from('bang_data').select('data, updated_at').eq('user_id', currentUser.id).limit(1);
+      if (error) throw error;
+      if (!data || data.length === 0 || !data[0].data || Object.keys(data[0].data).length === 0) {
+        cloudLastUpdatedAt = null;
+        setCloudStatus('云端为空，可点「云端保存」上传', 'muted');
+        return;
       }
-      return pack;
-    }
-    function readPowerDailyPack(apply) {
-      let pack = jread(CK_KEYS.power.daily, null);
-      if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
-      if (apply && pack.dailyDate !== todayStr()) {
-        pack = { daily: {}, dailyDate: todayStr() };
-        jwrite(CK_KEYS.power.daily, pack);
-        setLocalChangeNow();
+      const cloudData = data[0].data;
+      const cloudUpdatedAt = data[0].updated_at;
+      cloudLastUpdatedAt = cloudUpdatedAt;
+      const cloudTs = cloudUpdatedAt ? new Date(cloudUpdatedAt).getTime() : 0;
+      const localTs = getLocalChangeTs();
+
+      if (localTs <= 0 || localTs <= cloudTs) {
+        applyCloudData(cloudData, cloudUpdatedAt);
+        return;
       }
-      return pack;
-    }
 
-    // --- 电力：盲盒状态（4h 冷却，当天有效；沿用 power 逻辑） ---
-    function pad2(n) { return String(n).padStart(2, '0'); }
-    function isSameDayTs(ts) {
-      if (!ts) return false;
-      const d = new Date(ts), n = new Date();
-      return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+      showUploadPrompt({ localTs, cloudTs, cloudUpdatedAt, cloudData });
+    } catch (err) {
+      console.error(err);
+      setCloudStatus('云端同步失败', 'error');
+    } finally {
+      syncInProgress = false;
     }
-    function sharedStatus(r) {
-      if (!r || !r.done || !isSameDayTs(r.ts)) return { phase: 'idle', remaining: 0, nextTs: 0 };
-      const after4h = r.ts + POWER_INTERVAL_MS;
-      const d = new Date(r.ts);
-      const nextMidnight = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0).getTime();
-      const nextTs = Math.min(after4h, nextMidnight);
-      const remaining = nextTs - Date.now();
-      if (remaining <= 0) return { phase: 'ready', remaining: 0, nextTs };
-      return { phase: 'cooldown', remaining, nextTs };
-    }
-    function fmtCountdown(ms) {
-      if (ms <= 0) return '可做';
-      const m = Math.floor(ms / 60000);
-      if (m < 1) return '<1分';
-      const h = Math.floor(m / 60), mm = m % 60;
-      return h > 0 ? `${pad2(h)}:${pad2(mm)}` : `${mm}分`;
-    }
-    function visibleGroups() {
-      const g = jread('bang_power_groups', ['组1']);
-      return (Array.isArray(g) && g.length) ? g : ['组1'];
-    }
-    function powerCurrentGroup(groups) {
-      const raw = localStorage.getItem('bang_power_current_group');
-      return (raw && groups.includes(raw)) ? raw : groups[0];
-    }
-    function powerTeamSub() {
-      const n = parseInt(localStorage.getItem('bang_power_team_sub'), 10);
-      return (isNaN(n) || n < 0 || n >= TEAM_SUB_COUNT) ? 0 : n;
-    }
-    function addMonths3(dateStr) {
-      const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!m) return '';
-      const d = new Date(+m[1], +m[2] - 1, +m[3]);
-      const day = d.getDate();
-      const t = new Date(d.getFullYear(), d.getMonth() + 3, 1);
-      const last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
-      t.setDate(Math.min(day, last));
-      return `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`;
-    }
+  }
 
-    // --- 快照记录（结构沿用各模块 recordHistory，只为今天写入） ---
-    function recordSnapshots() {
-      if (!globalAccounts.length) return;
-      const today = todayStr();
-      const now = Date.now();
-      const ysc = jread(CK_KEYS.youni.scores, {});
-      const ydp = jread(CK_KEYS.youni.daily, { daily: {}, dailyDate: '' });
-      const yh = jread(CK_KEYS.youni.history, {});
-      yh[today] = { savedAt: now, data: JSON.parse(JSON.stringify(ysc)), daily: JSON.parse(JSON.stringify(ydp.daily || {})), dailyDate: today };
-      const csc = jread(CK_KEYS.coin.scores, {});
-      const cdp = jread(CK_KEYS.coin.daily, { daily: {}, dailyDate: '' });
-      const ch = jread(CK_KEYS.coin.history, {});
-      ch[today] = { savedAt: now, data: JSON.parse(JSON.stringify(csc)), daily: JSON.parse(JSON.stringify(cdp.daily || {})), dailyDate: today };
-      const pr = jread(CK_KEYS.power.records, {});
-      const pdp = jread(CK_KEYS.power.daily, { daily: {}, dailyDate: '' });
-      const stripped = JSON.parse(JSON.stringify(pr));
-      const groups = visibleGroups();
-      const ph = jread(CK_KEYS.power.history, {});
-      ph[today] = { savedAt: now, records: stripped, daily: JSON.parse(JSON.stringify(pdp.daily || {})), dailyDate: today, groups: groups.slice(), currentGroup: powerCurrentGroup(groups), currentTeamSub: powerTeamSub() };
-      const pp = readPlayPack(false);
-      const pl = jread(CK_KEYS.play.history, {});
-      pl[today] = { savedAt: now, data: JSON.parse(JSON.stringify(pp.data)), dailyDate: today };
-      ckTrims([yh, ch, ph, pl]);
-      jwrite(CK_KEYS.youni.history, yh);
-      jwrite(CK_KEYS.coin.history, ch);
-      jwrite(CK_KEYS.power.history, ph);
-      jwrite(CK_KEYS.play.history, pl);
-      setLocalChangeNow();
-      renderExpiryHint();
-    }
-    function ckTrims(objs) {
-      objs.forEach(o => {
-        const keys = Object.keys(o).sort();
-        while (keys.length > 90) { delete o[keys.shift()]; }
-      });
-    }
+  function showUploadPrompt(ctx) {
+    const { localTs, cloudTs } = ctx;
+    const html = `本地最后修改：${formatTs(localTs)}<br>云端最后保存：${formatTs(cloudTs)}<br><br>本地比云端新，是否上传到云端？`;
+    showModal({
+      title: '本地数据有更新',
+      messageHtml: html,
+      showCancel: true,
+      forceChoose: false,
+      okText: '上传到云端',
+      cancelText: '取消',
+      onResult: function(result) {
+        if (result && result.confirmed) {
+          doUploadLocal();
+        } else {
+          setCloudStatus('未同步，下次登录会再次提示', 'warn');
+        }
+      }
+    }, null, '');
+  }
 
-    // --- 渲染 ---
-    let ckTimers = null;
-    function renderCheckin() {
-      const isToday = currentViewDate() === todayStr();
-      const src = {};
-      src.youni = isToday
-        ? (() => { const p = readYouniDailyPack(true); return { data: jread(CK_KEYS.youni.scores, {}), daily: p.daily }; })()
-        : (jread(CK_KEYS.youni.history, {})[currentViewDate()] || null);
-      src.coin = isToday
-        ? (() => { const p = readCoinDailyPack(true); return { data: jread(CK_KEYS.coin.scores, {}), daily: p.daily }; })()
-        : (jread(CK_KEYS.coin.history, {})[currentViewDate()] || null);
-      src.power = isToday
-        ? (() => { const p = readPowerDailyPack(true); return { records: jread(CK_KEYS.power.records, {}), daily: p.daily, groups: visibleGroups(), currentGroup: powerCurrentGroup(visibleGroups()), currentTeamSub: powerTeamSub() }; })()
-        : (jread(CK_KEYS.power.history, {})[currentViewDate()] || null);
-      src.play = isToday
-        ? (() => { const p = readPlayPack(true); return { data: p.data }; })()
-        : (jread(CK_KEYS.play.history, {})[currentViewDate()] || null);
-      document.body.classList.toggle('history-view', !isToday);
-      renderStrip();
-      renderGroupedCards(src, !isToday);
-      renderExpiryHint();
+  async function doUploadLocal() {
+    const ok = await saveToCloud({ silent: true });
+    if (ok) showAlert('上传成功', '本地数据已上传到云端。');
+    else {
+      setCloudStatus('上传失败，请重试', 'error');
+      showAlert('上传失败', '本地数据未能上传到云端，请稍后重试或点「云端保存」。');
     }
+  }
 
-    function modOn(mod) {
-      const o = jread('bang_ck_mod_visible', {});
-      return !(o && o[mod] === false);
-    }
-    function renderStrip() {
-      const host = document.getElementById('modStrips');
-      if (!host) return;
-      const view = !isTodayView();
-      const ds = currentViewDate();
-      // ===== 数据源 =====
-      const yh = view ? (jread(CK_KEYS.youni.history, {})[ds] || null) : null;
-      const yData = yh ? (yh.data || {}) : jread(CK_KEYS.youni.scores, {});
-      const yDaily = yh ? (yh.daily || {}) : readYouniDailyPack(true).daily;
-      const chSnap = view ? (jread(CK_KEYS.coin.history, {})[ds] || null) : null;
-      const cData = chSnap ? (chSnap.data || {}) : jread(CK_KEYS.coin.scores, {});
-      const cDaily = chSnap ? (chSnap.daily || {}) : readCoinDailyPack(true).daily;
-      const ph = jread(CK_KEYS.power.history, {});
-      const pRecs = view ? ((ph[ds] || {}).records || {}) : jread(CK_KEYS.power.records, {});
-      const pDaily = view ? ((ph[ds] || {}).daily || {}) : readPowerDailyPack(true).daily;
-      const plData = view ? ((jread(CK_KEYS.play.history, {})[ds] || {}).data || {}) : readPlayPack(true).data;
-      const all = globalAccounts;
-      const n = all.length;
-      const yHas = view ? !!yh : n > 0;
-      const cHas = view ? !!chSnap : n > 0;
-      // ===== 汇总（历史页样式：总数据 / 目标 / 打卡） =====
-      let scoreSum = 0;
-      all.forEach(a => { YOUNI_PLATFORMS.forEach(p => { scoreSum += numOr0((yData[a] || {})[p]); }); });
-      let coinSum = 0;
-      all.forEach(a => { coinSum += numOr0((cData[a] || {}).coin); });
-      let powerSum = 0;
-      all.forEach(a => {
-        const rec = pRecs[a] || {};
-        Object.keys(rec.groups || {}).forEach(g => {
-          const grp = rec.groups[g] || {};
-          const tp = Array.isArray(grp.teamPowers) ? grp.teamPowers : [];
-          for (let i = 0; i < TEAM_SUB_COUNT; i++) powerSum += numOr0(tp[i]);
-          powerSum += numOr0(grp.personalPower);
+  async function handleManualLoad() {
+    if (!cloudReady || !currentUser) { showAlert('未登录', '请先登录账号。'); return; }
+    try {
+      const { data } = await supabaseClient
+        .from('bang_data').select('updated_at').eq('user_id', currentUser.id).limit(1);
+      const cloudTs = (data && data[0] && data[0].updated_at)
+        ? new Date(data[0].updated_at).getTime() : 0;
+      const localTs = getLocalChangeTs();
+      if (localTs > cloudTs && cloudTs > 0) {
+        confirmSecond({
+          title: '确认使用云端覆盖本地？',
+          line1: '当前本地数据较新',
+          line2: '覆盖后，本地数据将丢失，且不可恢复',
+          cancelText: '取消', okText: '仍用云端',
+          onOk: function() { loadFromCloud(false); }
         });
-      });
-      let yTarget = 0;
-      all.forEach(a => { YOUNI_PLATFORMS.forEach(p => { if (numOr0((yData[a] || {})[p]) >= 200) yTarget++; }); });
-      const yTargetN = n * YOUNI_PLATFORMS.length;
-      let cTarget = 0;
-      all.forEach(a => { if (numOr0((cData[a] || {}).coin) >= 16) cTarget++; });
-      const yDone = all.reduce((s2, a) => s2 + YOUNI_PLATFORMS.filter(p => (yDaily[a] || {})[p]).length, 0);
-      const cDone = all.reduce((s2, a) => s2 + (cDaily[a] ? 1 : 0), 0);
-      const pwDone = all.reduce((s2, a) => s2 + (((pDaily[a] || {}).安卓 ? 1 : 0) + ((pDaily[a] || {}).苹果 ? 1 : 0)), 0);
-      const plDone = all.reduce((s2, a) => s2 + PLAY_PLATFORMS.filter(p => (plData[a] || {})[p]).length, 0);
-      const v = val => val === null ? '—' : val;
-      const summary = `<div class="day-stats">
-        <div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
-          <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(yHas === false ? null : scoreSum.toLocaleString())}</div></div>
-          <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(cHas === false ? null : coinSum.toLocaleString() + 'w')}</div></div>
-          <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(n === 0 ? null : powerSum.toLocaleString())}</div></div>
-        </div></div>
-        <div class="ds-section"><div class="ds-sub">目标</div><div class="ds-total">
-          <div class="dt-item"><div class="dt-name">积分（≥200）</div><div class="dt-val">${v(yHas === false ? null : `${yTarget} / ${yTargetN}`)}</div></div>
-          <div class="dt-item"><div class="dt-name">金币（≥16w）</div><div class="dt-val">${v(cHas === false ? null : `${cTarget} / ${n}`)}</div></div>
-        </div></div>
-        <div class="ds-section"><div class="ds-sub">打卡</div><div class="ds-total ds-cross2">
-          <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(yHas === false ? null : `${yDone} / ${yTargetN}`)}</div></div>
-          <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(cHas === false ? null : `${cDone} / ${n}`)}</div></div>
-          <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(n === 0 ? null : `${pwDone} / ${n * 2}`)}</div></div>
-          <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${v(n === 0 ? null : `${plDone} / ${n * PLAY_PLATFORMS.length}`)}</div></div>
-        </div></div>
-      </div>`;
-      // ===== 模块条：一行四模块开关（积分统一一个按钮） =====
-      const blocks = `<div class="g-strip" data-strip="switches">
-        <span class="g-pills">
-          ${['youni', 'power', 'coin', 'play'].map(m => {
-            const label = m === 'youni' ? '积分' : m === 'power' ? '电力' : m === 'coin' ? '金币' : '刷播';
-            return `<div class="filter-item ${modOn(m) ? 'on' : ''}" data-modoff="${m}" title="点击切换整个「${label}」的显示/隐藏"><span class="filter-name">${label}</span>${modOn(m) ? '<span class="filter-check">✓</span>' : ''}</div>`;
-          }).join('')}
-        </span>
-      </div>`;
-      host.innerHTML = summary + `<div class="strip-card">${blocks}</div>`;
-      host.querySelectorAll('button.g-toolbtn').forEach(b => {
-        b.addEventListener('click', function(){ stripAction(this.dataset.act, this.dataset.mod); });
-      });
+      } else {
+        loadFromCloud(false);
+      }
+    } catch (err) {
+      showAlert('读取失败', escapeHtml(err.message || String(err)));
     }
-    function isTodayView() { return currentViewDate() === todayStr(); }
+  }
 
-    function renderGroupedCards(src, view) {
-      const host = document.getElementById('groupedCards');
-      if (!host) return;
-      const dis = view ? 'disabled' : '';
-      const disCls = view ? ' disabled' : '';
-      if (!globalAccounts.length) { host.innerHTML = `<div class="card-empty">当前无账号，请在「我的」页添加打榜账号</div>`; return; }
-      const y = src.youni;
-      const yData = (y && y.data) || {}, yDaily = (y && y.daily) || {};
-      const yShown = YOUNI_PLATFORMS; // 始终全部显示五个积分分项
-      const pwAll = src.power;
-      const pRecs = (pwAll && pwAll.records) || {};
-      const pDaily = (pwAll && pwAll.daily) || {};
-      const cgroup = '组1';
-      const teamSub = Math.min(parseInt(pwAll && pwAll.currentTeamSub, 10) || 0, TEAM_SUB_COUNT - 1) || 0;
-      const pwShown = visibleList('power', POWER_SUBS);
-      const c = src.coin;
-      const cData = (c && c.data) || {}, cDaily = (c && c.daily) || {};
-      const cShown = visibleList('coin', COIN_SUBS);
-      const pl = src.play;
-      const plData = (pl && pl.data) || {};
-      const plShown = visibleList('play', PLAY_PLATFORMS);
-      const showYouni = modOn('youni'), showPower = modOn('power'), showCoin = modOn('coin'), showPlay = modOn('play');
-      let html = '';
-      globalAccounts.forEach((a, idx) => {
-        html += `<div class="acct-card" data-acc="${escapeHtml(a)}">
-          <div class="card-head"><span class="account-text">${idx + 1}. ${escapeHtml(a)}</span></div>`;
+  function confirmSecond(opts) {
+    showModal({
+      title: opts.title,
+      messageHtml: `${opts.line1}<br>${opts.line2}`,
+      showCancel: true,
+      forceChoose: false,
+      okText: opts.okText || '确定',
+      cancelText: opts.cancelText || '取消',
+      onResult: function(result) {
+        if (result && result.confirmed) { if (opts.onOk) opts.onOk(); }
+        else setCloudStatus('未同步，下次登录会再次提示', 'warn');
+      }
+    }, null, '');
+  }
 
-        // ===== 由你积分（由积分模块总开关控制，五个分项全显） =====
-        if (showYouni) {
-        html += `<div class="g-usec"><div class="usec-name">积分（≥200）</div><div class="u-grid cols5">`;
+  async function loadFromCloud(silent) {
+    if (!cloudReady || !supabaseClient || !currentUser) {
+      if (!silent) showAlert('未登录', '请先登录账号。');
+      return;
+    }
+    try {
+      setCloudStatus('读取中...', 'ok');
+      const { data, error } = await supabaseClient
+        .from('bang_data').select('data, updated_at').eq('user_id', currentUser.id).limit(1);
+      if (error) throw error;
+      if (!data || data.length === 0 || !data[0].data) {
+        setCloudStatus('云端暂无数据', 'ok');
+        if (!silent) showAlert('提示', '云端还没有保存过数据。');
+        return;
+      }
+      const cloudData = data[0].data;
+      const cloudUpdatedAt = data[0].updated_at;
+      if (Object.keys(cloudData).length === 0) {
+        setCloudStatus('云端数据为空', 'ok');
+        if (!silent) showAlert('提示', '云端数据为空。');
+        return;
+      }
+      applyCloudData(cloudData, cloudUpdatedAt);
+      setCloudStatus('已从云端读取', 'ok');
+      if (!silent) {
+        showAlert('读取成功', '云端数据已写入本地，页面将刷新。', function() { location.reload(); });
+      }
+    } catch (err) {
+      console.error(err);
+      setCloudStatus('读取失败', 'error');
+      if (!silent) showAlert('读取失败', escapeHtml(err.message || String(err)));
+    }
+  }
+
+  function refreshAllViews() {
+    renderCheckin();
+    renderCalendar();
+    renderGlobalDatePicker();
+  }
+
+  // ===== 全局日期切换 =====
+  const VIEW_DATE_KEY = 'bang_view_date';
+  const HISTORY_STORAGE_KEYS = {
+    power: 'bang_power_history',
+    youni: 'bang_youni_history',
+    coin: 'bang_coin_history',
+    play: 'bang_play_history'
+  };
+
+  function globalAvailDates() {
+    const set = new Set([todayStr()]);
+    Object.keys(HISTORY_STORAGE_KEYS).forEach(k => {
+      try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEYS[k]);
+        if (raw) Object.keys(JSON.parse(raw)).forEach(d => set.add(d));
+      } catch(e) {}
+    });
+    return [...set].sort();
+  }
+  function isValidViewDate(d) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= todayStr();
+  }
+  function currentViewDate() {
+    const d = localStorage.getItem(VIEW_DATE_KEY);
+    return isValidViewDate(d) ? d : todayStr();
+  }
+  function hasSnapshotOn(d) {
+    return globalAvailDates().includes(d);
+  }
+  function renderGlobalDatePicker() {
+    const inp = document.getElementById('datePick');
+    const d = currentViewDate();
+    const today = todayStr();
+    if (inp) {
+      inp.max = today;
+      inp.value = d;
+    }
+    const next = document.getElementById('dateNextBtn');
+    if (next) next.disabled = d >= today;
+    updateDateHint();
+  }
+  function updateDateHint() {
+    const el = document.getElementById('dateHint');
+    if (!el) return;
+    const d = currentViewDate();
+    const missing = d !== todayStr() && !hasSnapshotOn(d);
+    el.style.display = missing ? '' : 'none';
+    el.textContent = missing ? `当天无打卡记录，当前显示为空` : '';
+  }
+  function broadcastViewDate() {
+    renderCheckin();
+  }
+  function setViewDate(d) {
+    if (!isValidViewDate(d)) {
+      renderGlobalDatePicker();
+      return;
+    }
+    localStorage.setItem(VIEW_DATE_KEY, d);
+    renderGlobalDatePicker();
+    broadcastViewDate();
+  }
+  function shiftDateStr(d, dir) {
+    const parts = d.split('-').map(Number);
+    const dt = new Date(parts[0], parts[1] - 1, parts[2] + dir);
+    return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  }
+  function changeGlobalDate(dir) {
+    const next = shiftDateStr(currentViewDate(), dir);
+    if (next > todayStr() || next < '2020-01-01') return;
+    setViewDate(next);
+  }
+  function initGlobalDateSwitch() {
+    renderGlobalDatePicker();
+    const inp = document.getElementById('datePick');
+    if (inp) inp.addEventListener('change', function(){ setViewDate(this.value); });
+    const prev = document.getElementById('datePrevBtn');
+    const next = document.getElementById('dateNextBtn');
+    if (prev) prev.addEventListener('click', function(){ changeGlobalDate(-1); });
+    if (next) next.addEventListener('click', function(){ changeGlobalDate(1); });
+  }
+
+  // ===== 账号管理 =====
+  const ACCOUNTS_STORAGE_KEY = 'bang_global_accounts';
+  const STORAGE_PREFIX = 'bang_';
+
+  function loadGlobalAccounts() {
+    try {
+      const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          return arr.filter(x => typeof x === 'string' && x.trim() !== '')
+                    .map(x => x.trim().replace(/\s+/g, ' '));
+        }
+      }
+    } catch(e) {}
+    return [];
+  }
+  function saveGlobalAccounts(arr) {
+    localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(arr));
+    setLocalChangeNow();
+  }
+  let globalAccounts = loadGlobalAccounts();
+
+  function parseNames(input) {
+    if (!input || typeof input !== 'string') return [];
+    const parts = input.split(/[,，\s]+/);
+    const seen = new Set();
+    const result = [];
+    parts.forEach(p => {
+      const name = p.trim().replace(/\s+/g, ' ');
+      if (name && !seen.has(name)) { seen.add(name); result.push(name); }
+    });
+    return result;
+  }
+
+  function broadcastAccountsChanged() {
+    setLocalChangeNow();
+    renderCheckin();
+  }
+
+  function updateGlobalCount() {
+    const el = document.getElementById('globalAccountCount');
+    if (el) el.textContent = globalAccounts.length;
+    renderAccountList();
+  }
+
+  function addGlobalAccounts(inputEl) {
+    const names = parseNames(inputEl.value);
+    if (names.length === 0) { inputEl.value = ''; return; }
+    const existing = new Set(globalAccounts);
+    const added = [], skipped = [];
+    names.forEach(name => {
+      if (existing.has(name)) skipped.push(name);
+      else { existing.add(name); globalAccounts.push(name); added.push(name); }
+    });
+    if (added.length) {
+      saveGlobalAccounts(globalAccounts);
+      updateGlobalCount();
+      broadcastAccountsChanged();
+    }
+    inputEl.value = '';
+    if (skipped.length) showAlert('账号已存在', `以下账号已存在，已跳过：<br>${skipped.map(escapeHtml).join('、')}`);
+  }
+
+  function clearGlobalAccounts() {
+    if (globalAccounts.length === 0) { showAlert('提示', '当前已经没有账号了'); return; }
+    showConfirm('清空账号', '确定要清空所有打榜账号吗？<br>各模块中对应的账号数据也会被移除，此操作不可撤销。', function(ok) {
+      if (!ok) return;
+      globalAccounts = [];
+      saveGlobalAccounts(globalAccounts);
+      updateGlobalCount();
+      broadcastAccountsChanged();
+    });
+  }
+
+  function initGlobalToolbar() {
+    updateGlobalCount();
+    const input = document.getElementById('globalNewAccount');
+    const addBtn = document.getElementById('globalAddBtn');
+    const clearBtn = document.getElementById('globalClearAccountsBtn');
+    addBtn.addEventListener('click', () => addGlobalAccounts(input));
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); addGlobalAccounts(this); }
+    });
+    input.addEventListener('blur', function() {
+      const el = this;
+      setTimeout(() => { if (el.value.trim()) addGlobalAccounts(el); }, 100);
+    });
+    clearBtn.addEventListener('click', clearGlobalAccounts);
+    document.getElementById('exportPngBtn').addEventListener('click', exportPageAsPng);
+  }
+
+  function initAuthBar() {
+    document.getElementById('authOpenBtn').addEventListener('click', showAuthModal);
+    document.getElementById('authLogoutBtn').addEventListener('click', logout);
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  // ===== 统一打卡页引擎 =====
+  const YOUNI_PLATFORMS = ['q音', '酷狗', '酷我', '波点', '波点2'];
+  const POWER_SUBS = ['安卓', '苹果', '团建', '个人'];
+  const POWER_INTERVAL_MS = 4 * 60 * 60 * 1000;
+  const TEAM_SUB_COUNT = 3;
+  const COIN_SUBS = ['金币', '已兑换'];
+  const PLAY_PLATFORMS = ['q音', '酷狗', '酷我'];
+  const CK_KEYS = {
+    youni: { scores: 'bang_youni_scores', daily: 'bang_youni_daily', history: 'bang_youni_history', visible: 'bang_youni_visible' },
+    power: { records: 'bang_power_state', daily: 'bang_power_daily', history: 'bang_power_history', visible: 'bang_power_visible' },
+    coin: { scores: 'bang_coin_scores', daily: 'bang_coin_daily', history: 'bang_coin_history', visible: 'bang_coin_visible' },
+    play: { state: 'bang_play_state', history: 'bang_play_history', visible: 'bang_play_visible' }
+  };
+
+  function jread(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw == null) return fallback;
+      const v = JSON.parse(raw);
+      return (v === null || v === undefined) ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function jwrite(key, v) {
+    if (Array.isArray(globalAccounts) && !globalAccounts.length) return;
+    localStorage.setItem(key, JSON.stringify(v));
+  }
+  function numOr0(v) { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
+
+  function visibleList(mod, labels) {
+    const obj = jread(CK_KEYS[mod].visible, {});
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return labels.slice();
+    return labels.filter(x => obj[x] !== false);
+  }
+  function toggleVisible(mod, labels, label) {
+    const obj = jread(CK_KEYS[mod].visible, {});
+    const list = visibleList(mod, labels);
+    const turnedOn = list.includes(label);
+    const totalOn = list.length + ['power', 'coin', 'play'].filter(modOn).length;
+    if (turnedOn && totalOn <= 1) return;
+    obj[label] = turnedOn ? false : true;
+    jwrite(CK_KEYS[mod].visible, obj);
+    setLocalChangeNow();
+  }
+
+  function readYouniDailyPack(apply) {
+    let pack = jread(CK_KEYS.youni.daily, null);
+    if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
+    if (apply && pack.dailyDate !== todayStr()) {
+      pack = { daily: {}, dailyDate: todayStr() };
+      jwrite(CK_KEYS.youni.daily, pack);
+      setLocalChangeNow();
+    }
+    return pack;
+  }
+  function readCoinDailyPack(apply) {
+    let pack = jread(CK_KEYS.coin.daily, null);
+    if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
+    if (apply && pack.dailyDate !== todayStr()) {
+      pack = { daily: {}, dailyDate: todayStr() };
+      jwrite(CK_KEYS.coin.daily, pack);
+      setLocalChangeNow();
+    }
+    return pack;
+  }
+  function readPlayPack(apply) {
+    let pack = jread(CK_KEYS.play.state, null);
+    if (pack && typeof pack === 'object' && pack.data && typeof pack.data === 'object') {
+    } else if (pack && typeof pack === 'object') {
+      pack = { data: pack, dailyDate: todayStr() };
+    } else {
+      pack = { data: {}, dailyDate: todayStr() };
+    }
+    if (apply && pack.dailyDate !== todayStr()) {
+      Object.keys(pack.data).forEach(a => { Object.keys(pack.data[a] || {}).forEach(p => { pack.data[a][p] = false; }); });
+      pack.dailyDate = todayStr();
+      jwrite(CK_KEYS.play.state, pack);
+      setLocalChangeNow();
+    }
+    return pack;
+  }
+  function readPowerDailyPack(apply) {
+    let pack = jread(CK_KEYS.power.daily, null);
+    if (!pack || typeof pack !== 'object' || !pack.daily || typeof pack.daily !== 'object') pack = { daily: {}, dailyDate: '' };
+    if (apply && pack.dailyDate !== todayStr()) {
+      pack = { daily: {}, dailyDate: todayStr() };
+      jwrite(CK_KEYS.power.daily, pack);
+      setLocalChangeNow();
+    }
+    return pack;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function isSameDayTs(ts) {
+    if (!ts) return false;
+    const d = new Date(ts), n = new Date();
+    return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+  }
+  function sharedStatus(r) {
+    if (!r || !r.done || !isSameDayTs(r.ts)) return { phase: 'idle', remaining: 0, nextTs: 0 };
+    const after4h = r.ts + POWER_INTERVAL_MS;
+    const d = new Date(r.ts);
+    const nextMidnight = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0).getTime();
+    const nextTs = Math.min(after4h, nextMidnight);
+    const remaining = nextTs - Date.now();
+    if (remaining <= 0) return { phase: 'ready', remaining: 0, nextTs };
+    return { phase: 'cooldown', remaining, nextTs };
+  }
+  function fmtCountdown(ms) {
+    if (ms <= 0) return '可做';
+    const m = Math.floor(ms / 60000);
+    if (m < 1) return '<1分';
+    const h = Math.floor(m / 60), mm = m % 60;
+    return h > 0 ? `${pad2(h)}:${pad2(mm)}` : `${mm}分`;
+  }
+  function visibleGroups() {
+    const g = jread('bang_power_groups', ['组1']);
+    return (Array.isArray(g) && g.length) ? g : ['组1'];
+  }
+  function powerCurrentGroup(groups) {
+    const raw = localStorage.getItem('bang_power_current_group');
+    return (raw && groups.includes(raw)) ? raw : groups[0];
+  }
+  function powerTeamSub() {
+    const n = parseInt(localStorage.getItem('bang_power_team_sub'), 10);
+    return (isNaN(n) || n < 0 || n >= TEAM_SUB_COUNT) ? 0 : n;
+  }
+  function addMonths3(dateStr) {
+    const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return '';
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    const day = d.getDate();
+    const t = new Date(d.getFullYear(), d.getMonth() + 3, 1);
+    const last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    t.setDate(Math.min(day, last));
+    return `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`;
+  }
+
+  function recordSnapshots() {
+    if (!globalAccounts.length) return;
+    const today = todayStr();
+    const now = Date.now();
+    const ysc = jread(CK_KEYS.youni.scores, {});
+    const ydp = jread(CK_KEYS.youni.daily, { daily: {}, dailyDate: '' });
+    const yh = jread(CK_KEYS.youni.history, {});
+    yh[today] = { savedAt: now, data: JSON.parse(JSON.stringify(ysc)), daily: JSON.parse(JSON.stringify(ydp.daily || {})), dailyDate: today };
+    const csc = jread(CK_KEYS.coin.scores, {});
+    const cdp = jread(CK_KEYS.coin.daily, { daily: {}, dailyDate: '' });
+    const ch = jread(CK_KEYS.coin.history, {});
+    ch[today] = { savedAt: now, data: JSON.parse(JSON.stringify(csc)), daily: JSON.parse(JSON.stringify(cdp.daily || {})), dailyDate: today };
+    const pr = jread(CK_KEYS.power.records, {});
+    const pdp = jread(CK_KEYS.power.daily, { daily: {}, dailyDate: '' });
+    const stripped = JSON.parse(JSON.stringify(pr));
+    const groups = visibleGroups();
+    const ph = jread(CK_KEYS.power.history, {});
+    ph[today] = { savedAt: now, records: stripped, daily: JSON.parse(JSON.stringify(pdp.daily || {})), dailyDate: today, groups: groups.slice(), currentGroup: powerCurrentGroup(groups), currentTeamSub: powerTeamSub() };
+    const pp = readPlayPack(false);
+    const pl = jread(CK_KEYS.play.history, {});
+    pl[today] = { savedAt: now, data: JSON.parse(JSON.stringify(pp.data)), dailyDate: today };
+    ckTrims([yh, ch, ph, pl]);
+    jwrite(CK_KEYS.youni.history, yh);
+    jwrite(CK_KEYS.coin.history, ch);
+    jwrite(CK_KEYS.power.history, ph);
+    jwrite(CK_KEYS.play.history, pl);
+    setLocalChangeNow();
+    renderExpiryHint();
+  }
+  function ckTrims(objs) {
+    objs.forEach(o => {
+      const keys = Object.keys(o).sort();
+      while (keys.length > 90) { delete o[keys.shift()]; }
+    });
+  }
+
+  let ckTimers = null;
+  function renderCheckin() {
+    const isToday = currentViewDate() === todayStr();
+    document.body.classList.toggle('history-view', !isToday);
+    const src = {};
+    src.youni = isToday
+      ? (() => { const p = readYouniDailyPack(true); return { data: jread(CK_KEYS.youni.scores, {}), daily: p.daily }; })()
+      : (jread(CK_KEYS.youni.history, {})[currentViewDate()] || null);
+    src.coin = isToday
+      ? (() => { const p = readCoinDailyPack(true); return { data: jread(CK_KEYS.coin.scores, {}), daily: p.daily }; })()
+      : (jread(CK_KEYS.coin.history, {})[currentViewDate()] || null);
+    src.power = isToday
+      ? (() => { const p = readPowerDailyPack(true); return { records: jread(CK_KEYS.power.records, {}), daily: p.daily, groups: visibleGroups(), currentGroup: powerCurrentGroup(visibleGroups()), currentTeamSub: powerTeamSub() }; })()
+      : (jread(CK_KEYS.power.history, {})[currentViewDate()] || null);
+    src.play = isToday
+      ? (() => { const p = readPlayPack(true); return { data: p.data }; })()
+      : (jread(CK_KEYS.play.history, {})[currentViewDate()] || null);
+    renderStrip();
+    renderGroupedCards(src, !isToday);
+    renderExpiryHint();
+    document.body.classList.toggle('history-view', !isToday);
+  }
+
+  function modOn(mod) {
+    const o = jread('bang_ck_mod_visible', {});
+    return !(o && o[mod] === false);
+  }
+  function renderStrip() {
+    const host = document.getElementById('modStrips');
+    if (!host) return;
+    const view = !isTodayView();
+    const ds = currentViewDate();
+    const yh = view ? (jread(CK_KEYS.youni.history, {})[ds] || null) : null;
+    const yData = yh ? (yh.data || {}) : jread(CK_KEYS.youni.scores, {});
+    const yDaily = yh ? (yh.daily || {}) : readYouniDailyPack(true).daily;
+    const chSnap = view ? (jread(CK_KEYS.coin.history, {})[ds] || null) : null;
+    const cData = chSnap ? (chSnap.data || {}) : jread(CK_KEYS.coin.scores, {});
+    const cDaily = chSnap ? (chSnap.daily || {}) : readCoinDailyPack(true).daily;
+    const ph = jread(CK_KEYS.power.history, {});
+    const pRecs = view ? ((ph[ds] || {}).records || {}) : jread(CK_KEYS.power.records, {});
+    const pDaily = view ? ((ph[ds] || {}).daily || {}) : readPowerDailyPack(true).daily;
+    const plData = view ? ((jread(CK_KEYS.play.history, {})[ds] || {}).data || {}) : readPlayPack(true).data;
+    const all = globalAccounts;
+    const n = all.length;
+    const yHas = view ? !!yh : n > 0;
+    const cHas = view ? !!chSnap : n > 0;
+    let scoreSum = 0;
+    all.forEach(a => { YOUNI_PLATFORMS.forEach(p => { scoreSum += numOr0((yData[a] || {})[p]); }); });
+    let coinSum = 0;
+    all.forEach(a => { coinSum += numOr0((cData[a] || {}).coin); });
+    let powerSum = 0;
+    all.forEach(a => {
+      const rec = pRecs[a] || {};
+      Object.keys(rec.groups || {}).forEach(g => {
+        const grp = rec.groups[g] || {};
+        const tp = Array.isArray(grp.teamPowers) ? grp.teamPowers : [];
+        for (let i = 0; i < TEAM_SUB_COUNT; i++) powerSum += numOr0(tp[i]);
+        powerSum += numOr0(grp.personalPower);
+      });
+    });
+    let yTarget = 0;
+    all.forEach(a => { YOUNI_PLATFORMS.forEach(p => { if (numOr0((yData[a] || {})[p]) >= 200) yTarget++; }); });
+    const yTargetN = n * YOUNI_PLATFORMS.length;
+    let cTarget = 0;
+    all.forEach(a => { if (numOr0((cData[a] || {}).coin) >= 16) cTarget++; });
+    const yDone = all.reduce((s2, a) => s2 + YOUNI_PLATFORMS.filter(p => (yDaily[a] || {})[p]).length, 0);
+    const cDone = all.reduce((s2, a) => s2 + (cDaily[a] ? 1 : 0), 0);
+    const pwDone = all.reduce((s2, a) => s2 + (((pDaily[a] || {}).安卓 ? 1 : 0) + ((pDaily[a] || {}).苹果 ? 1 : 0)), 0);
+    const plDone = all.reduce((s2, a) => s2 + PLAY_PLATFORMS.filter(p => (plData[a] || {})[p]).length, 0);
+    const v = val => val === null ? '—' : val;
+    const summary = `<div class="day-stats">
+      <div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
+        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(yHas === false ? null : scoreSum.toLocaleString())}</div></div>
+        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(cHas === false ? null : coinSum.toLocaleString() + 'w')}</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(n === 0 ? null : powerSum.toLocaleString())}</div></div>
+      </div></div>
+      <div class="ds-section"><div class="ds-sub">目标</div><div class="ds-total">
+        <div class="dt-item"><div class="dt-name">积分（≥200）</div><div class="dt-val">${v(yHas === false ? null : `${yTarget} / ${yTargetN}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">金币（≥16w）</div><div class="dt-val">${v(cHas === false ? null : `${cTarget} / ${n}`)}</div></div>
+      </div></div>
+      <div class="ds-section"><div class="ds-sub">打卡</div><div class="ds-total ds-cross2">
+        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(yHas === false ? null : `${yDone} / ${yTargetN}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(cHas === false ? null : `${cDone} / ${n}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(n === 0 ? null : `${pwDone} / ${n * 2}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${v(n === 0 ? null : `${plDone} / ${n * PLAY_PLATFORMS.length}`)}</div></div>
+      </div></div>
+    </div>`;
+    const blocks = `<div class="g-strip" data-strip="switches">
+      <span class="g-pills">
+        ${['youni', 'coin', 'power', 'play'].map(m => {
+          const label = m === 'youni' ? '积分' : m === 'coin' ? '金币' : m === 'power' ? '电力' : '刷播';
+          return `<div class="filter-item ${modOn(m) ? 'on' : ''}" data-modoff="${m}" title="点击切换整个「${label}」的显示/隐藏"><span class="filter-name">${label}</span>${modOn(m) ? '<span class="filter-check">✓</span>' : ''}</div>`;
+        }).join('')}
+      </span>
+    </div>`;
+    host.innerHTML = summary + `<div class="strip-card">${blocks}</div>`;
+    host.querySelectorAll('button.g-toolbtn').forEach(b => {
+      b.addEventListener('click', function(){ stripAction(this.dataset.act, this.dataset.mod); });
+    });
+  }
+  function isTodayView() { return currentViewDate() === todayStr(); }
+
+  function renderGroupedCards(src, view) {
+    const host = document.getElementById('groupedCards');
+    if (!host) return;
+    const dis = view ? 'disabled' : '';
+    const disCls = view ? ' disabled' : '';
+    if (!globalAccounts.length) { host.innerHTML = `<div class="card-empty">当前无账号，请在「我的」页添加打榜账号</div>`; return; }
+    const y = src.youni;
+    const yData = (y && y.data) || {}, yDaily = (y && y.daily) || {};
+    const yShown = YOUNI_PLATFORMS;
+    const pwAll = src.power;
+    const pRecs = (pwAll && pwAll.records) || {};
+    const pDaily = (pwAll && pwAll.daily) || {};
+    const cgroup = '组1';
+    const teamSub = Math.min(parseInt(pwAll && pwAll.currentTeamSub, 10) || 0, TEAM_SUB_COUNT - 1) || 0;
+    const pwShown = visibleList('power', POWER_SUBS);
+    const c = src.coin;
+    const cData = (c && c.data) || {}, cDaily = (c && c.daily) || {};
+    const cShown = visibleList('coin', COIN_SUBS);
+    const pl = src.play;
+    const plData = (pl && pl.data) || {};
+    const plShown = visibleList('play', PLAY_PLATFORMS);
+    const showYouni = modOn('youni'), showPower = modOn('power'), showCoin = modOn('coin'), showPlay = modOn('play');
+
+    let html = '';
+    globalAccounts.forEach((a, idx) => {
+      html += `<div class="acct-card" data-acc="${escapeHtml(a)}">
+        <div class="card-head"><span class="account-text">${idx + 1}. ${escapeHtml(a)}</span></div>`;
+
+      const yLevels = yShown.map(p => Math.min(parseInt((yDaily[a] || {})[p], 10) || 0, 2));
+      const yAllLevel = yLevels.length ? Math.min(...yLevels) : 0;
+      const yAllChecked = yAllLevel > 0;
+      const yAllLabel = yAllLevel === 1 ? '+10' : yAllLevel === 2 ? '+20' : '';
+      const pwAllChecked = ['安卓', '苹果'].every(p => (pDaily[a] || {})[p]);
+      const cAllChecked = !!cDaily[a];
+      const plAllChecked = plShown.length > 0 && plShown.every(p => (plData[a] || {})[p]);
+
+      // 1. 积分
+      if (showYouni) {
+        html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all youni-all ${yAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="youni" data-acc="${escapeHtml(a)}" title="当前账号积分一键勾选">${yAllLabel}</button>积分（≥200）</div><div class="u-grid cols5">`;
         yShown.forEach(p => {
           const val = (yData[a] && yData[a][p] !== undefined) ? yData[a][p] : '';
           const lvl = Math.min(parseInt((yDaily[a] || {})[p], 10) || 0, 2);
@@ -1309,845 +1302,914 @@
           </div>`;
         });
         html += `</div></div>`;
-        }
+      }
 
-        // ===== 电力（竖向三行：打卡(安卓/苹果横排1:1) / 团建 / 个人，参考刷播样式） =====
-        const iconAndroid = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none"><path d="M4 9.6a8 8 0 0 1 16 0z"/><path d="M6.5 1l1.9 1.4M17.5 1l-1.9 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="8.7" cy="7.5" r=".95" fill="#fff"/><circle cx="15.3" cy="7.5" r=".95" fill="#fff"/></svg>`;
-        const iconApple = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none"><path d="M16.4 12.9c0-2 1.7-3 1.8-3.1-.9-1.3-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.4 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.6 2 1 0 1.4-.6 2.7-.6s1.6.6 2.7.6c1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.2-.9-2.2-3.1z"/><path d="M14.3 5.7c.5-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5 1 .1 2-.4 2.5-1.1z"/></svg>`;
-        const pRec = pRecs[a] || {};
-        const grp = pRec.groups && pRec.groups[cgroup] ? pRec.groups[cgroup] : { teamPowers: ['', '', ''], personalPower: '' };
-        const teamPowers = Array.isArray(grp.teamPowers) ? grp.teamPowers : ['', '', ''];
-        const teamVal = teamPowers[teamSub] || '';
-        const personal = grp.personalPower || '';
-        const pNum = parseInt(personal, 10);
-        const pwTrack = [];
-        let pwChips = '';
-        if (pwShown.includes('安卓')) { pwChips += `<div class="u-framed-chip u-ico-draw ${((pDaily[a] || {}).安卓) ? 'draw-checked' : ''}${disCls}" data-kind="pcheck" data-acc="${escapeHtml(a)}" data-pf="安卓" title="${view ? '' : ((!((pDaily[a] || {}).安卓)) ? '点击打卡' : '点击取消')}"><span class="u-label u-draw-label">安卓</span><span class="u-draw-tick">${((pDaily[a] || {}).安卓) ? '✓' : ''}</span></div>`; pwTrack.push(1); }
-        if (pwShown.includes('苹果')) { pwChips += `<div class="u-framed-chip u-ico-draw ${((pDaily[a] || {}).苹果) ? 'draw-checked' : ''}${disCls}" data-kind="pcheck" data-acc="${escapeHtml(a)}" data-pf="苹果" title="${view ? '' : ((!((pDaily[a] || {}).苹果)) ? '点击打卡' : '点击取消')}"><span class="u-label u-draw-label">苹果</span><span class="u-draw-tick">${((pDaily[a] || {}).苹果) ? '✓' : ''}</span></div>`; pwTrack.push(1); }
-        if (pwShown.includes('团建')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">团建</span><input type="number" min="0" step="1" placeholder="—" data-kind="pteam" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(teamVal)}" ${dis}></div>`; pwTrack.push(2); }
-        if (pwShown.includes('个人')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">个人</span><input class="${pNum >= 18000 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="ppersonal" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(personal)}" ${dis}></div>`; pwTrack.push(2); }
-        if (showPower) html += `<div class="g-usec"><div class="usec-name">电力</div><div class="u-pwrow">${pwChips}</div></div>`;
+      // 2. 金币（每日打卡由标题总勾选代替）
+      const cVal = (cData[a] || {}).coin || '';
+      const cEx = (cData[a] || {}).exchange || '';
+      if (showCoin) {
+        let coinChips = '';
+        if (cShown.includes('金币')) coinChips += `<div class="u-framed-chip coin-input-w ${numOr0(cVal) >= 16 ? 'chip-highlight' : ''}" style="flex:1 1 0;"><span class="u-label">金币</span><input class="${numOr0(cVal) >= 16 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="cscore" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cVal)}" ${dis}><span class="coin-w">w</span></div>`;
+        if (cShown.includes('已兑换')) coinChips += `<div class="u-framed-chip" style="flex:1 1 0;"><span class="u-label">已兑换</span><input type="number" min="0" step="1" placeholder="—" data-kind="cexchange" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cEx)}" ${dis}></div>`;
+        html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all ${cAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="coin" data-acc="${escapeHtml(a)}" title="点击切换当前账号金币打卡">✓</button>金币（≥16w）</div><div class="u-pwrow">${coinChips}</div></div>`;
+      }
 
-        // ===== 金币 =====
-        const cVal = (cData[a] || {}).coin || '';
-        const cEx = (cData[a] || {}).exchange || '';
-        const cDone = !!cDaily[a];
-        if (showCoin) {
-          let coinChips = '';
-          if (cShown.includes('每日')) coinChips += `<div class="u-framed-chip u-ico-draw ${cDone ? 'draw-checked' : ''}${disCls}" data-kind="ccheck" data-acc="${escapeHtml(a)}" title="${view ? '' : (cDone ? '每日：点击取消' : '每日：点击标记完成')}"><span class="u-draw-label">每日</span><span class="u-draw-tick">${cDone ? '✓' : ''}</span></div>`;
-          if (cShown.includes('金币')) coinChips += `<div class="u-framed-chip coin-input-w ${numOr0(cVal) >= 16 ? 'chip-highlight' : ''}" style="flex:1 1 0;"><span class="u-label">金币</span><input class="${numOr0(cVal) >= 16 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="cscore" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cVal)}" ${dis}><span class="coin-w">w</span></div>`;
-          if (cShown.includes('已兑换')) coinChips += `<div class="u-framed-chip" style="flex:1 1 0;"><span class="u-label">已兑换</span><input type="number" min="0" step="1" placeholder="—" data-kind="cexchange" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cEx)}" ${dis}></div>`;
-          html += `<div class="g-usec"><div class="usec-name">金币（≥16w）</div><div class="u-pwrow">${coinChips}</div></div>`;
-        }
+      // 3. 电力
+      const pRec = pRecs[a] || {};
+      const grp = pRec.groups && pRec.groups[cgroup] ? pRec.groups[cgroup] : { teamPowers: ['', '', ''], personalPower: '' };
+      const teamPowers = Array.isArray(grp.teamPowers) ? grp.teamPowers : ['', '', ''];
+      const teamVal = teamPowers[teamSub] || '';
+      const personal = grp.personalPower || '';
+      const pNum = parseInt(personal, 10);
+      let pwChips = '';
+      if (pwShown.includes('安卓')) { pwChips += `<div class="u-framed-chip u-ico-draw ${((pDaily[a] || {}).安卓) ? 'draw-checked' : ''}${disCls}" data-kind="pcheck" data-acc="${escapeHtml(a)}" data-pf="安卓" title="${view ? '' : ((!((pDaily[a] || {}).安卓)) ? '点击打卡' : '点击取消')}"><span class="u-label u-draw-label">安卓</span><span class="u-draw-tick">${((pDaily[a] || {}).安卓) ? '✓' : ''}</span></div>`; }
+      if (pwShown.includes('苹果')) { pwChips += `<div class="u-framed-chip u-ico-draw ${((pDaily[a] || {}).苹果) ? 'draw-checked' : ''}${disCls}" data-kind="pcheck" data-acc="${escapeHtml(a)}" data-pf="苹果" title="${view ? '' : ((!((pDaily[a] || {}).苹果)) ? '点击打卡' : '点击取消')}"><span class="u-label u-draw-label">苹果</span><span class="u-draw-tick">${((pDaily[a] || {}).苹果) ? '✓' : ''}</span></div>`; }
+      if (pwShown.includes('团建')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">团建</span><input type="number" min="0" step="1" placeholder="—" data-kind="pteam" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(teamVal)}" ${dis}></div>`; }
+      if (pwShown.includes('个人')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">个人</span><input class="${pNum >= 18000 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="ppersonal" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(personal)}" ${dis}></div>`; }
+      if (showPower) html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all ${pwAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="power" data-acc="${escapeHtml(a)}" title="一键勾选当前账号电力">✓</button>电力</div><div class="u-pwrow">${pwChips}</div></div>`;
 
-        // ===== 刷播 =====
-        if (showPlay) {
-          html += `<div class="g-usec u-sec-play"><div class="usec-name">刷播</div><div class="u-grid">`;
-          plShown.forEach(p => {
-            const checked = !!((plData[a] || {})[p]);
-            html += `<div class="u-item u-framed-chip u-ico-draw ${checked ? 'draw-checked' : ''}${disCls}" data-kind="plcheck" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${view ? '' : (checked ? '点击取消' : '点击标记完成')}"><span class="u-draw-label">${escapeHtml(p)}</span><span class="u-draw-tick">${checked ? '✓' : ''}</span></div>`;
-          });
-          html += `</div></div>`;
-        }
+      // 4. 刷播
+      if (showPlay) {
+        html += `<div class="g-usec u-sec-play"><div class="usec-name"><button class="usec-check-all ${plAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="play" data-acc="${escapeHtml(a)}" title="一键勾选当前账号刷播">✓</button>刷播</div><div class="u-grid">`;
+        plShown.forEach(p => {
+          const checked = !!((plData[a] || {})[p]);
+          html += `<div class="u-item u-framed-chip u-ico-draw ${checked ? 'draw-checked' : ''}${disCls}" data-kind="plcheck" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${view ? '' : (checked ? '点击取消' : '点击标记完成')}"><span class="u-draw-label">${escapeHtml(p)}</span><span class="u-draw-tick">${checked ? '✓' : ''}</span></div>`;
+        });
+        html += `</div></div>`;
+      }
 
-        html += `</div>`;
-      });
-      host.innerHTML = html;
-      if (ckTimers) clearInterval(ckTimers);
-      ckTimers = setInterval(() => {
+      html += `</div>`;
+    });
+    host.innerHTML = html;
+    if (ckTimers) clearInterval(ckTimers);
+    ckTimers = setInterval(() => {
+      const p = readYouniDailyPack(true);
+      readCoinDailyPack(true);
+      readPlayPack(true);
+      readPowerDailyPack(true);
+      if (p.dailyDate === todayStr()) return;
+      renderCheckin();
+    }, 30000);
+  }
 
-        const p = readYouniDailyPack(true);
-        readCoinDailyPack(true);
-        readPlayPack(true);
-        readPowerDailyPack(true);
-        if (p.dailyDate === todayStr()) return;
-        renderCheckin();
-      }, 30000);
-    }
-
-    function stripAction(act, mod) {
-      const today = todayStr();
-      const notToday = () => showAlert('提示', '正在查看历史数据，请先切回「今天」再操作');
-      if (act === 'clear') {
-        if (!globalAccounts.length) { showAlert('提示', '当前没有账号，无需清空数据'); return; }
-        if (currentViewDate() !== today) { notToday(); return; }
-        if (mod === 'youni') {
-          showConfirm('清空积分类数据', '确定要清空所有账号的积分吗？每日任务勾选会保留，积分过期记录也会一并清空。', ok => {
-            if (!ok) return;
-            jwrite(CK_KEYS.youni.scores, {});
-            const ex = jread('bang_youni_expiry', {});
-            Object.keys(ex).forEach(k => delete ex[k]);
-            jwrite('bang_youni_expiry', ex);
-            recordSnapshots();
-            renderCheckin();
-          });
-        } else if (mod === 'coin') {
-          showConfirm('清空数据', '确定要清空所有账号的金币和已兑换数据吗？每日任务勾选会保留。', ok => {
-            if (!ok) return;
-            jwrite(CK_KEYS.coin.scores, {});
-            recordSnapshots();
-            renderCheckin();
-          });
-        } else if (mod === 'power') {
-          const groups = visibleGroups();
-          const cg = powerCurrentGroup(groups);
-          showConfirm('清空当前组数据', `确定要清空所有账号「${escapeHtml(cg)}」的团建电力（3 个子组）和个人电力数值吗？其他组、勾选状态会保留。`, ok => {
-            if (!ok) return;
-            const recs = jread(CK_KEYS.power.records, {});
-            globalAccounts.forEach(a => {
-              const r = recs[a];
-              if (!r) return;
-              if (!r.groups || typeof r.groups !== 'object') r.groups = {};
-              r.groups[cg] = { teamPowers: ['', '', ''], personalPower: '' };
-            });
-            jwrite(CK_KEYS.power.records, recs);
-            recordSnapshots();
-            renderCheckin();
-          });
-        } else if (mod === 'play') {
-          showConfirm('清空数据', '确定要清空所有账号的刷播记录吗？账号列表将保留。', ok => {
-            if (!ok) return;
-            const pack = readPlayPack(true);
-            globalAccounts.forEach(a => {
-              if (!pack.data[a]) pack.data[a] = {};
-              Object.keys(pack.data[a]).forEach(p => { pack.data[a][p] = false; });
-            });
-            jwrite(CK_KEYS.play.state, pack);
-            recordSnapshots();
-            renderCheckin();
-          });
-        }
-      } else if (act === 'reset') {
-        if (!globalAccounts.length) { showAlert('提示', '当前没有账号，无需重置打卡'); return; }
-        if (currentViewDate() !== today) { notToday(); return; }
-        showConfirm('重置打卡', '确定要重置所有账号的打卡勾选吗？相关数据会保留。', ok => {
+  function stripAction(act, mod) {
+    const today = todayStr();
+    const notToday = () => showAlert('提示', '正在查看历史数据，请先切回「今天」再操作');
+    if (act === 'clear') {
+      if (!globalAccounts.length) { showAlert('提示', '当前没有账号，无需清空数据'); return; }
+      if (currentViewDate() !== today) { notToday(); return; }
+      if (mod === 'youni') {
+        showConfirm('清空积分类数据', '确定要清空所有账号的积分吗？每日任务勾选会保留，积分过期记录也会一并清空。', ok => {
           if (!ok) return;
-          if (mod === 'youni') {
-            jwrite(CK_KEYS.youni.daily, { daily: {}, dailyDate: today });
-          } else if (mod === 'coin') {
-            jwrite(CK_KEYS.coin.daily, { daily: {}, dailyDate: today });
-          } else if (mod === 'power') {
-            jwrite(CK_KEYS.power.daily, { daily: {}, dailyDate: today });
-          } else if (mod === 'play') {
-            const pack = readPlayPack(false);
-            globalAccounts.forEach(a => {
-              if (!pack.data[a]) pack.data[a] = {};
-              Object.keys(pack.data[a]).forEach(p => { pack.data[a][p] = false; });
-            });
-            pack.dailyDate = today;
-            jwrite(CK_KEYS.play.state, pack);
-          }
+          jwrite(CK_KEYS.youni.scores, {});
+          const ex = jread('bang_youni_expiry', {});
+          Object.keys(ex).forEach(k => delete ex[k]);
+          jwrite('bang_youni_expiry', ex);
           recordSnapshots();
           renderCheckin();
         });
-      }
-    }
-
-    // --- 事件绑定 ---
-    function initCheckinModules() {
-      readYouniDailyPack(true);
-      readCoinDailyPack(true);
-      readPowerDailyPack(true);
-      readPlayPack(true);
-      const cards = document.getElementById('groupedCards');
-      if (!cards) return;
-      renderCheckin();
-      document.body.addEventListener('input', function(e) {
-        const el = e.target;
-        const kind = el.dataset.kind;
-        if (!kind || el.tagName !== 'INPUT') return;
-        if (currentViewDate() !== todayStr()) return;
-        const a = el.dataset.acc;
-        if (kind === 'yscore') {
-          const pf = el.dataset.pf;
-          const scores = jread(CK_KEYS.youni.scores, {});
-          if (!scores[a]) scores[a] = {};
-          scores[a][pf] = el.value;
-          jwrite(CK_KEYS.youni.scores, scores);
-          const n = parseInt(el.value, 10);
-          el.classList.toggle('highlight', !isNaN(n) && n >= 200);
-        } else if (kind === 'pteam' || kind === 'ppersonal') {
-          if (el.value.length > 6) { el.value = el.value.slice(0, 6); }
-          const groups = visibleGroups();
-          const cg = powerCurrentGroup(groups);
-          const teamSub = powerTeamSub();
+      } else if (mod === 'coin') {
+        showConfirm('清空数据', '确定要清空所有账号的金币和已兑换数据吗？每日任务勾选会保留。', ok => {
+          if (!ok) return;
+          jwrite(CK_KEYS.coin.scores, {});
+          recordSnapshots();
+          renderCheckin();
+        });
+      } else if (mod === 'power') {
+        const groups = visibleGroups();
+        const cg = powerCurrentGroup(groups);
+        showConfirm('清空当前组数据', `确定要清空所有账号「${escapeHtml(cg)}」的团建电力（3 个子组）和个人电力数值吗？其他组、勾选状态会保留。`, ok => {
+          if (!ok) return;
           const recs = jread(CK_KEYS.power.records, {});
-          if (!recs[a]) recs[a] = {};
-          const r = recs[a];
-          if (!r.groups || typeof r.groups !== 'object') r.groups = {};
-          if (!r.groups[cg] || typeof r.groups[cg] !== 'object') r.groups[cg] = { teamPowers: ['', '', ''], personalPower: '' };
-          const grp = r.groups[cg];
-          if (!Array.isArray(grp.teamPowers) || grp.teamPowers.length !== TEAM_SUB_COUNT) grp.teamPowers = ['', '', ''];
-          if (kind === 'pteam') grp.teamPowers[teamSub] = el.value;
-          else grp.personalPower = el.value;
+          globalAccounts.forEach(a => {
+            const r = recs[a];
+            if (!r) return;
+            if (!r.groups || typeof r.groups !== 'object') r.groups = {};
+            r.groups[cg] = { teamPowers: ['', '', ''], personalPower: '' };
+          });
           jwrite(CK_KEYS.power.records, recs);
-          el.classList.toggle('highlight', kind === 'ppersonal' && parseInt(el.value, 10) >= 18000);
-        } else if (kind === 'cscore' || kind === 'cexchange') {
-          if (el.value.length > 5) { el.value = el.value.slice(0, 5); }
-          const scores = jread(CK_KEYS.coin.scores, {});
-          if (!scores[a]) scores[a] = {};
-          scores[a][kind === 'cscore' ? 'coin' : 'exchange'] = el.value;
-          jwrite(CK_KEYS.coin.scores, scores);
-          const hit16 = kind === 'cscore' && parseInt(el.value, 10) >= 16;
-          el.classList.toggle('highlight', hit16);
-          el.closest('.u-framed-chip').classList.toggle('chip-highlight', hit16);
-        }
-        recordSnapshots();
-      });
-      document.body.addEventListener('click', function(e) {
-        // 模块整体开关
-        const mchip = e.target.closest('.filter-item[data-modoff]');
-        if (mchip) {
-          const m2 = mchip.dataset.modoff;
-          // 至少保留一个模块显示：只剩最后一项时不弹窗、保持状态
-          const anyOn = ['youni', 'power', 'coin', 'play'].filter(modOn).length;
-          if (modOn(m2) && anyOn <= 1) return;
-          const o = jread('bang_ck_mod_visible', {});
-          o[m2] = !modOn(m2);
-          jwrite('bang_ck_mod_visible', o);
-          setLocalChangeNow();
-          renderCheckin();
-          return;
-        }
-        // 分项胶囊 / 组 / 团建子组
-        const pill = e.target.closest('.filter-item[data-mod]');
-        if (pill) {
-          if (pill.dataset.pf && pill.dataset.mod) {
-            const mod = pill.dataset.mod;
-            const labels = mod === 'coin' ? COIN_SUBS : mod === 'power' ? POWER_SUBS : mod === 'play' ? PLAY_PLATFORMS : YOUNI_PLATFORMS;
-            toggleVisible(mod, labels, pill.dataset.pf);
-            renderCheckin();
-            return;
-          }
-          if (pill.dataset.g) {
-            localStorage.setItem('bang_power_current_group', pill.dataset.g);
-            renderCheckin();
-            return;
-          }
-          if (pill.dataset.tsub !== undefined) {
-            localStorage.setItem('bang_power_team_sub', String(parseInt(pill.dataset.tsub, 10) || 0));
-            renderCheckin();
-            return;
-          }
-        }
-        const chk = e.target.closest('.daily-check, .check-box, .play-check, .u-framed-chip[data-kind]');
-        if (!chk) return;
-        if (currentViewDate() !== todayStr()) return; // 历史只读
-        const kind = chk.dataset.kind;
-        const a = chk.dataset.acc;
-        const today = todayStr();
-        if (kind === 'ycheck') {
-          const pf = chk.dataset.pf;
-          const dp = jread(CK_KEYS.youni.daily, { daily: {}, dailyDate: '' });
-          const daily = dp.daily || {};
-          const scores = jread(CK_KEYS.youni.scores, {});
-          if (!scores[a]) scores[a] = {};
-          const level = Math.min(parseInt((daily[a] || {})[pf], 10) || 0, 2);
-          const next = level >= 2 ? 0 : level + 1;
-          if (!daily[a]) daily[a] = {};
-          daily[a][pf] = next;
-          const cur = parseInt(scores[a][pf], 10) || 0;
-          const ex = jread('bang_youni_expiry', {});
-          if (next === 0) {
-            scores[a][pf] = Math.max(0, cur - 20);
-            if (ex[a] && Array.isArray(ex[a][pf])) {
-              const kept = ex[a][pf].filter(b => b.date !== today);
-              if (kept.length) ex[a][pf] = kept; else delete ex[a][pf];
-              if (!Object.keys(ex[a]).length) delete ex[a];
-            }
-          } else {
-            scores[a][pf] = cur + 10;
-            if (!ex[a] || typeof ex[a] !== 'object') ex[a] = {};
-            if (!Array.isArray(ex[a][pf])) ex[a][pf] = [];
-            const list = ex[a][pf];
-            const expireDate = addMonths3(today);
-            const last = list[list.length - 1];
-            if (last && last.date === today && last.expiry === expireDate) {
-              last.amount = (parseInt(last.amount, 10) || 0) + 10;
-              last.warnDismissed = false;
-              last.expiredDismissed = false;
-            } else {
-              list.push({ date: today, expiry: expireDate, amount: 10, warnDismissed: false, expiredDismissed: false });
-            }
-          }
-          jwrite('bang_youni_expiry', ex);
-          jwrite(CK_KEYS.youni.scores, scores);
-          jwrite(CK_KEYS.youni.daily, { daily, dailyDate: today });
           recordSnapshots();
           renderCheckin();
-        } else if (kind === 'pcheck') {
-          const pf = chk.dataset.pf;
-          const dp = jread(CK_KEYS.power.daily, { daily: {}, dailyDate: '' });
-          const daily = dp.daily || {};
-          if (!daily[a]) daily[a] = {};
-          daily[a][pf] = !daily[a][pf];
-          jwrite(CK_KEYS.power.daily, { daily, dailyDate: today });
-          recordSnapshots();
-          renderCheckin();
-        } else if (kind === 'ccheck') {
-          const dp = jread(CK_KEYS.coin.daily, { daily: {}, dailyDate: '' });
-          const daily = dp.daily || {};
-          daily[a] = !daily[a];
-          jwrite(CK_KEYS.coin.daily, { daily, dailyDate: today });
-          recordSnapshots();
-          renderCheckin();
-        } else if (kind === 'plcheck') {
-          const pf = chk.dataset.pf;
+        });
+      } else if (mod === 'play') {
+        showConfirm('清空数据', '确定要清空所有账号的刷播记录吗？账号列表将保留。', ok => {
+          if (!ok) return;
           const pack = readPlayPack(true);
-          if (!pack.data[a]) pack.data[a] = {};
-          pack.data[a][pf] = !pack.data[a][pf];
-          pack.dailyDate = today;
+          globalAccounts.forEach(a => {
+            if (!pack.data[a]) pack.data[a] = {};
+            Object.keys(pack.data[a]).forEach(p => { pack.data[a][p] = false; });
+          });
           jwrite(CK_KEYS.play.state, pack);
           recordSnapshots();
           renderCheckin();
-        }
-      });
-    }
-
-    function exportAllData() {
-      const payload = collectLocalData();
-      if (Object.keys(payload).length === 0) { showAlert('提示', '当前没有任何可导出的数据'); return; }
-      const exportObj = { app: '穆祉丞051', version: 1, exportedAt: new Date().toISOString(), data: payload };
-      const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `打榜全部数据_${todayStr()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importAllData(file) {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || typeof parsed !== 'object' || !parsed.data || typeof parsed.data !== 'object') {
-            showAlert('导入失败', '文件格式不正确：缺少 data 字段');
-            return;
-          }
-          const dataObj = parsed.data;
-          const keys = Object.keys(dataObj);
-          if (keys.length === 0) { showAlert('导入失败', '文件中没有任何数据'); return; }
-          const bangKeys = keys.filter(k => k.startsWith(STORAGE_PREFIX) && k !== LOCAL_CHANGE_KEY);
-          if (bangKeys.length === 0) { showAlert('导入失败', '文件中没有找到本应用的数据（未找到 bang_ 开头的键）'); return; }
-          let summary = `将导入 <b>${bangKeys.length}</b> 项数据，覆盖当前设备的对应数据。<br><br>包含：<br>`;
-          bangKeys.slice(0, 8).forEach(k => { summary += `- ${escapeHtml(k)}<br>`; });
-          if (bangKeys.length > 8) summary += `- ……等共 ${bangKeys.length} 项<br>`;
-          summary += '<br>确定要导入吗？当前设备的相关数据会被覆盖，此操作不可撤销。';
-          showConfirm('导入全部数据', summary, function(ok) {
-            if (!ok) return;
-            bangKeys.forEach(k => {
-              const v = dataObj[k];
-              localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
-            });
-            setLocalChangeNow();
-            showAlert('导入成功', '数据已导入，页面将刷新以加载新数据。', function() { location.reload(); });
+        });
+      }
+    } else if (act === 'reset') {
+      if (!globalAccounts.length) { showAlert('提示', '当前没有账号，无需重置打卡'); return; }
+      if (currentViewDate() !== today) { notToday(); return; }
+      showConfirm('重置打卡', '确定要重置所有账号的打卡勾选吗？相关数据会保留。', ok => {
+        if (!ok) return;
+        if (mod === 'youni') {
+          jwrite(CK_KEYS.youni.daily, { daily: {}, dailyDate: today });
+        } else if (mod === 'coin') {
+          jwrite(CK_KEYS.coin.daily, { daily: {}, dailyDate: today });
+        } else if (mod === 'power') {
+          jwrite(CK_KEYS.power.daily, { daily: {}, dailyDate: today });
+        } else if (mod === 'play') {
+          const pack = readPlayPack(false);
+          globalAccounts.forEach(a => {
+            if (!pack.data[a]) pack.data[a] = {};
+            Object.keys(pack.data[a]).forEach(p => { pack.data[a][p] = false; });
           });
-        } catch (err) {
-          console.error(err);
-          showAlert('导入失败', '解析失败：' + escapeHtml(err.message));
+          pack.dailyDate = today;
+          jwrite(CK_KEYS.play.state, pack);
         }
-      };
-      reader.onerror = function() { showAlert('读取失败', '读取文件失败'); };
-      reader.readAsText(file, 'UTF-8');
+        recordSnapshots();
+        renderCheckin();
+      });
     }
+  }
 
-    function initBackupToolbar() {
-      document.getElementById('exportAllBtn').addEventListener('click', exportAllData);
-      document.getElementById('importAllBtn').addEventListener('click', () => {
-        const fileInput = document.getElementById('importJsonInput');
-        fileInput.value = '';
-        fileInput.click();
-      });
-      document.getElementById('importJsonInput').addEventListener('change', function(e) {
-        const file = e.target.files && e.target.files[0];
-        if (file) importAllData(file);
-      });
-      document.getElementById('cloudSaveBtn').addEventListener('click', function() {
-        saveToCloud({ silent: false });
-      });
-      document.getElementById('cloudLoadBtn').addEventListener('click', handleManualLoad);
-    }
+  // --- 事件绑定 ---
+  function initCheckinModules() {
+    readYouniDailyPack(true);
+    readCoinDailyPack(true);
+    readPowerDailyPack(true);
+    readPlayPack(true);
+    const cards = document.getElementById('groupedCards');
+    if (!cards) return;
+    renderCheckin();
+    document.body.addEventListener('input', function(e) {
+      const el = e.target;
+      const kind = el.dataset.kind;
+      if (!kind || el.tagName !== 'INPUT') return;
+      if (currentViewDate() !== todayStr()) return;
+      const a = el.dataset.acc;
+      if (kind === 'yscore') {
+        const pf = el.dataset.pf;
+        const scores = jread(CK_KEYS.youni.scores, {});
+        if (!scores[a]) scores[a] = {};
+        scores[a][pf] = el.value;
+        jwrite(CK_KEYS.youni.scores, scores);
+        const n = parseInt(el.value, 10);
+        el.classList.toggle('highlight', !isNaN(n) && n >= 200);
+      } else if (kind === 'pteam' || kind === 'ppersonal') {
+        if (el.value.length > 6) { el.value = el.value.slice(0, 6); }
+        const groups = visibleGroups();
+        const cg = powerCurrentGroup(groups);
+        const teamSub = powerTeamSub();
+        const recs = jread(CK_KEYS.power.records, {});
+        if (!recs[a]) recs[a] = {};
+        const r = recs[a];
+        if (!r.groups || typeof r.groups !== 'object') r.groups = {};
+        if (!r.groups[cg] || typeof r.groups[cg] !== 'object') r.groups[cg] = { teamPowers: ['', '', ''], personalPower: '' };
+        const grp = r.groups[cg];
+        if (!Array.isArray(grp.teamPowers) || grp.teamPowers.length !== TEAM_SUB_COUNT) grp.teamPowers = ['', '', ''];
+        if (kind === 'pteam') grp.teamPowers[teamSub] = el.value;
+        else grp.personalPower = el.value;
+        jwrite(CK_KEYS.power.records, recs);
+        el.classList.toggle('highlight', kind === 'ppersonal' && parseInt(el.value, 10) >= 18000);
+      } else if (kind === 'cscore' || kind === 'cexchange') {
+        if (el.value.length > 5) { el.value = el.value.slice(0, 5); }
+        const scores = jread(CK_KEYS.coin.scores, {});
+        if (!scores[a]) scores[a] = {};
+        scores[a][kind === 'cscore' ? 'coin' : 'exchange'] = el.value;
+        jwrite(CK_KEYS.coin.scores, scores);
+        const hit16 = kind === 'cscore' && parseInt(el.value, 10) >= 16;
+        el.classList.toggle('highlight', hit16);
+        el.closest('.u-framed-chip').classList.toggle('chip-highlight', hit16);
+      }
+      recordSnapshots();
+    });
+    document.body.addEventListener('click', function(e) {
+      const allBtn = e.target.closest('.usec-check-all');
+      if (allBtn) {
+        if (currentViewDate() !== todayStr()) return;
+        const mod = allBtn.dataset.mod;
+        const a = allBtn.dataset.acc;
+        const today = todayStr();
+        if (mod === 'youni') {
+          const dp = jread(CK_KEYS.youni.daily, { daily: {}, dailyDate: '' });
+          const daily = dp.daily || {};
+          const scores = jread(CK_KEYS.youni.scores, {});
+          const ex = jread('bang_youni_expiry', {});
 
-    // ===== 导出 PNG =====
-    async function exportPageAsPng() {
-      const btn = document.getElementById('exportPngBtn');
-      btn.disabled = true;
-      btn.textContent = '生成中...';
-      let savedText = null;
-      const target = document.getElementById('checkinCapture');
-      const inputEls = [];
+          const curD = daily[a] || {};
+          const levels = YOUNI_PLATFORMS.map(p => Math.min(parseInt(curD[p], 10) || 0, 2));
+          const minLevel = levels.length ? Math.min(...levels) : 0;
+          const next = minLevel >= 2 ? 0 : minLevel + 1;
+
+          if (!daily[a]) daily[a] = {};
+          if (!scores[a]) scores[a] = {};
+          if (!ex[a] || typeof ex[a] !== 'object') ex[a] = {};
+
+          YOUNI_PLATFORMS.forEach(p => {
+            const cur = Math.min(parseInt(daily[a][p], 10) || 0, 2);
+            const diff = next - cur;
+            if (!diff) return;
+
+            const curScore = parseInt(scores[a][p], 10) || 0;
+            scores[a][p] = Math.max(0, curScore + diff * 10);
+
+            if (!Array.isArray(ex[a][p])) ex[a][p] = [];
+            const list = ex[a][p];
+            const expireDate = addMonths3(today);
+
+            if (diff > 0) {
+              const last = list[list.length - 1];
+              if (last && last.date === today && last.expiry === expireDate) {
+                last.amount = (parseInt(last.amount, 10) || 0) + diff * 10;
+                last.warnDismissed = false;
+                last.expiredDismissed = false;
+              } else {
+                list.push({ date: today, expiry: expireDate, amount: diff * 10, warnDismissed: false, expiredDismissed: false });
+              }
+            } else if (diff < 0) {
+              // 回退时移除当天批次（与单点清零规则一致）
+              const kept = list.filter(b => b.date !== today);
+              if (kept.length) ex[a][p] = kept; else delete ex[a][p];
+            }
+
+            daily[a][p] = next;
+          });
+
+          if (!Object.keys(ex[a]).length) delete ex[a];
+          jwrite('bang_youni_expiry', ex);
+          jwrite(CK_KEYS.youni.daily, { daily, dailyDate: today });
+          jwrite(CK_KEYS.youni.scores, scores);
+        } else if (mod === 'power') {
+          const dp = jread(CK_KEYS.power.daily, { daily: {}, dailyDate: '' });
+          const daily = dp.daily || {};
+          if (!daily[a]) daily[a] = {};
+          const anyUnchecked = ['安卓', '苹果'].some(p => !daily[a][p]);
+          const target = anyUnchecked;
+          ['安卓', '苹果'].forEach(p => { daily[a][p] = target; });
+          jwrite(CK_KEYS.power.daily, { daily, dailyDate: today });
+        } else if (mod === 'coin') {
+          const dp = jread(CK_KEYS.coin.daily, { daily: {}, dailyDate: '' });
+          const daily = dp.daily || {};
+          const anyUnchecked = !daily[a];
+          daily[a] = anyUnchecked;
+          jwrite(CK_KEYS.coin.daily, { daily, dailyDate: today });
+        } else if (mod === 'play') {
+          const pack = readPlayPack(true);
+          if (!pack.data[a]) pack.data[a] = {};
+          const anyUnchecked = PLAY_PLATFORMS.some(p => !pack.data[a][p]);
+          PLAY_PLATFORMS.forEach(p => { pack.data[a][p] = anyUnchecked; });
+          pack.dailyDate = today;
+          jwrite(CK_KEYS.play.state, pack);
+        }
+        recordSnapshots();
+        renderCheckin();
+        return;
+      }
+
+      const mchip = e.target.closest('.filter-item[data-modoff]');
+      if (mchip) {
+        const m2 = mchip.dataset.modoff;
+        const anyOn = ['youni', 'power', 'coin', 'play'].filter(modOn).length;
+        if (modOn(m2) && anyOn <= 1) return;
+        const o = jread('bang_ck_mod_visible', {});
+        o[m2] = !modOn(m2);
+        jwrite('bang_ck_mod_visible', o);
+        setLocalChangeNow();
+        renderCheckin();
+        return;
+      }
+      const pill = e.target.closest('.filter-item[data-mod]');
+      if (pill) {
+        if (pill.dataset.pf && pill.dataset.mod) {
+          const mod = pill.dataset.mod;
+          const labels = mod === 'coin' ? COIN_SUBS : mod === 'power' ? POWER_SUBS : mod === 'play' ? PLAY_PLATFORMS : YOUNI_PLATFORMS;
+          toggleVisible(mod, labels, pill.dataset.pf);
+          renderCheckin();
+          return;
+        }
+        if (pill.dataset.g) {
+          localStorage.setItem('bang_power_current_group', pill.dataset.g);
+          renderCheckin();
+          return;
+        }
+        if (pill.dataset.tsub !== undefined) {
+          localStorage.setItem('bang_power_team_sub', String(parseInt(pill.dataset.tsub, 10) || 0));
+          renderCheckin();
+          return;
+        }
+      }
+      const chk = e.target.closest('.daily-check, .check-box, .play-check, .u-framed-chip[data-kind]');
+      if (!chk) return;
+      if (currentViewDate() !== todayStr()) return;
+      const kind = chk.dataset.kind;
+      const a = chk.dataset.acc;
+      const today = todayStr();
+      if (kind === 'ycheck') {
+        const pf = chk.dataset.pf;
+        const dp = jread(CK_KEYS.youni.daily, { daily: {}, dailyDate: '' });
+        const daily = dp.daily || {};
+        const scores = jread(CK_KEYS.youni.scores, {});
+        if (!scores[a]) scores[a] = {};
+        const level = Math.min(parseInt((daily[a] || {})[pf], 10) || 0, 2);
+        const next = level >= 2 ? 0 : level + 1;
+        if (!daily[a]) daily[a] = {};
+        daily[a][pf] = next;
+        const cur = parseInt(scores[a][pf], 10) || 0;
+        const ex = jread('bang_youni_expiry', {});
+        if (next === 0) {
+          scores[a][pf] = Math.max(0, cur - 20);
+          if (ex[a] && Array.isArray(ex[a][pf])) {
+            const kept = ex[a][pf].filter(b => b.date !== today);
+            if (kept.length) ex[a][pf] = kept; else delete ex[a][pf];
+            if (!Object.keys(ex[a]).length) delete ex[a];
+          }
+        } else {
+          scores[a][pf] = cur + 10;
+          if (!ex[a] || typeof ex[a] !== 'object') ex[a] = {};
+          if (!Array.isArray(ex[a][pf])) ex[a][pf] = [];
+          const list = ex[a][pf];
+          const expireDate = addMonths3(today);
+          const last = list[list.length - 1];
+          if (last && last.date === today && last.expiry === expireDate) {
+            last.amount = (parseInt(last.amount, 10) || 0) + 10;
+            last.warnDismissed = false;
+            last.expiredDismissed = false;
+          } else {
+            list.push({ date: today, expiry: expireDate, amount: 10, warnDismissed: false, expiredDismissed: false });
+          }
+        }
+        jwrite('bang_youni_expiry', ex);
+        jwrite(CK_KEYS.youni.scores, scores);
+        jwrite(CK_KEYS.youni.daily, { daily, dailyDate: today });
+        recordSnapshots();
+        renderCheckin();
+      } else if (kind === 'pcheck') {
+        const pf = chk.dataset.pf;
+        const dp = jread(CK_KEYS.power.daily, { daily: {}, dailyDate: '' });
+        const daily = dp.daily || {};
+        if (!daily[a]) daily[a] = {};
+        daily[a][pf] = !daily[a][pf];
+        jwrite(CK_KEYS.power.daily, { daily, dailyDate: today });
+        recordSnapshots();
+        renderCheckin();
+      } else if (kind === 'ccheck') {
+        const dp = jread(CK_KEYS.coin.daily, { daily: {}, dailyDate: '' });
+        const daily = dp.daily || {};
+        daily[a] = !daily[a];
+        jwrite(CK_KEYS.coin.daily, { daily, dailyDate: today });
+        recordSnapshots();
+        renderCheckin();
+      } else if (kind === 'plcheck') {
+        const pf = chk.dataset.pf;
+        const pack = readPlayPack(true);
+        if (!pack.data[a]) pack.data[a] = {};
+        pack.data[a][pf] = !pack.data[a][pf];
+        pack.dailyDate = today;
+        jwrite(CK_KEYS.play.state, pack);
+        recordSnapshots();
+        renderCheckin();
+      }
+    });
+  }
+
+  function exportAllData() {
+    const payload = collectLocalData();
+    if (Object.keys(payload).length === 0) { showAlert('提示', '当前没有任何可导出的数据'); return; }
+    const exportObj = { app: '穆祉丞051', version: 1, exportedAt: new Date().toISOString(), data: payload };
+    const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `打榜全部数据_${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importAllData(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
       try {
-        // 遮罩账号名
+        const parsed = JSON.parse(e.target.result);
+        if (!parsed || typeof parsed !== 'object' || !parsed.data || typeof parsed.data !== 'object') {
+          showAlert('导入失败', '文件格式不正确：缺少 data 字段');
+          return;
+        }
+        const dataObj = parsed.data;
+        const keys = Object.keys(dataObj);
+        if (keys.length === 0) { showAlert('导入失败', '文件中没有任何数据'); return; }
+        const bangKeys = keys.filter(k => k.startsWith(STORAGE_PREFIX) && k !== LOCAL_CHANGE_KEY);
+        if (bangKeys.length === 0) { showAlert('导入失败', '文件中没有找到本应用的数据（未找到 bang_ 开头的键）'); return; }
+        let summary = `将导入 <b>${bangKeys.length}</b> 项数据，覆盖当前设备的对应数据。<br><br>包含：<br>`;
+        bangKeys.slice(0, 8).forEach(k => { summary += `- ${escapeHtml(k)}<br>`; });
+        if (bangKeys.length > 8) summary += `- ……等共 ${bangKeys.length} 项<br>`;
+        summary += '<br>确定要导入吗？当前设备的相关数据会被覆盖，此操作不可撤销。';
+        showConfirm('导入全部数据', summary, function(ok) {
+          if (!ok) return;
+          bangKeys.forEach(k => {
+            const v = dataObj[k];
+            localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+          });
+          setLocalChangeNow();
+          showAlert('导入成功', '数据已导入，页面将刷新以加载新数据。', function() { location.reload(); });
+        });
+      } catch (err) {
+        console.error(err);
+        showAlert('导入失败', '解析失败：' + escapeHtml(err.message));
+      }
+    };
+    reader.onerror = function() { showAlert('读取失败', '读取文件失败'); };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function initBackupToolbar() {
+    document.getElementById('exportAllBtn').addEventListener('click', exportAllData);
+    document.getElementById('importAllBtn').addEventListener('click', () => {
+      const fileInput = document.getElementById('importJsonInput');
+      fileInput.value = '';
+      fileInput.click();
+    });
+    document.getElementById('importJsonInput').addEventListener('change', function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (file) importAllData(file);
+    });
+    document.getElementById('cloudSaveBtn').addEventListener('click', function() {
+      saveToCloud({ silent: false });
+    });
+    document.getElementById('cloudLoadBtn').addEventListener('click', handleManualLoad);
+  }
+
+  // ===== 导出 PNG =====
+  async function exportPageAsPng() {
+    const btn = document.getElementById('exportPngBtn');
+    btn.disabled = true;
+    btn.textContent = '生成中...';
+    let savedText = null;
+    const target = document.getElementById('checkinCapture');
+    const inputEls = [];
+    try {
+      const texts = [...document.querySelectorAll('#groupedCards .account-text')];
+      savedText = texts.map(el => el.textContent);
+      texts.forEach(el => { el.textContent = el.textContent.replace(/^(.*?)[^\s]([^\s]*)$/, (m0, a, b) => `${a}***`); });
+
+      document.querySelectorAll('#checkinCapture input').forEach(inp => {
+        const span = document.createElement('span');
+        span.className = 'export-input-text';
+        span.textContent = inp.value || inp.placeholder || '—';
+        const inChip = !!inp.closest('.u-framed-chip');
+        const hl = inp.classList.contains('highlight');
+        if (inChip) {
+          span.style.cssText = `display:inline-flex;align-items:center;justify-content:flex-end;flex:1 1 0;min-width:0;height:18px;line-height:18px;text-align:right;font-size:11px;font-weight:bold;color:${hl ? '#ff8f40' : '#333'};`;
+        } else {
+          span.style.cssText = `box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;width:100%;height:30px;line-height:30px;text-align:center;font-size:11px;font-weight:bold;border:1px solid ${hl ? '#ff8f40' : '#f0d6e4'};border-radius:6px;background:${hl ? 'rgba(255,143,64,0.08)' : '#fff'};color:${hl ? '#ff8f40' : '#333'};`;
+        }
+        inp.style.display = 'none';
+        inp.parentNode.insertBefore(span, inp.nextSibling);
+        inputEls.push({ inp, span });
+      });
+
+      target.style.maxHeight = 'none';
+      const scale = 2;
+      const cA = await html2canvas(target, { backgroundColor: 'transparent', scale, useCORS: true, logging: false });
+      const canvas = document.createElement('canvas');
+      const padSide = 16 * scale;
+      const headerH = 70 * scale;
+      const padBottom = 16 * scale;
+      canvas.width = cA.width + padSide * 2;
+      canvas.height = cA.height + headerH + padBottom;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fdf0f7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(cA, padSide, headerH);
+      ctx.fillStyle = '#fd8ec6';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('穆祉丞051', canvas.width / 2, 38 * scale);
+      ctx.fillStyle = '#f0a6c8';
+      ctx.font = '20px sans-serif';
+      ctx.fillText(currentViewDate().slice(5).replace('-', '/'), canvas.width / 2, 60 * scale);
+      ctx.save();
+      ctx.font = 'bold 40px sans-serif';
+      ctx.globalAlpha = 0.08;
+      ctx.fillStyle = '#e05a9a';
+      ctx.textAlign = 'center';
+      for (let y = canvas.height / 6; y < canvas.height; y += canvas.height / 3) {
+        ctx.fillText('mzc051', canvas.width / 2, y);
+      }
+      ctx.restore();
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `打卡_${currentViewDate().slice(0, 10)}.png`;
+      a.click();
+    } finally {
+      if (savedText) {
         const texts = [...document.querySelectorAll('#groupedCards .account-text')];
-        savedText = texts.map(el => el.textContent);
-        texts.forEach(el => { el.textContent = el.textContent.replace(/^(.*?)[^\s]([^\s]*)$/, (m0, a, b) => `${a}***`); });
-
-        // 所有输入框临时换成 span，避免 html2canvas 里文字下掉
-        document.querySelectorAll('#checkinCapture input').forEach(inp => {
-          const span = document.createElement('span');
-          span.className = 'export-input-text';
-          span.textContent = inp.value || inp.placeholder || '—';
-          const inChip = !!inp.closest('.u-framed-chip');
-          const hl = inp.classList.contains('highlight');
-          if (inChip) {
-            span.style.cssText = `display:inline-flex;align-items:center;justify-content:flex-end;flex:1 1 0;min-width:0;height:18px;line-height:18px;text-align:right;font-size:11px;font-weight:bold;color:${hl ? '#ff8f40' : '#333'};`;
-          } else {
-            span.style.cssText = `box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;width:100%;height:30px;line-height:30px;text-align:center;font-size:11px;font-weight:bold;border:1px solid ${hl ? '#ff8f40' : '#f0d6e4'};border-radius:6px;background:${hl ? 'rgba(255,143,64,0.08)' : '#fff'};color:${hl ? '#ff8f40' : '#333'};`;
-          }
-          inp.style.display = 'none';
-          inp.parentNode.insertBefore(span, inp.nextSibling);
-          inputEls.push({ inp, span });
-        });
-
-        target.style.maxHeight = 'none';
-        const scale = 2;
-        const cA = await html2canvas(target, { backgroundColor: 'transparent', scale, useCORS: true, logging: false });
-        const canvas = document.createElement('canvas');
-        const padSide = 16 * scale;
-        const headerH = 70 * scale;
-        const padBottom = 16 * scale;
-        canvas.width = cA.width + padSide * 2;
-        canvas.height = cA.height + headerH + padBottom;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#fdf0f7';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(cA, padSide, headerH);
-        ctx.fillStyle = '#fd8ec6';
-        ctx.font = 'bold 28px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('穆祉丞051', canvas.width / 2, 38 * scale);
-        ctx.fillStyle = '#f0a6c8';
-        ctx.font = '20px sans-serif';
-        ctx.fillText(currentViewDate().slice(5).replace('-', '/'), canvas.width / 2, 60 * scale);
-        ctx.save();
-        ctx.font = 'bold 40px sans-serif';
-        ctx.globalAlpha = 0.08;
-        ctx.fillStyle = '#e05a9a';
-        ctx.textAlign = 'center';
-        for (let y = canvas.height / 6; y < canvas.height; y += canvas.height / 3) {
-          ctx.fillText('mzc051', canvas.width / 2, y);
-        }
-        ctx.restore();
-        const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
-        a.download = `打卡_${currentViewDate().slice(0, 10)}.png`;
-        a.click();
-      } finally {
-        if (savedText) {
-          const texts = [...document.querySelectorAll('#groupedCards .account-text')];
-          texts.forEach((el, i) => { if (savedText[i] != null) el.textContent = savedText[i]; el.title = savedText[i]; });
-        }
-        inputEls.forEach(({ inp, span }) => { span.remove(); inp.style.display = ''; });
-        target.style.maxHeight = '';
-        btn.disabled = false;
-        btn.textContent = '导出 PNG';
-        btn.blur();
-        btn.classList.remove('active');
+        texts.forEach((el, i) => { if (savedText[i] != null) el.textContent = savedText[i]; el.title = savedText[i]; });
       }
+      inputEls.forEach(({ inp, span }) => { span.remove(); inp.style.display = ''; });
+      target.style.maxHeight = '';
+      btn.disabled = false;
+      btn.textContent = '导出 PNG';
+      btn.blur();
+      btn.classList.remove('active');
+    }
+  }
+
+  // ===== 统一弹窗 =====
+  let pendingModal = null;
+
+  function showModal(payload, sourceWindow, requestId) {
+    closeGlobalModal(null, false);
+    pendingModal = { source: sourceWindow, requestId: requestId };
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.id = 'globalModalOverlay';
+    const title = payload.title || '提示';
+    const messageHtml = payload.messageHtml || escapeHtml(payload.message || '');
+    const showInput = payload.showInput === true;
+    const okText = payload.okText || '确定';
+    const cancelText = payload.cancelText || '取消';
+    const forceChoose = payload.forceChoose === true;
+    const customActions = Array.isArray(payload.customActions) ? payload.customActions : null;
+
+    let actionsHtml = '';
+    if (customActions) {
+      actionsHtml = customActions.map(a =>
+        `<button class="${a.cls || 'modal-btn-ok'}" data-action="${escapeHtml(a.id)}">${escapeHtml(a.text)}</button>`
+      ).join('');
+    } else {
+      actionsHtml = `${payload.showCancel === false ? '' : `<button class="modal-btn-cancel">${escapeHtml(cancelText)}</button>`}
+        <button class="modal-btn-ok">${escapeHtml(okText)}</button>`;
     }
 
-    // ===== 统一弹窗 =====
-    let pendingModal = null;
-
-    function showModal(payload, sourceWindow, requestId) {
-      closeGlobalModal(null, false);
-      pendingModal = { source: sourceWindow, requestId: requestId };
-      const overlay = document.createElement('div');
-      overlay.className = 'modal-overlay';
-      overlay.id = 'globalModalOverlay';
-      const title = payload.title || '提示';
-      const messageHtml = payload.messageHtml || escapeHtml(payload.message || '');
-      const showInput = payload.showInput === true;
-      const okText = payload.okText || '确定';
-      const cancelText = payload.cancelText || '取消';
-      const forceChoose = payload.forceChoose === true;
-      const customActions = Array.isArray(payload.customActions) ? payload.customActions : null;
-
-      let actionsHtml = '';
-      if (customActions) {
-        actionsHtml = customActions.map(a =>
-          `<button class="${a.cls || 'modal-btn-ok'}" data-action="${escapeHtml(a.id)}">${escapeHtml(a.text)}</button>`
-        ).join('');
-      } else {
-        actionsHtml = `${payload.showCancel === false ? '' : `<button class="modal-btn-cancel">${escapeHtml(cancelText)}</button>`}
-          <button class="modal-btn-ok">${escapeHtml(okText)}</button>`;
-      }
-
-      overlay.innerHTML = `
-        <div class="modal-box">
-          <div class="modal-title">${escapeHtml(title)}</div>
-          <div class="modal-body">
-            ${messageHtml ? `<div class="modal-message">${messageHtml}</div>` : ''}
-            ${showInput ? `<input class="modal-input" type="text" inputmode="numeric" placeholder="${escapeHtml(payload.placeholder || '')}" value="${escapeHtml(payload.defaultValue || '')}">` : ''}
-            <div class="modal-actions">${actionsHtml}</div>
-          </div>
+    overlay.innerHTML = `
+      <div class="modal-box">
+        <div class="modal-title">${escapeHtml(title)}</div>
+        <div class="modal-body">
+          ${messageHtml ? `<div class="modal-message">${messageHtml}</div>` : ''}
+          ${showInput ? `<input class="modal-input" type="text" inputmode="numeric" placeholder="${escapeHtml(payload.placeholder || '')}" value="${escapeHtml(payload.defaultValue || '')}">` : ''}
+          <div class="modal-actions">${actionsHtml}</div>
         </div>
-      `;
-      document.body.appendChild(overlay);
-      const input = overlay.querySelector('.modal-input');
-      if (input) setTimeout(() => { input.focus(); input.select(); }, 50);
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    const input = overlay.querySelector('.modal-input');
+    if (input) setTimeout(() => { input.focus(); input.select(); }, 50);
 
-      function finish(result) {
-        const pm = pendingModal;
-        pendingModal = null;
-        overlay.remove();
-        document.removeEventListener('keydown', onKey);
-        if (pm && pm.source) {
-          try { pm.source.postMessage({ type: 'modal-result', requestId: pm.requestId, value: result }, '*'); } catch(e) {}
-        } else if (payload.onResult) {
-          payload.onResult(result);
-        }
-      }
-      function confirm() {
-        const val = input ? input.value : '';
-        finish({ confirmed: true, value: val, action: 'ok' });
-      }
-      function cancel() {
-        if (forceChoose) return;
-        finish({ confirmed: false, value: null, action: 'cancel' });
-      }
-
-      overlay.querySelectorAll('.modal-actions button').forEach(btn => {
-        btn.addEventListener('click', function() {
-          const action = this.dataset.action;
-          if (action) {
-            const val = input ? input.value : '';
-            finish({ confirmed: true, value: val, action: action });
-          } else if (this.classList.contains('modal-btn-ok')) {
-            confirm();
-          } else {
-            cancel();
-          }
-        });
-      });
-
-      overlay.addEventListener('click', function(e){
-        if (e.target === overlay && !forceChoose) cancel();
-      });
-      function onKey(e) {
-        if (e.key === 'Escape') { e.preventDefault(); if (!forceChoose) cancel(); }
-        else if (e.key === 'Enter') { e.preventDefault(); confirm(); }
-      }
-      document.addEventListener('keydown', onKey);
-    }
-
-    function closeGlobalModal(result, notify) {
-      const overlay = document.getElementById('globalModalOverlay');
-      if (overlay) overlay.remove();
+    function finish(result) {
       const pm = pendingModal;
       pendingModal = null;
-      if (pm && notify && pm.source) {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+      if (pm && pm.source) {
         try { pm.source.postMessage({ type: 'modal-result', requestId: pm.requestId, value: result }, '*'); } catch(e) {}
+      } else if (payload.onResult) {
+        payload.onResult(result);
       }
     }
-
-    function showAlert(title, messageHtml, onClose) {
-      showModal({
-        title: title, messageHtml: messageHtml, showInput: false, showCancel: false,
-        okText: '知道了',
-        onResult: function() { if (onClose) onClose(); }
-      }, null, '');
+    function confirm() {
+      const val = input ? input.value : '';
+      finish({ confirmed: true, value: val, action: 'ok' });
     }
-    function showConfirm(title, messageHtml, onResult) {
-      showModal({
-        title: title, messageHtml: messageHtml, showInput: false, showCancel: true,
-        okText: '确定', cancelText: '取消',
-        onResult: function(result) { if (onResult) onResult(!!(result && result.confirmed)); }
-      }, null, '');
+    function cancel() {
+      if (forceChoose) return;
+      finish({ confirmed: false, value: null, action: 'cancel' });
     }
 
-    function escapeHtml(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-
-    window.addEventListener('message', function(e) {
-      if (!e.data) return;
-      if (e.data.type === 'show-modal') {
-        showModal(e.data.payload || {}, e.source, e.data.requestId || '');
-        return;
-      }
-      if (e.data.type === 'delete-account') {
-        const name = e.data.account;
-        if (!name) return;
-        const idx = globalAccounts.indexOf(name);
-        if (idx === -1) return;
-        showConfirm('删除打榜账号', `确定删除打榜账号「<b>${escapeHtml(name)}</b>」吗？<br>所有模块中该账号的数据都会被清除。`, function(ok) {
-          if (!ok) return;
-          globalAccounts.splice(idx, 1);
-          saveGlobalAccounts(globalAccounts);
-          updateGlobalCount();
-          broadcastAccountsChanged();
-        });
-        return;
-      }
-      if (e.data.type === 'dirty') {
-        setLocalChangeNow();
-        renderExpiryHint();
-        return;
-      }
-    });
-
-    initAuthBar();
-    initGlobalToolbar();
-    initBackupToolbar();
-    initCheckinModules();
-    // 每次进入网站默认当天日期
-    localStorage.setItem(VIEW_DATE_KEY, todayStr());
-    initGlobalDateSwitch();
-    // ===== 底部菜单切换 & 历史日历 & 账号列表 =====
-    function showPage(page) {
-      document.querySelectorAll('.bottom-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-      document.querySelectorAll('.page').forEach(sec => sec.classList.toggle('active', sec.dataset.page === page));
-
-      const t = document.getElementById('headPageTitle');
-      if (t) t.textContent = page === 'history' ? '历史数据' : page === 'account' ? '账号管理' : '';
-      window.scrollTo(0, 0);
-      if (page === 'history') renderCalendar();
-      if (page === 'checkin') renderCheckin();
-    }
-    // ===== 积分过期简版提示 =====
-    function daysBetweenYouni(fromStr, toStr) {
-      const p = str => { const m = String(str).split('-').map(Number); return new Date(m[0], m[1] - 1, m[2]); };
-      return Math.round((p(toStr) - p(fromStr)) / 86400000);
-    }
-    function renderExpiryHint() {
-      const batches = [];
-      try {
-        const e = JSON.parse(localStorage.getItem('bang_youni_expiry') || 'null');
-        if (e && typeof e === 'object') {
-          Object.keys(e).forEach(acc => {
-            Object.keys(e[acc] || {}).forEach(p => {
-              (e[acc][p] || []).forEach(b => {
-                if (!b || !b.expiry || b.warnDismissed) return;
-                const days = daysBetweenYouni(todayStr(), b.expiry);
-                if (days >= 0 && days <= 2) batches.push(b);
-              });
-            });
-          });
+    overlay.querySelectorAll('.modal-actions button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const action = this.dataset.action;
+        if (action) {
+          const val = input ? input.value : '';
+          finish({ confirmed: true, value: val, action: action });
+        } else if (this.classList.contains('modal-btn-ok')) {
+          confirm();
+        } else {
+          cancel();
         }
-      } catch (err) {}
-      let total = 0, minDate = null;
-      batches.forEach(b => {
-        total += parseInt(b.amount, 10) || 0;
-        if (!minDate || b.expiry < minDate) minDate = b.expiry;
       });
-      const label = minDate ? `${+minDate.slice(5, 7)}/${+minDate.slice(8, 10)} 有 ${total} 分数据即将过期` : '';
-      document.querySelectorAll('.expiry-hint').forEach(el => {
-        if (label) { el.textContent = label; el.style.display = ''; }
-        else { el.style.display = 'none'; el.textContent = ''; }
-      });
-    }
-    renderExpiryHint();
-    document.querySelectorAll('.bottom-btn').forEach(btn => {
-      btn.addEventListener('click', function(){ showPage(this.dataset.page); });
     });
-    function renderAccountList() {
-      const list = document.getElementById('acctList');
-      if (!list) return;
-      if (!globalAccounts.length) { list.innerHTML = `<div class="acct-empty">还没有打榜账号，在上方添加吧</div>`; return; }
-      const svgPin = `<svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M14 3l7 7-2.5 2.5-1.5-.5-4 4 .5 3L12 20l-3.5-3.5L4 21l-1-1 4.5-4.5L4 12l1.5-1.5 3 .5 4-4-.5-1.5z"/></svg>`;
-      const svgDel = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14"/></svg>`;
-      list.innerHTML = globalAccounts.map((name, i) => `
-        <div class="acct-row" data-name="${escapeHtml(name)}">
-          <span class="acct-name">${i + 1}. ${escapeHtml(name)}</span>
-          <span class="acct-ops">
-            <button class="acct-ico pin" title="置顶" ${i === 0 ? 'disabled' : ''}>${svgPin}</button>
-            <button class="acct-ico del" title="删除">${svgDel}</button>
-          </span>
-        </div>`).join('');
-      const persist = () => {
+
+    overlay.addEventListener('click', function(e){
+      if (e.target === overlay && !forceChoose) cancel();
+    });
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); if (!forceChoose) cancel(); }
+      else if (e.key === 'Enter') { e.preventDefault(); confirm(); }
+    }
+    document.addEventListener('keydown', onKey);
+  }
+
+  function closeGlobalModal(result, notify) {
+    const overlay = document.getElementById('globalModalOverlay');
+    if (overlay) overlay.remove();
+    const pm = pendingModal;
+    pendingModal = null;
+    if (pm && notify && pm.source) {
+      try { pm.source.postMessage({ type: 'modal-result', requestId: pm.requestId, value: result }, '*'); } catch(e) {}
+    }
+  }
+
+  function showAlert(title, messageHtml, onClose) {
+    showModal({
+      title: title, messageHtml: messageHtml, showInput: false, showCancel: false,
+      okText: '知道了',
+      onResult: function() { if (onClose) onClose(); }
+    }, null, '');
+  }
+  function showConfirm(title, messageHtml, onResult) {
+    showModal({
+      title: title, messageHtml: messageHtml, showInput: false, showCancel: true,
+      okText: '确定', cancelText: '取消',
+      onResult: function(result) { if (onResult) onResult(!!(result && result.confirmed)); }
+    }, null, '');
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  window.addEventListener('message', function(e) {
+    if (!e.data) return;
+    if (e.data.type === 'show-modal') {
+      showModal(e.data.payload || {}, e.source, e.data.requestId || '');
+      return;
+    }
+    if (e.data.type === 'delete-account') {
+      const name = e.data.account;
+      if (!name) return;
+      const idx = globalAccounts.indexOf(name);
+      if (idx === -1) return;
+      showConfirm('删除打榜账号', `确定删除打榜账号「<b>${escapeHtml(name)}</b>」吗？<br>所有模块中该账号的数据都会被清除。`, function(ok) {
+        if (!ok) return;
+        globalAccounts.splice(idx, 1);
         saveGlobalAccounts(globalAccounts);
         updateGlobalCount();
         broadcastAccountsChanged();
-        renderAccountList();
-      };
-      const rowIdx = row => globalAccounts.indexOf(row.dataset.name);
+      });
+      return;
+    }
+    if (e.data.type === 'dirty') {
+      setLocalChangeNow();
+      renderExpiryHint();
+      return;
+    }
+  });
 
-      list.querySelectorAll('.acct-ico.pin').forEach(btn => {
-        btn.addEventListener('click', function(){
-          const row = this.closest('.acct-row');
-          const i = rowIdx(row);
-          if (i <= 0) return;
-          globalAccounts.splice(i, 1);
-          globalAccounts.unshift(row.dataset.name);
+  initAuthBar();
+  initGlobalToolbar();
+  initBackupToolbar();
+  localStorage.setItem(VIEW_DATE_KEY, todayStr());
+  document.body.classList.remove('history-view');
+  initCheckinModules();
+  initGlobalDateSwitch();
+
+  // ===== 底部菜单切换 & 历史日历 & 账号列表 =====
+  function showPage(page) {
+    document.querySelectorAll('.bottom-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+    document.querySelectorAll('.page').forEach(sec => sec.classList.toggle('active', sec.dataset.page === page));
+    const t = document.getElementById('headPageTitle');
+    if (t) t.textContent = page === 'history' ? '历史数据' : page === 'account' ? '账号管理' : '';
+    window.scrollTo(0, 0);
+    if (page === 'history') renderCalendar();
+    if (page === 'checkin') renderCheckin();
+  }
+
+  function daysBetweenYouni(fromStr, toStr) {
+    const p = str => { const m = String(str).split('-').map(Number); return new Date(m[0], m[1] - 1, m[2]); };
+    return Math.round((p(toStr) - p(fromStr)) / 86400000);
+  }
+  function renderExpiryHint() {
+    const batches = [];
+    try {
+      const e = JSON.parse(localStorage.getItem('bang_youni_expiry') || 'null');
+      if (e && typeof e === 'object') {
+        Object.keys(e).forEach(acc => {
+          Object.keys(e[acc] || {}).forEach(p => {
+            (e[acc][p] || []).forEach(b => {
+              if (!b || !b.expiry || b.warnDismissed) return;
+              const days = daysBetweenYouni(todayStr(), b.expiry);
+              if (days >= 0 && days <= 2) batches.push(b);
+            });
+          });
+        });
+      }
+    } catch (err) {}
+    let total = 0, minDate = null;
+    batches.forEach(b => {
+      total += parseInt(b.amount, 10) || 0;
+      if (!minDate || b.expiry < minDate) minDate = b.expiry;
+    });
+    const label = minDate ? `${+minDate.slice(5, 7)}/${+minDate.slice(8, 10)} 有 ${total} 分数据即将过期` : '';
+    document.querySelectorAll('.expiry-hint').forEach(el => {
+      if (label) { el.textContent = label; el.style.display = ''; }
+      else { el.style.display = 'none'; el.textContent = ''; }
+    });
+  }
+  renderExpiryHint();
+  document.querySelectorAll('.bottom-btn').forEach(btn => {
+    btn.addEventListener('click', function(){ showPage(this.dataset.page); });
+  });
+
+  function renderAccountList() {
+    const list = document.getElementById('acctList');
+    if (!list) return;
+    if (!globalAccounts.length) { list.innerHTML = `<div class="acct-empty">还没有打榜账号，在上方添加吧</div>`; return; }
+    const svgPin = `<svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M14 3l7 7-2.5 2.5-1.5-.5-4 4 .5 3L12 20l-3.5-3.5L4 21l-1-1 4.5-4.5L4 12l1.5-1.5 3 .5 4-4-.5-1.5z"/></svg>`;
+    const svgDel = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14"/></svg>`;
+    list.innerHTML = globalAccounts.map((name, i) => `
+      <div class="acct-row" data-name="${escapeHtml(name)}">
+        <span class="acct-name">${i + 1}. ${escapeHtml(name)}</span>
+        <span class="acct-ops">
+          <button class="acct-ico pin" title="置顶" ${i === 0 ? 'disabled' : ''}>${svgPin}</button>
+          <button class="acct-ico del" title="删除">${svgDel}</button>
+        </span>
+      </div>`).join('');
+    const persist = () => {
+      saveGlobalAccounts(globalAccounts);
+      updateGlobalCount();
+      broadcastAccountsChanged();
+      renderAccountList();
+    };
+    const rowIdx = row => globalAccounts.indexOf(row.dataset.name);
+    list.querySelectorAll('.acct-ico.pin').forEach(btn => {
+      btn.addEventListener('click', function(){
+        const row = this.closest('.acct-row');
+        const i = rowIdx(row);
+        if (i <= 0) return;
+        globalAccounts.splice(i, 1);
+        globalAccounts.unshift(row.dataset.name);
+        persist();
+      });
+    });
+    list.querySelectorAll('.acct-ico.del').forEach(btn => {
+      btn.addEventListener('click', function(){
+        const name = this.closest('.acct-row').dataset.name;
+        showConfirm('删除打榜账号', `确定删除打榜账号「<b>${escapeHtml(name)}</b>」吗？<br>所有模块中该账号的数据都会被清除。`, (ok) => {
+          if (!ok) return;
+          const idx = globalAccounts.indexOf(name);
+          if (idx === -1) return;
+          globalAccounts.splice(idx, 1);
           persist();
         });
       });
-      list.querySelectorAll('.acct-ico.del').forEach(btn => {
-        btn.addEventListener('click', function(){
-          const name = this.closest('.acct-row').dataset.name;
-          showConfirm('删除打榜账号', `确定删除打榜账号「<b>${escapeHtml(name)}</b>」吗？<br>所有模块中该账号的数据都会被清除。`, (ok) => {
-            if (!ok) return;
-            const idx = globalAccounts.indexOf(name);
-            if (idx === -1) return;
-            globalAccounts.splice(idx, 1);
-            persist();
-          });
+    });
+  }
+  renderAccountList();
+
+  let calY = 0, calM = 0;
+  function renderDayStats(ds) {
+    const el = document.getElementById('dayStats');
+    if (!el) return;
+    const snap = (key) => {
+      try { const o = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEYS[key]) || 'null'); return (o && o[ds]) || null; } catch (e) { return null; }
+    };
+    const num = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
+    const fmt = v => v.toLocaleString();
+    const all = globalAccounts;
+
+    const ysnap = snap('youni');
+    let youniTotal = null, youniGoal = null, youniDone = null;
+    if (ysnap) {
+      const yData = ysnap.data || {}, yDaily = ysnap.daily || {};
+      let sum = 0, goal = 0, done = 0;
+      all.forEach(a => {
+        YOUNI_PLATFORMS.forEach(p => {
+          sum += num((yData[a] || {})[p]);
+          if (num((yData[a] || {})[p]) >= 200) goal++;
+          if ((yDaily[a] || {})[p]) done++;
         });
       });
+      youniTotal = sum; youniGoal = goal; youniDone = done;
     }
-    renderAccountList();
-    let calY = 0, calM = 0;    function renderDayStats(ds) {
-      const el = document.getElementById('dayStats');
-      if (!el) return;
-      const snap = (key) => {
-        try { const o = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEYS[key]) || 'null'); return (o && o[ds]) || null; } catch (e) { return null; }
-      };
-      const num = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
-      const fmt = v => v.toLocaleString();
-      const all = globalAccounts;
+    const youniGoalN = all.length * YOUNI_PLATFORMS.length;
 
-      // ===== 积分 =====
-      const ysnap = snap('youni');
-      let youniTotal = null, youniGoal = null, youniDone = null;
-      if (ysnap) {
-        const yData = ysnap.data || {}, yDaily = ysnap.daily || {};
-        let sum = 0, goal = 0, done = 0;
-        all.forEach(a => {
-          YOUNI_PLATFORMS.forEach(p => {
-            sum += num((yData[a] || {})[p]);
-            if (num((yData[a] || {})[p]) >= 200) goal++;
-            if ((yDaily[a] || {})[p]) done++;
-          });
-        });
-        youniTotal = sum; youniGoal = goal; youniDone = done;
-      }
-      const youniGoalN = all.length * YOUNI_PLATFORMS.length;
-
-      // ===== 金币 =====
-      const csnap = snap('coin');
-      let coinTotal = null, coinGoal = null, coinDone = null;
-      if (csnap) {
-        const cData = csnap.data || {}, cDaily = csnap.daily || {};
-        let sum = 0, goal = 0, done = 0;
-        all.forEach(a => {
-          sum += num((cData[a] || {}).coin);
-          if (num((cData[a] || {}).coin) >= 16) goal++;
-          if (cDaily[a]) done++;
-        });
-        coinTotal = sum; coinGoal = goal; coinDone = done;
-      }
-
-      // ===== 电力 =====
-      const psnap = snap('power');
-      let powerTotal = null, powerDone = null;
-      if (psnap) {
-        const pRecs = psnap.records || {}, pDaily = psnap.daily || {};
-        let sum = 0, done = 0;
-        all.forEach(a => {
-          const rec = pRecs[a] || {};
-          Object.keys(rec.groups || {}).forEach(g => {
-            const grp = rec.groups[g] || {};
-            const tp = Array.isArray(grp.teamPowers) ? grp.teamPowers : [];
-            for (let i = 0; i < TEAM_SUB_COUNT; i++) sum += num(tp[i]);
-            sum += num(grp.personalPower);
-          });
-          done += ((pDaily[a] || {}).安卓 ? 1 : 0) + ((pDaily[a] || {}).苹果 ? 1 : 0);
-        });
-        powerTotal = sum; powerDone = done;
-      }
-
-      // ===== 刷播 =====
-      const plsnap = snap('play');
-      let playDone = null;
-      if (plsnap) {
-        const plData = plsnap.data || {};
-        let done = 0;
-        all.forEach(a => {
-          PLAY_PLATFORMS.forEach(p => { if ((plData[a] || {})[p]) done++; });
-        });
-        playDone = done;
-      }
-
-      const v = val => val === null ? '—' : val;
-      const n = all.length;
-
-      el.innerHTML = `
-        <div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
-          <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(youniTotal === null ? null : fmt(youniTotal))}</div></div>
-          <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(coinTotal === null ? null : fmt(coinTotal) + 'w')}</div></div>
-          <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(powerTotal === null ? null : fmt(powerTotal))}</div></div>
-        </div></div>
-        <div class="ds-section"><div class="ds-sub">目标</div><div class="ds-total">
-          <div class="dt-item"><div class="dt-name">积分（≥200）</div><div class="dt-val">${v(youniGoal === null ? null : `${youniGoal} / ${youniGoalN}`)}</div></div>
-          <div class="dt-item"><div class="dt-name">金币（≥16w）</div><div class="dt-val">${v(coinGoal === null ? null : `${coinGoal} / ${n}`)}</div></div>
-        </div></div>
-        <div class="ds-section"><div class="ds-sub">打卡</div><div class="ds-total ds-cross2">
-          <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(youniDone === null ? null : `${youniDone} / ${youniGoalN}`)}</div></div>
-          <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(coinDone === null ? null : `${coinDone} / ${n}`)}</div></div>
-          <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(powerDone === null ? null : `${powerDone} / ${n * 2}`)}</div></div>
-          <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${v(playDone === null ? null : `${playDone} / ${n * PLAY_PLATFORMS.length}`)}</div></div>
-        </div></div>
-      `;
-    }
-
-    function renderCalendar() {
-      const grid = document.getElementById('calGrid');
-      const title = document.getElementById('calTitle');
-      if (!grid || !title) return;
-      const now = new Date();
-      if (!calY && !calM) { calY = now.getFullYear(); calM = now.getMonth(); }
-      const first = new Date(calY, calM, 1);
-      const startDow = first.getDay();
-      const daysInMonth = new Date(calY, calM + 1, 0).getDate();
-      const today = todayStr();
-      const avail = new Set(globalAvailDates());
-      const selected = currentViewDate();
-      title.textContent = `${calY} 年 ${calM + 1} 月`;
-
-      const dows = ['日', '一', '二', '三', '四', '五', '六'];
-      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
-      for (let i = 0; i < startDow; i++) html += `<div class="cal-day blank"></div>`;
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ds = `${calY}-${String(calM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const isFuture = ds > today;
-        const hasData = avail.has(ds) && ds !== today;
-        const oldDate = new Date();
-        oldDate.setDate(oldDate.getDate() - 90);
-        const oldCutoff = `${oldDate.getFullYear()}-${String(oldDate.getMonth()+1).padStart(2,'0')}-${String(oldDate.getDate()).padStart(2,'0')}`;
-        const isOld = ds < oldCutoff;
-        const cls = ['cal-day'];
-        if (isFuture) cls.push('future');
-        else if (isOld) cls.push('old');
-        else if (hasData) cls.push('hasdata');
-        if (ds === selected) cls.push('selected');
-        html += `<div class="${cls.join(' ')}" data-date="${ds}">${d}</div>`;
-      }
-      grid.innerHTML = html;
-
-      const prevBtn = document.getElementById('calPrevBtn');
-      const nextBtn = document.getElementById('calNextBtn');
-      if (prevBtn) prevBtn.disabled = false;
-      if (nextBtn) nextBtn.disabled = (calY > now.getFullYear()) || (calY === now.getFullYear() && calM >= now.getMonth());
-
-      grid.querySelectorAll('.cal-day:not(.blank):not(.future)').forEach(cell => {
-        cell.addEventListener('click', function() {
-          const ds = this.dataset.date;
-          setViewDate(ds);
-          renderCalendar();
-          renderDayStats(ds);
-        });
+    const csnap = snap('coin');
+    let coinTotal = null, coinGoal = null, coinDone = null;
+    if (csnap) {
+      const cData = csnap.data || {}, cDaily = csnap.daily || {};
+      let sum = 0, goal = 0, done = 0;
+      all.forEach(a => {
+        sum += num((cData[a] || {}).coin);
+        if (num((cData[a] || {}).coin) >= 16) goal++;
+        if (cDaily[a]) done++;
       });
-      renderDayStats(selected);
+      coinTotal = sum; coinGoal = goal; coinDone = done;
     }
 
-    document.getElementById('calPrevBtn').addEventListener('click', function() {
-      calM--;
-      if (calM < 0) { calM = 11; calY--; }
-      renderCalendar();
-    });
-    document.getElementById('calNextBtn').addEventListener('click', function() {
-      calM++;
-      if (calM > 11) { calM = 0; calY++; }
-      renderCalendar();
-    });
+    const psnap = snap('power');
+    let powerTotal = null, powerDone = null;
+    if (psnap) {
+      const pRecs = psnap.records || {}, pDaily = psnap.daily || {};
+      let sum = 0, done = 0;
+      all.forEach(a => {
+        const rec = pRecs[a] || {};
+        Object.keys(rec.groups || {}).forEach(g => {
+          const grp = rec.groups[g] || {};
+          const tp = Array.isArray(grp.teamPowers) ? grp.teamPowers : [];
+          for (let i = 0; i < TEAM_SUB_COUNT; i++) sum += num(tp[i]);
+          sum += num(grp.personalPower);
+        });
+        done += ((pDaily[a] || {}).安卓 ? 1 : 0) + ((pDaily[a] || {}).苹果 ? 1 : 0);
+      });
+      powerTotal = sum; powerDone = done;
+    }
 
-    // 初始化
-    initSupabase();
+    const plsnap = snap('play');
+    let playDone = null;
+    if (plsnap) {
+      const plData = plsnap.data || {};
+      let done = 0;
+      all.forEach(a => {
+        PLAY_PLATFORMS.forEach(p => { if ((plData[a] || {})[p]) done++; });
+      });
+      playDone = done;
+    }
+
+    const v = val => val === null ? '—' : val;
+    const n = all.length;
+
+    el.innerHTML = `
+      <div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
+        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(youniTotal === null ? null : fmt(youniTotal))}</div></div>
+        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(coinTotal === null ? null : fmt(coinTotal) + 'w')}</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(powerTotal === null ? null : fmt(powerTotal))}</div></div>
+      </div></div>
+      <div class="ds-section"><div class="ds-sub">目标</div><div class="ds-total">
+        <div class="dt-item"><div class="dt-name">积分（≥200）</div><div class="dt-val">${v(youniGoal === null ? null : `${youniGoal} / ${youniGoalN}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">金币（≥16w）</div><div class="dt-val">${v(coinGoal === null ? null : `${coinGoal} / ${n}`)}</div></div>
+      </div></div>
+      <div class="ds-section"><div class="ds-sub">打卡</div><div class="ds-total ds-cross2">
+        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(youniDone === null ? null : `${youniDone} / ${youniGoalN}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(coinDone === null ? null : `${coinDone} / ${n}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(powerDone === null ? null : `${powerDone} / ${n * 2}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${v(playDone === null ? null : `${playDone} / ${n * PLAY_PLATFORMS.length}`)}</div></div>
+      </div></div>
+    `;
+  }
+
+  function renderCalendar() {
+    const grid = document.getElementById('calGrid');
+    const title = document.getElementById('calTitle');
+    if (!grid || !title) return;
+    const now = new Date();
+    if (!calY && !calM) { calY = now.getFullYear(); calM = now.getMonth(); }
+    const first = new Date(calY, calM, 1);
+    const startDow = first.getDay();
+    const daysInMonth = new Date(calY, calM + 1, 0).getDate();
+    const today = todayStr();
+    const avail = new Set(globalAvailDates());
+    const selected = currentViewDate();
+    title.textContent = `${calY} 年 ${calM + 1} 月`;
+
+    const dows = ['日', '一', '二', '三', '四', '五', '六'];
+    let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+    for (let i = 0; i < startDow; i++) html += `<div class="cal-day blank"></div>`;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${calY}-${String(calM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const isFuture = ds > today;
+      const hasData = avail.has(ds) && ds !== today;
+      const oldDate = new Date();
+      oldDate.setDate(oldDate.getDate() - 90);
+      const oldCutoff = `${oldDate.getFullYear()}-${String(oldDate.getMonth()+1).padStart(2,'0')}-${String(oldDate.getDate()).padStart(2,'0')}`;
+      const isOld = ds < oldCutoff;
+      const cls = ['cal-day'];
+      if (isFuture) cls.push('future');
+      else if (isOld) cls.push('old');
+      else if (hasData) cls.push('hasdata');
+      if (ds === selected) cls.push('selected');
+      html += `<div class="${cls.join(' ')}" data-date="${ds}">${d}</div>`;
+    }
+    grid.innerHTML = html;
+
+    const prevBtn = document.getElementById('calPrevBtn');
+    const nextBtn = document.getElementById('calNextBtn');
+    if (prevBtn) prevBtn.disabled = false;
+    if (nextBtn) nextBtn.disabled = (calY > now.getFullYear()) || (calY === now.getFullYear() && calM >= now.getMonth());
+
+    grid.querySelectorAll('.cal-day:not(.blank):not(.future)').forEach(cell => {
+      cell.addEventListener('click', function() {
+        const ds = this.dataset.date;
+        setViewDate(ds);
+        renderCalendar();
+        renderDayStats(ds);
+      });
+    });
+    renderDayStats(selected);
+  }
+
+  document.getElementById('calPrevBtn').addEventListener('click', function() {
+    calM--;
+    if (calM < 0) { calM = 11; calY--; }
     renderCalendar();
-    renderGlobalDatePicker();
-  </script>
+  });
+  document.getElementById('calNextBtn').addEventListener('click', function() {
+    calM++;
+    if (calM > 11) { calM = 0; calY++; }
+    renderCalendar();
+  });
+
+  // 初始化
+  initSupabase();
+  renderCalendar();
+  renderGlobalDatePicker();
+</script>
 </body>
 </html>
