@@ -40,12 +40,12 @@
   #groupedCards { display: flex; flex-direction: column; gap: 10px; }
   .g-usec .usec-name { position: relative; display: flex; align-items: center; gap: 5px; color: #666; font-size: 11px; font-weight: bold; padding: 7px 0; }
   .g-usec .usec-name::before { content: none; display: none; }
-  .usec-check-all { box-sizing: border-box; width: 15px; height: 15px; min-width: 15px; border-radius: 4px; border: 1.5px solid #f0d6e4; background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 9px; font-weight: bold; color: transparent; padding: 0; flex-shrink: 0; transition: 0.15s; font-family: inherit; }
+  .usec-check-all { box-sizing: border-box; width: 15px; height: 15px; min-width: 15px; border-radius: 4px; border: 1.5px solid #f0d6e4; background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 8px; font-weight: bold; color: #bbb; padding: 0; flex-shrink: 0; transition: 0.15s; font-family: inherit; }
   .usec-check-all:not(.disabled):hover { border-color: #ff8f40; }
   .usec-check-all.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
   .usec-check-all.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
-  .usec-check-all.youni-all { height: 15px; min-height: 15px; min-width: 22px; padding: 0 3px; font-size: 8px; line-height: 1; border-radius: 4px; }
-  .usec-check-all.youni-all.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
+  .usec-check-all.youni-all { height: 15px; min-height: 15px; width: 22px; min-width: 22px; padding: 0 3px; font-size: 8px; border-radius: 4px; }
+  .usec-check-all.youni-all.checked { min-width: 22px; padding: 0 3px; }
   .usec-check-all.youni-all.disabled { opacity: 0.45; }
   .uc-youni input.uc-score.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255,143,64,0.08); }
   .uc-check:not(.disabled):hover { border-color: #ff8f40; }
@@ -56,7 +56,8 @@
   body.history-view .ucard input { background: #fafafa; color: #888; }
   .uc-power-inputs .upf input.highlight { border-color: #ff8f40; background: rgba(255,143,64,0.08); }
   .acct-card { border: 0; margin-bottom: 0; padding: 8px 12px; box-shadow: 0 4px 14px rgba(234,54,144,0.10), 0 1px 4px rgba(234,54,144,0.06); }
-  .acct-card .card-head { padding: 0 0 10px; }
+  .acct-card .card-head { padding: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .acct-card .card-head .card-allchecks { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .acct-card .g-usec { padding: 0 0 10px; }
   .acct-card .g-usec:last-child { padding-bottom: 0; }
   .acct-card .g-usec .usec-name { padding: 4px 0; }
@@ -1122,6 +1123,7 @@
     const o = jread('bang_ck_mod_visible', {});
     return !(o && o[mod] === false);
   }
+
   function renderStrip() {
     const host = document.getElementById('modStrips');
     if (!host) return;
@@ -1178,10 +1180,17 @@
         <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${v(n === 0 ? null : `${plDone} / ${n * PLAY_PLATFORMS.length}`)}</div></div>
       </div></div>
     </div>`;
+    // g-pills 带阈值说明
+    const modLabels = {
+      youni: '积分≥200',
+      coin: '金币≥16w',
+      power: '电力',
+      play: '刷播'
+    };
     const blocks = `<div class="g-strip" data-strip="switches">
       <span class="g-pills">
         ${['youni', 'coin', 'power', 'play'].map(m => {
-          const label = m === 'youni' ? '积分' : m === 'coin' ? '金币' : m === 'power' ? '电力' : '刷播';
+          const label = modLabels[m];
           return `<div class="filter-item ${modOn(m) ? 'on' : ''}" data-modoff="${m}" title="点击切换整个「${label}」的显示/隐藏"><span class="filter-name">${label}</span>${modOn(m) ? '<span class="filter-check">✓</span>' : ''}</div>`;
         }).join('')}
       </span>
@@ -1218,9 +1227,7 @@
 
     let html = '';
     globalAccounts.forEach((a, idx) => {
-      html += `<div class="acct-card" data-acc="${escapeHtml(a)}">
-        <div class="card-head"><span class="account-text">${idx + 1}. ${escapeHtml(a)}</span></div>`;
-
+      // 计算各模块一键勾选状态
       const yLevels = yShown.map(p => Math.min(parseInt((yDaily[a] || {})[p], 10) || 0, 2));
       const yAllLevel = yLevels.length ? Math.min(...yLevels) : 0;
       const yAllChecked = yAllLevel > 0;
@@ -1229,8 +1236,29 @@
       const cAllChecked = !!cDaily[a];
       const plAllChecked = plShown.length > 0 && plShown.every(p => (plData[a] || {})[p]);
 
+      // card-head：账号名 + 右上角分项一键勾选
+      let headAll = '';
       if (showYouni) {
-        html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all youni-all ${yAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="youni" data-acc="${escapeHtml(a)}" title="当前账号积分一键勾选">${yAllLabel}</button>积分（≥200）</div><div class="u-grid cols5">`;
+        headAll += `<button class="usec-check-all youni-all ${yAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="youni" data-acc="${escapeHtml(a)}" title="当前账号积分一键勾选">${yAllChecked ? (yAllLabel || '分') : '分'}</button>`;
+      }
+      if (showCoin) {
+        headAll += `<button class="usec-check-all ${cAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="coin" data-acc="${escapeHtml(a)}" title="当前账号金币一键勾选">币</button>`;
+      }
+      if (showPower) {
+        headAll += `<button class="usec-check-all ${pwAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="power" data-acc="${escapeHtml(a)}" title="当前账号电力一键勾选">电</button>`;
+      }
+      if (showPlay) {
+        headAll += `<button class="usec-check-all ${plAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="play" data-acc="${escapeHtml(a)}" title="当前账号刷播一键勾选">播</button>`;
+      }
+
+      html += `<div class="acct-card" data-acc="${escapeHtml(a)}">
+        <div class="card-head">
+          <span class="account-text">${idx + 1}. ${escapeHtml(a)}</span>
+          <span class="card-allchecks">${headAll}</span>
+        </div>`;
+
+      if (showYouni) {
+        html += `<div class="g-usec"><div class="u-grid cols5">`;
         yShown.forEach(p => {
           const val = (yData[a] && yData[a][p] !== undefined) ? yData[a][p] : '';
           const lvl = Math.min(parseInt((yDaily[a] || {})[p], 10) || 0, 2);
@@ -1249,7 +1277,7 @@
         let coinChips = '';
         if (cShown.includes('金币')) coinChips += `<div class="u-framed-chip coin-input-w ${numOr0(cVal) >= 16 ? 'chip-highlight' : ''}" style="flex:1 1 0;"><span class="u-label">金币</span><input class="${numOr0(cVal) >= 16 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="cscore" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cVal)}" ${dis}><span class="coin-w">w</span></div>`;
         if (cShown.includes('已兑换')) coinChips += `<div class="u-framed-chip" style="flex:1 1 0;"><span class="u-label">已兑换</span><input type="number" min="0" step="1" placeholder="—" data-kind="cexchange" maxlength="5" data-acc="${escapeHtml(a)}" value="${escapeHtml(cEx)}" ${dis}></div>`;
-        html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all ${cAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="coin" data-acc="${escapeHtml(a)}" title="点击切换当前账号金币打卡">✓</button>金币（≥16w）</div><div class="u-pwrow">${coinChips}</div></div>`;
+        html += `<div class="g-usec"><div class="u-pwrow">${coinChips}</div></div>`;
       }
 
       const pRec = pRecs[a] || {};
@@ -1263,10 +1291,10 @@
       if (pwShown.includes('苹果')) { pwChips += `<div class="u-framed-chip u-ico-draw ${((pDaily[a] || {}).苹果) ? 'draw-checked' : ''}${disCls}" data-kind="pcheck" data-acc="${escapeHtml(a)}" data-pf="苹果" title="${view ? '' : ((!((pDaily[a] || {}).苹果)) ? '点击打卡' : '点击取消')}"><span class="u-label u-draw-label">苹果</span><span class="u-draw-tick">${((pDaily[a] || {}).苹果) ? '✓' : ''}</span></div>`; }
       if (pwShown.includes('团建')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">团建</span><input type="number" min="0" step="1" placeholder="—" data-kind="pteam" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(teamVal)}" ${dis}></div>`; }
       if (pwShown.includes('个人')) { pwChips += `<div class="u-framed-chip u-val-chip" style="flex:2 1 0;"><span class="u-label">个人</span><input class="${pNum >= 18000 ? 'highlight' : ''}" type="number" min="0" step="1" placeholder="—" data-kind="ppersonal" maxlength="6" data-acc="${escapeHtml(a)}" value="${escapeHtml(personal)}" ${dis}></div>`; }
-      if (showPower) html += `<div class="g-usec"><div class="usec-name"><button class="usec-check-all ${pwAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="power" data-acc="${escapeHtml(a)}" title="一键勾选当前账号电力">✓</button>电力</div><div class="u-pwrow">${pwChips}</div></div>`;
+      if (showPower) html += `<div class="g-usec"><div class="u-pwrow">${pwChips}</div></div>`;
 
       if (showPlay) {
-        html += `<div class="g-usec u-sec-play"><div class="usec-name"><button class="usec-check-all ${plAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="play" data-acc="${escapeHtml(a)}" title="一键勾选当前账号刷播">✓</button>刷播</div><div class="u-grid">`;
+        html += `<div class="g-usec u-sec-play"><div class="u-grid">`;
         plShown.forEach(p => {
           const checked = !!((plData[a] || {})[p]);
           html += `<div class="u-item u-framed-chip u-ico-draw ${checked ? 'draw-checked' : ''}${disCls}" data-kind="plcheck" data-acc="${escapeHtml(a)}" data-pf="${escapeHtml(p)}" title="${view ? '' : (checked ? '点击取消' : '点击标记完成')}"><span class="u-draw-label">${escapeHtml(p)}</span><span class="u-draw-tick">${checked ? '✓' : ''}</span></div>`;
@@ -1984,120 +2012,50 @@
     const el = document.getElementById('dayStats');
     if (!el) return;
     const snap = (key) => {
-      try { const o = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEYS[key]) || 'null'); return (o && o[ds]) || null; } catch (e) { return null; }
+      try { const o = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEYS[key]) || 'null'); return (o && o[ds]) || null; } catch(e) { return null; }
     };
-    const num = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
-    const fmt = v => v.toLocaleString();
+    const yh = snap('youni'), ch = snap('coin'), ph = snap('power'), plh = snap('play');
     const all = globalAccounts;
-
-    const ysnap = snap('youni');
-    let youniTotal = null, youniGoal = null, youniDone = null;
-    if (ysnap) {
-      const yData = ysnap.data || {}, yDaily = ysnap.daily || {};
-      let sum = 0, goal = 0, done = 0;
-      all.forEach(a => {
-        YOUNI_PLATFORMS.forEach(p => {
-          sum += num((yData[a] || {})[p]);
-          if (num((yData[a] || {})[p]) >= 200) goal++;
-          if ((yDaily[a] || {})[p]) done++;
-        });
-      });
-      youniTotal = sum; youniGoal = goal; youniDone = done;
-    }
-    const youniGoalN = all.length * YOUNI_PLATFORMS.length;
-
-    const csnap = snap('coin');
-    let coinTotal = null, coinGoal = null, coinDone = null;
-    if (csnap) {
-      const cData = csnap.data || {}, cDaily = csnap.daily || {};
-      let sum = 0, goal = 0, done = 0;
-      all.forEach(a => {
-        sum += num((cData[a] || {}).coin);
-        if (num((cData[a] || {}).coin) >= 16) goal++;
-        if (cDaily[a]) done++;
-      });
-      coinTotal = sum; coinGoal = goal; coinDone = done;
-    }
-
-    const psnap = snap('power');
-    let powerTotal = null, powerDone = null;
-    if (psnap) {
-      const pRecs = psnap.records || {}, pDaily = psnap.daily || {};
-      let sum = 0, done = 0;
-      all.forEach(a => {
-        const rec = pRecs[a] || {};
-        Object.keys(rec.groups || {}).forEach(g => {
-          const grp = rec.groups[g] || {};
-          const tp = Array.isArray(grp.teamPowers) ? grp.teamPowers : [];
-          for (let i = 0; i < TEAM_SUB_COUNT; i++) sum += num(tp[i]);
-          sum += num(grp.personalPower);
-        });
-        done += ((pDaily[a] || {}).安卓 ? 1 : 0) + ((pDaily[a] || {}).苹果 ? 1 : 0);
-      });
-      powerTotal = sum; powerDone = done;
-    }
-
-    const plsnap = snap('play');
-    let playDone = null;
-    if (plsnap) {
-      const plData = plsnap.data || {};
-      let done = 0;
-      all.forEach(a => {
-        PLAY_PLATFORMS.forEach(p => { if ((plData[a] || {})[p]) done++; });
-      });
-      playDone = done;
-    }
-
-    const v = val => val === null ? '—' : val;
     const n = all.length;
-
-    el.innerHTML = `
-      <div class="ds-head"><span class="ds-title">${ds}</span></div>
+    const yData = (yh && yh.data) || {};
+    const cData = (ch && ch.data) || {};
+    const pRecs = (ph && ph.records) || {};
+    const plData = (plh && plh.data) || {};
+    let scoreSum = 0, yTarget = 0;
+    all.forEach(a => { YOUNI_PLATFORMS.forEach(p => { const v = numOr0((yData[a] || {})[p]); scoreSum += v; if (v >= 200) yTarget++; }); });
+    const yTargetN = n * YOUNI_PLATFORMS.length;
+    let coinSum = 0, cTarget = 0;
+    all.forEach(a => { const v = numOr0((cData[a] || {}).coin); coinSum += v; if (v >= 16) cTarget++; });
+    let powerSum = 0;
+    all.forEach(a => {
+      const rec = pRecs[a] || {};
+      Object.keys(rec.groups || {}).forEach(g => {
+        const grp = rec.groups[g] || {};
+        const tp = Array.isArray(grp.teamPowers) ? grp.teamPowers : [];
+        for (let i = 0; i < TEAM_SUB_COUNT; i++) powerSum += numOr0(tp[i]);
+        powerSum += numOr0(grp.personalPower);
+      });
+    });
+    const yDaily = (yh && yh.daily) || {};
+    const cDaily = (ch && ch.daily) || {};
+    const pDaily = (ph && ph.daily) || {};
+    const yDone = all.reduce((s2, a) => s2 + YOUNI_PLATFORMS.filter(p => (yDaily[a] || {})[p]).length, 0);
+    const cDone = all.reduce((s2, a) => s2 + (cDaily[a] ? 1 : 0), 0);
+    const pwDone = all.reduce((s2, a) => s2 + (((pDaily[a] || {}).安卓 ? 1 : 0) + ((pDaily[a] || {}).苹果 ? 1 : 0)), 0);
+    const plDone = all.reduce((s2, a) => s2 + PLAY_PLATFORMS.filter(p => (plData[a] || {})[p]).length, 0);
+    const v = val => val === null ? '—' : val;
+    el.innerHTML = `<div class="ds-head"><span class="ds-title">${ds} 汇总</span></div>
       <div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
-        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(youniTotal === null ? null : fmt(youniTotal))}</div></div>
-        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(coinTotal === null ? null : fmt(coinTotal) + 'w')}</div></div>
-        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(powerTotal === null ? null : fmt(powerTotal))}</div></div>
-      </div></div>
-      <div class="ds-section"><div class="ds-sub">目标</div><div class="ds-total">
-        <div class="dt-item"><div class="dt-name">积分（≥200）</div><div class="dt-val">${v(youniGoal === null ? null : `${youniGoal} / ${youniGoalN}`)}</div></div>
-        <div class="dt-item"><div class="dt-name">金币（≥16w）</div><div class="dt-val">${v(coinGoal === null ? null : `${coinGoal} / ${n}`)}</div></div>
+        <div class="dt-item"><div class="dt-name">积分<span class="goal-tag">${yTarget}/${yTargetN}</span></div><div class="dt-val">${scoreSum.toLocaleString()}</div></div>
+        <div class="dt-item"><div class="dt-name">金币<span class="goal-tag">${cTarget}/${n}</span></div><div class="dt-val">${coinSum.toLocaleString()}w</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${powerSum.toLocaleString()}</div></div>
       </div></div>
       <div class="ds-section"><div class="ds-sub">打卡</div><div class="ds-total ds-cross2">
-        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(youniDone === null ? null : `${youniDone} / ${youniGoalN}`)}</div></div>
-        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(coinDone === null ? null : `${coinDone} / ${n}`)}</div></div>
-        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(powerDone === null ? null : `${powerDone} / ${n * 2}`)}</div></div>
-        <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${v(playDone === null ? null : `${playDone} / ${n * PLAY_PLATFORMS.length}`)}</div></div>
-      </div></div>
-    `;
-  }
-
-  function snapshotSignature(snap, type) {
-    if (!snap) return '';
-    if (type === 'youni') return JSON.stringify({ data: snap.data || {}, daily: snap.daily || {} });
-    if (type === 'coin') return JSON.stringify({ data: snap.data || {}, daily: snap.daily || {} });
-    if (type === 'power') return JSON.stringify({ records: snap.records || {}, daily: snap.daily || {} });
-    if (type === 'play') return JSON.stringify({ data: snap.data || {} });
-    return '';
-  }
-
-  function dayChanged(ds) {
-    const types = ['youni', 'coin', 'power', 'play'];
-    const allDates = globalAvailDates().filter(d => d < ds).sort();
-    const prevDate = allDates.length ? allDates[allDates.length - 1] : null;
-    let hasAny = false;
-    let changed = false;
-    types.forEach(type => {
-      const key = HISTORY_STORAGE_KEYS[type];
-      let hist = {};
-      try { hist = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
-      const cur = hist[ds];
-      if (!cur) return;
-      hasAny = true;
-      if (!prevDate) { changed = true; return; }
-      const prev = hist[prevDate];
-      if (!prev || snapshotSignature(cur, type) !== snapshotSignature(prev, type)) changed = true;
-    });
-    return { hasAny, changed };
+        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${yDone} / ${yTargetN}</div></div>
+        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${cDone} / ${n}</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${pwDone} / ${n * 2}</div></div>
+        <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${plDone} / ${n * PLAY_PLATFORMS.length}</div></div>
+      </div></div>`;
   }
 
   function renderCalendar() {
@@ -2106,71 +2064,44 @@
     if (!grid || !title) return;
     const now = new Date();
     if (!calY && !calM) { calY = now.getFullYear(); calM = now.getMonth(); }
+    title.textContent = `${calY}年${calM + 1}月`;
     const first = new Date(calY, calM, 1);
     const startDow = first.getDay();
     const daysInMonth = new Date(calY, calM + 1, 0).getDate();
+    const avail = new Set(globalAvailDates());
+    const sel = currentViewDate();
     const today = todayStr();
-    const selected = currentViewDate();
-    title.textContent = `${calY} 年 ${calM + 1} 月`;
-
-    const dows = ['日', '一', '二', '三', '四', '五', '六'];
-    let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+    let html = ['日', '一', '二', '三', '四', '五', '六'].map(d => `<div class="cal-dow">${d}</div>`).join('');
     for (let i = 0; i < startDow; i++) html += `<div class="cal-day blank"></div>`;
     for (let d = 1; d <= daysInMonth; d++) {
       const ds = `${calY}-${String(calM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const has = avail.has(ds);
       const isFuture = ds > today;
-      const oldDate = new Date();
-      oldDate.setDate(oldDate.getDate() - 90);
-      const oldCutoff = `${oldDate.getFullYear()}-${String(oldDate.getMonth()+1).padStart(2,'0')}-${String(oldDate.getDate()).padStart(2,'0')}`;
-      const isOld = ds < oldCutoff;
-      const cls = ['cal-day'];
-      if (isFuture) cls.push('future');
-      if (!isFuture && ds !== today) {
-        if (isOld) cls.push('old');
-        const info = dayChanged(ds);
-        if (info.hasAny && info.changed) {
-          if (isOld) cls.push('old-changed');
-          else cls.push('hasdata', 'changed');
-        } else if (info.hasAny && !isOld) {
-          cls.push('hasdata');
-        }
-      }
-      if (ds === selected) cls.push('selected');
-      html += `<div class="${cls.join(' ')}" data-date="${ds}">${d}</div>`;
+      let cls = 'cal-day';
+      if (has) cls += ' hasdata';
+      if (isFuture) cls += ' future';
+      if (ds === sel) cls += ' selected';
+      html += `<div class="${cls}" data-date="${ds}">${d}</div>`;
     }
     grid.innerHTML = html;
-
-    const prevBtn = document.getElementById('calPrevBtn');
-    const nextBtn = document.getElementById('calNextBtn');
-    if (prevBtn) prevBtn.disabled = false;
-    if (nextBtn) nextBtn.disabled = (calY > now.getFullYear()) || (calY === now.getFullYear() && calM >= now.getMonth());
-
-    grid.querySelectorAll('.cal-day:not(.blank):not(.future)').forEach(cell => {
-      cell.addEventListener('click', function() {
+    grid.querySelectorAll('.cal-day[data-date]').forEach(el => {
+      el.addEventListener('click', function() {
         const ds = this.dataset.date;
+        if (ds > todayStr()) return;
         setViewDate(ds);
         renderCalendar();
         renderDayStats(ds);
+        showPage('checkin');
       });
     });
-    renderDayStats(selected);
+    renderDayStats(sel);
+    const prev = document.getElementById('calPrevBtn');
+    const next = document.getElementById('calNextBtn');
+    if (prev) prev.onclick = function() { calM--; if (calM < 0) { calM = 11; calY--; } renderCalendar(); };
+    if (next) next.onclick = function() { calM++; if (calM > 11) { calM = 0; calY++; } renderCalendar(); };
   }
 
-  document.getElementById('calPrevBtn').addEventListener('click', function() {
-    calM--;
-    if (calM < 0) { calM = 11; calY--; }
-    renderCalendar();
-  });
-  document.getElementById('calNextBtn').addEventListener('click', function() {
-    calM++;
-    if (calM > 11) { calM = 0; calY++; }
-    renderCalendar();
-  });
-
-  // 初始化
   initSupabase();
-  renderCalendar();
-  renderGlobalDatePicker();
 </script>
 </body>
 </html>
