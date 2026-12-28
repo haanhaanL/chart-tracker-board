@@ -2041,19 +2041,53 @@
     const cDone = all.reduce((s2, a) => s2 + (cDaily[a] ? 1 : 0), 0);
     const pwDone = all.reduce((s2, a) => s2 + (((pDaily[a] || {}).安卓 ? 1 : 0) + ((pDaily[a] || {}).苹果 ? 1 : 0)), 0);
     const plDone = all.reduce((s2, a) => s2 + PLAY_PLATFORMS.filter(p => (plData[a] || {})[p]).length, 0);
+    const yHas = !!yh, cHas = !!ch, pHas = !!ph, plHas = !!plh;
     const v = val => val === null ? '—' : val;
     el.innerHTML = `<div class="ds-head"><span class="ds-title">${ds} 汇总</span></div>
       <div class="ds-section"><div class="ds-sub">总数据</div><div class="ds-total">
-        <div class="dt-item"><div class="dt-name">积分<span class="goal-tag">${yTarget}/${yTargetN}</span></div><div class="dt-val">${scoreSum.toLocaleString()}</div></div>
-        <div class="dt-item"><div class="dt-name">金币<span class="goal-tag">${cTarget}/${n}</span></div><div class="dt-val">${coinSum.toLocaleString()}w</div></div>
-        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${powerSum.toLocaleString()}</div></div>
+        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(yHas ? scoreSum.toLocaleString() : null)}</div></div>
+        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(cHas ? coinSum.toLocaleString() + 'w' : null)}</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(pHas ? powerSum.toLocaleString() : null)}</div></div>
+      </div></div>
+      <div class="ds-section"><div class="ds-sub">目标</div><div class="ds-total">
+        <div class="dt-item"><div class="dt-name">积分（≥200）</div><div class="dt-val">${v(yHas ? `${yTarget} / ${yTargetN}` : null)}</div></div>
+        <div class="dt-item"><div class="dt-name">金币（≥16w）</div><div class="dt-val">${v(cHas ? `${cTarget} / ${n}` : null)}</div></div>
       </div></div>
       <div class="ds-section"><div class="ds-sub">打卡</div><div class="ds-total ds-cross2">
-        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${yDone} / ${yTargetN}</div></div>
-        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${cDone} / ${n}</div></div>
-        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${pwDone} / ${n * 2}</div></div>
-        <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${plDone} / ${n * PLAY_PLATFORMS.length}</div></div>
+        <div class="dt-item"><div class="dt-name">积分</div><div class="dt-val">${v(yHas ? `${yDone} / ${yTargetN}` : null)}</div></div>
+        <div class="dt-item"><div class="dt-name">金币</div><div class="dt-val">${v(cHas ? `${cDone} / ${n}` : null)}</div></div>
+        <div class="dt-item"><div class="dt-name">电力</div><div class="dt-val">${v(pHas ? `${pwDone} / ${n * 2}` : null)}</div></div>
+        <div class="dt-item"><div class="dt-name">刷播</div><div class="dt-val">${v(plHas ? `${plDone} / ${n * PLAY_PLATFORMS.length}` : null)}</div></div>
       </div></div>`;
+  }
+
+  function snapshotSignature(snap, type) {
+    if (!snap) return '';
+    if (type === 'youni') return JSON.stringify({ data: snap.data || {}, daily: snap.daily || {} });
+    if (type === 'coin') return JSON.stringify({ data: snap.data || {}, daily: snap.daily || {} });
+    if (type === 'power') return JSON.stringify({ records: snap.records || {}, daily: snap.daily || {} });
+    if (type === 'play') return JSON.stringify({ data: snap.data || {} });
+    return '';
+  }
+
+  function dayChanged(ds) {
+    const types = ['youni', 'coin', 'power', 'play'];
+    const allDates = globalAvailDates().filter(d => d < ds).sort();
+    const prevDate = allDates.length ? allDates[allDates.length - 1] : null;
+    let hasAny = false;
+    let changed = false;
+    types.forEach(type => {
+      const key = HISTORY_STORAGE_KEYS[type];
+      let hist = {};
+      try { hist = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+      const cur = hist[ds];
+      if (!cur) return;
+      hasAny = true;
+      if (!prevDate) { changed = true; return; }
+      const prev = hist[prevDate];
+      if (!prev || snapshotSignature(cur, type) !== snapshotSignature(prev, type)) changed = true;
+    });
+    return { hasAny, changed };
   }
 
   function renderCalendar() {
@@ -2062,44 +2096,69 @@
     if (!grid || !title) return;
     const now = new Date();
     if (!calY && !calM) { calY = now.getFullYear(); calM = now.getMonth(); }
-    title.textContent = `${calY}年${calM + 1}月`;
     const first = new Date(calY, calM, 1);
     const startDow = first.getDay();
     const daysInMonth = new Date(calY, calM + 1, 0).getDate();
-    const avail = new Set(globalAvailDates());
-    const sel = currentViewDate();
     const today = todayStr();
-    let html = ['日', '一', '二', '三', '四', '五', '六'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+    const selected = currentViewDate();
+    title.textContent = `${calY} 年 ${calM + 1} 月`;
+
+    const dows = ['日', '一', '二', '三', '四', '五', '六'];
+    let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
     for (let i = 0; i < startDow; i++) html += `<div class="cal-day blank"></div>`;
     for (let d = 1; d <= daysInMonth; d++) {
       const ds = `${calY}-${String(calM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-      const has = avail.has(ds);
       const isFuture = ds > today;
-      let cls = 'cal-day';
-      if (has) cls += ' hasdata';
-      if (isFuture) cls += ' future';
-      if (ds === sel) cls += ' selected';
-      html += `<div class="${cls}" data-date="${ds}">${d}</div>`;
+      const oldDate = new Date();
+      oldDate.setDate(oldDate.getDate() - 90);
+      const oldCutoff = `${oldDate.getFullYear()}-${String(oldDate.getMonth()+1).padStart(2,'0')}-${String(oldDate.getDate()).padStart(2,'0')}`;
+      const isOld = ds < oldCutoff;
+      const cls = ['cal-day'];
+      if (isFuture) cls.push('future');
+      if (!isFuture) {
+        if (isOld) cls.push('old');
+        const info = dayChanged(ds);
+        if (info.hasAny) {
+          if (isOld) { if (info.changed) cls.push('old-changed'); }
+          else { cls.push('hasdata'); if (info.changed) cls.push('changed'); }
+        }
+      }
+      if (ds === selected) cls.push('selected');
+      html += `<div class="${cls.join(' ')}" data-date="${ds}">${d}</div>`;
     }
     grid.innerHTML = html;
-    grid.querySelectorAll('.cal-day[data-date]').forEach(el => {
-      el.addEventListener('click', function() {
+
+    const prevBtn = document.getElementById('calPrevBtn');
+    const nextBtn = document.getElementById('calNextBtn');
+    if (prevBtn) prevBtn.disabled = false;
+    if (nextBtn) nextBtn.disabled = (calY > now.getFullYear()) || (calY === now.getFullYear() && calM >= now.getMonth());
+
+    grid.querySelectorAll('.cal-day:not(.blank):not(.future)').forEach(cell => {
+      cell.addEventListener('click', function() {
         const ds = this.dataset.date;
-        if (ds > todayStr()) return;
         setViewDate(ds);
         renderCalendar();
         renderDayStats(ds);
-        showPage('checkin');
       });
     });
-    renderDayStats(sel);
-    const prev = document.getElementById('calPrevBtn');
-    const next = document.getElementById('calNextBtn');
-    if (prev) prev.onclick = function() { calM--; if (calM < 0) { calM = 11; calY--; } renderCalendar(); };
-    if (next) next.onclick = function() { calM++; if (calM > 11) { calM = 0; calY++; } renderCalendar(); };
+    renderDayStats(selected);
   }
 
+  document.getElementById('calPrevBtn').addEventListener('click', function() {
+    calM--;
+    if (calM < 0) { calM = 11; calY--; }
+    renderCalendar();
+  });
+  document.getElementById('calNextBtn').addEventListener('click', function() {
+    calM++;
+    if (calM > 11) { calM = 0; calY++; }
+    renderCalendar();
+  });
+
+  // 初始化
   initSupabase();
+  renderCalendar();
+  renderGlobalDatePicker();
 </script>
 </body>
 </html>
