@@ -40,7 +40,7 @@
   #groupedCards { display: flex; flex-direction: column; gap: 10px; }
   .g-usec .usec-name { position: relative; display: flex; align-items: center; gap: 5px; color: #666; font-size: 11px; font-weight: bold; padding: 7px 0; }
   .g-usec .usec-name::before { content: none; display: none; }
-  .usec-check-all { box-sizing: border-box; width: 17px; height: 17px; min-width: 17px; border-radius: 4px; border: 1px solid #f0d6e4; background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 8px; font-weight: bold; color: #f0d6e4; padding: 0; flex-shrink: 0; transition: 0.15s; font-family: inherit; }
+  .usec-check-all { box-sizing: border-box; width: 17px; height: 17px; min-width: 17px; border-radius: 4px; border: 1px solid #fbbbdd; background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 8px; font-weight: bold; color: #fbbbdd; padding: 0; flex-shrink: 0; transition: 0.15s; font-family: inherit; }
   .usec-check-all:not(.disabled):hover { border-color: #ff8f40; }
   .usec-check-all.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
   .usec-check-all.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
@@ -94,9 +94,7 @@
   .strip-card .g-strip .filter-item { flex: 1 1 0; min-width: 0; }
   .g-strip .filter-item { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 2px; cursor: pointer; background: #fff; border: 1px solid rgba(234,54,144,0.45); border-radius: 11px; padding: 2px 9px; min-height: 22px; user-select: none; white-space: nowrap; }
   .g-strip .filter-item .filter-name { color: #fd8ec6; font-weight: bold; font-size: 10px; white-space: nowrap; }
-  .g-strip .filter-item .filter-check { font-size: 10px; }
   .g-strip .filter-item.on { background: #fff2f8; border-color: #fd8ec6; }
-  .g-strip .filter-item.on .filter-name, .g-strip .filter-item.on .filter-check { color: #fd8ec6; }
   .g-strip .filter-item:not(.on) { border-color: #eee; background: #fafafa; color: #bbb; }
   .g-strip .filter-item:not(.on) .filter-name { color: #bbb; font-weight: normal; }
   .u-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; row-gap: 12px; column-gap: 12px; }
@@ -1191,7 +1189,7 @@
       <span class="g-pills">
         ${['youni', 'coin', 'power', 'play'].map(m => {
           const label = modLabels[m];
-          return `<div class="filter-item ${modOn(m) ? 'on' : ''}" data-modoff="${m}" title="点击切换整个「${label}」的显示/隐藏"><span class="filter-name">${label}</span>${modOn(m) ? '<span class="filter-check">✓</span>' : ''}</div>`;
+          return `<div class="filter-item ${modOn(m) ? 'on' : ''}" data-modoff="${m}" title="点击切换整个「${label}」的显示/隐藏"><span class="filter-name">${label}</span></div>`;
         }).join('')}
       </span>
     </div>`;
