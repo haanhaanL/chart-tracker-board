@@ -40,12 +40,12 @@
   #groupedCards { display: flex; flex-direction: column; gap: 10px; }
   .g-usec .usec-name { position: relative; display: flex; align-items: center; gap: 5px; color: #666; font-size: 11px; font-weight: bold; padding: 7px 0; }
   .g-usec .usec-name::before { content: none; display: none; }
-  .usec-check-all { box-sizing: border-box; width: 17px; height: 17px; min-width: 17px; border-radius: 4px; border: 1px solid #fbbbdd; background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 9px; font-weight: bold; color: #fbbbdd; padding: 0; flex-shrink: 0; transition: 0.15s; font-family: inherit; }
+  .usec-check-all { box-sizing: border-box; width: 27px; height: 17px; min-width: 27px; padding: 0 3px; border-radius: 4px; border: 1px solid #fbbbdd; background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 9px; font-weight: bold; color: #fbbbdd; flex-shrink: 0; transition: 0.15s; font-family: inherit; }
   .usec-check-all:not(.disabled):hover { border-color: #ff8f40; }
   .usec-check-all.checked { background: #ff8f40; border-color: #ff8f40; color: #fff; }
   .usec-check-all.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
-  .usec-check-all.youni-all { height: 17px; min-height: 17px; width: 22px; min-width: 22px; padding: 0 3px; font-size: 9px; border-radius: 4px; }
-  .usec-check-all.youni-all.checked { min-width: 22px; padding: 0 3px; }
+  .usec-check-all.youni-all { height: 17px; min-height: 17px; width: 27px; min-width: 27px; padding: 0 3px; font-size: 9px; border-radius: 4px; }
+  .usec-check-all.youni-all.checked { min-width: 27px; padding: 0 3px; }
   .usec-check-all.youni-all.disabled { opacity: 0.45; }
   .uc-youni input.uc-score.highlight { color: #ff8f40; border-color: #ff8f40; background: rgba(255,143,64,0.08); }
   .uc-check:not(.disabled):hover { border-color: #ff8f40; }
@@ -1237,16 +1237,16 @@
       // card-head：账号名 + 右上角分项一键勾选
       let headAll = '';
       if (showYouni) {
-        headAll += `<button class="usec-check-all youni-all ${yAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="youni" data-acc="${escapeHtml(a)}" title="当前账号积分一键勾选">${yAllChecked ? (yAllLabel || '分') : '分'}</button>`;
+        headAll += `<button class="usec-check-all youni-all ${yAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="youni" data-acc="${escapeHtml(a)}" title="当前账号积分一键勾选">${yAllChecked ? (yAllLabel || '积分') : '积分'}</button>`;
       }
       if (showCoin) {
-        headAll += `<button class="usec-check-all ${cAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="coin" data-acc="${escapeHtml(a)}" title="当前账号金币一键勾选">币</button>`;
+        headAll += `<button class="usec-check-all ${cAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="coin" data-acc="${escapeHtml(a)}" title="当前账号金币一键勾选">金币</button>`;
       }
       if (showPower) {
-        headAll += `<button class="usec-check-all ${pwAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="power" data-acc="${escapeHtml(a)}" title="当前账号电力一键勾选">电</button>`;
+        headAll += `<button class="usec-check-all ${pwAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="power" data-acc="${escapeHtml(a)}" title="当前账号电力一键勾选">电力</button>`;
       }
       if (showPlay) {
-        headAll += `<button class="usec-check-all ${plAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="play" data-acc="${escapeHtml(a)}" title="当前账号刷播一键勾选">播</button>`;
+        headAll += `<button class="usec-check-all ${plAllChecked ? 'checked' : ''}${disCls}" data-kind="allcheck" data-mod="play" data-acc="${escapeHtml(a)}" title="当前账号刷播一键勾选">刷播</button>`;
       }
 
       html += `<div class="acct-card" data-acc="${escapeHtml(a)}">
